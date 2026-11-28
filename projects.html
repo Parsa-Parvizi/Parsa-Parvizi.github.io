@@ -185,6 +185,37 @@
       text-align: left;
     }
 
+    /* راست‌چین شدن یکپارچه Hero در تمام صفحات در حالت فارسی */
+    html[lang="fa"] section.hairline-b,
+    [dir="rtl"] section.hairline-b {
+      direction: rtl;
+      text-align: right;
+    }
+    
+    html[lang="fa"] #breadcrumb-bar,
+    html[lang="fa"] #page-heading,
+    html[lang="fa"] #hero-subtitle,
+    html[lang="fa"] #page-summary,
+    html[lang="fa"] .hero-metrics-grid,
+    html[lang="fa"] .hero-metrics-grid > *,
+    html[lang="fa"] .hero-metrics-grid .surface-card,
+    [dir="rtl"] #breadcrumb-bar,
+    [dir="rtl"] #page-heading,
+    [dir="rtl"] #hero-subtitle,
+    [dir="rtl"] #page-summary,
+    [dir="rtl"] .hero-metrics-grid,
+    [dir="rtl"] .hero-metrics-grid > *,
+    [dir="rtl"] .hero-metrics-grid .surface-card {
+      direction: rtl;
+      text-align: right;
+    }
+    
+    /* ایزوله‌سازی جهت اعداد، نسخه‌ها و عبارات انگلیسی/فنی در کارت‌ها */
+    html[lang="fa"] .hero-metrics-grid .font-mono-tech,
+    [dir="rtl"] .hero-metrics-grid .font-mono-tech {
+      unicode-bidi: isolate;
+    }
+
     .section-title-rtl {
       direction: rtl;
       text-align: right;
@@ -471,7 +502,7 @@
           <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
           <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
     
-          <div id="projects-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+          <div id="projects-metrics" class="hero-metrics-grid grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
         </div>
       </div>
     </section>
