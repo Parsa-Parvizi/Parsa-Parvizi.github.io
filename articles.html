@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARSA. | Engineering Articles & Architecture Notes</title>
+  <meta name="description" content="Technical articles, architecture notes, and engineering essays on CQRS, zero-downtime migrations, Rust Unicode normalization, and API security by Parsa Parvizi." />
+  <meta name="theme-color" content="#171A1F" />
+
+  <!-- Icons & Social Link Preview -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
+
+  <!-- Prevent Theme & Language FOUC (Synchronized with index.html) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('parsa_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope, Inter, JetBrains Mono & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Identical to index.html)
+       ========================================================================== */
+    :root {
+      --palette-charcoal: #171A1F;
+      --palette-deep-blue: #263E54;
+      --palette-bronze: #A88B62;
+      --palette-stone: #E9E7E1;
+      --palette-off-white: #F8F8F6;
+
+      --bg-primary: var(--palette-off-white);
+      --bg-surface: var(--palette-stone);
+      --bg-elevated: #FFFFFF;
+      --bg-code: #171A1F;
+      --text-code: #F8F8F6;
+      --text-primary: var(--palette-charcoal);
+      --text-secondary: #4A515B;
+      --text-muted: #717882;
+      --accent-primary: var(--palette-deep-blue);
+      --accent-primary-hover: #1C2F40;
+      --accent-secondary: var(--palette-bronze);
+      --border-hairline: rgba(23, 26, 31, 0.12);
+      --border-strong: rgba(23, 26, 31, 0.24);
+      --header-backdrop: rgba(248, 248, 246, 0.88);
+      --shadow-subtle: 0 4px 20px -2px rgba(23, 26, 31, 0.05);
+
+      --font-en-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--palette-charcoal);
+      --bg-surface: #1E2229;
+      --bg-elevated: #232830;
+      --bg-code: #121418;
+      --text-code: #E9E7E1;
+      --text-primary: var(--palette-off-white);
+      --text-secondary: #A5ACB8;
+      --text-muted: #767E8C;
+      --accent-primary: #3D6487;
+      --accent-primary-hover: #4C7AA3;
+      --accent-secondary: #C2A376;
+      --border-hairline: rgba(248, 248, 246, 0.11);
+      --border-strong: rgba(248, 248, 246, 0.22);
+      --header-backdrop: rgba(23, 26, 31, 0.88);
+      --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & DIRECTIONAL RULES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-secondary) var(--bg-surface);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .typewriter-cursor { animation: none; }
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-body);
+      line-height: 1.65;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] h4,
+    html[lang="en"] .font-heading {
+      font-family: var(--font-en-heading);
+      letter-spacing: -0.02em;
+    }
+
+    html[lang="fa"] body,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] .font-heading {
+      font-family: var(--font-fa);
+      font-feature-settings: "ss01";
+    }
+
+    html[lang="fa"] body {
+      line-height: 1.85;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="fa"] button,
+    html[lang="fa"] a,
+    html[lang="fa"] span,
+    html[lang="fa"] p,
+    html[lang="fa"] li,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] #scroll-top-btn {
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] .font-mono-tech,
+    html[lang="fa"] .tech-badge,
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #hero-subtitle {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #site-footer {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] #site-footer .footer-copy-line {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       3. EDITORIAL & ENGINEERING COMPONENT STYLES
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .elevated-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #F8F8F6;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      direction: ltr;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      color: var(--accent-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+      min-height: 1.5rem;
+      vertical-align: top;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa);
+      line-height: 1.65rem;
+      height: 1.65rem;
+      min-height: 1.65rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    .section-index .tw-text {
+      display: inline-block;
+      line-height: inherit;
+      white-space: nowrap;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 0.5em;
+      height: 1em;
+      flex-shrink: 0;
+      background-color: var(--accent-secondary);
+      margin-inline-start: 0.25rem;
+      animation: cursor-blink 0.9s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .engineering-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    .nav-active-pill {
+      background-color: rgba(168, 139, 98, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(168, 139, 98, 0.32);
+    }
+
+    #breadcrumb-bar {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[lang="fa"] #breadcrumb-bar {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: right;
+      justify-content: flex-start;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface);
+      border-inline-start: 1px solid var(--border-hairline);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 9999px;
+      border: 2px solid var(--bg-surface);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-secondary); }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      inset-inline-end: 1.5rem;
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, border-color 0.2s ease;
+    }
+    .scroll-top-fab.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#A88B62]/25">
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION (Synchronized with index.html)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        </svg>
+        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg>
+        <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
+          PARSA<span style="color: var(--accent-secondary);">.</span>
+        </span>
+      </a>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation"></nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-label">FA</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+          <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
+      <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT: ARTICLES & ARCHITECTURE NOTES
+       ======================================================================== -->
+  <main id="articles-main">
+    <!-- Hero Header -->
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs" style="color: var(--text-muted);">
+          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span></span>
+          </a>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current"></span>
+        </div>
+
+        <div class="max-w-3xl">
+          <span class="section-index mb-3" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات">06 // ARTICLES</span>
+          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+
+          <div id="articles-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles Grid Section -->
+    <section id="articles-list-section" class="py-16 sm:py-24 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="section-index mb-2" data-typewriter="ENGINEERING NOTES // ESSAYS" data-typewriter-en="ENGINEERING NOTES // ESSAYS" data-typewriter-fa="یادداشت‌های فنی // مقالات">ENGINEERING NOTES // ESSAYS</span>
+            <h2 id="list-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+          </div>
+
+          <div id="topic-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="projects.html" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="index.html#contact" id="cta-secondary-btn" class="btn-secondary px-5 py-3.5 text-sm font-medium"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       ARTICLE READER MODAL
+       ======================================================================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div class="elevated-panel w-full max-w-3xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-6 hairline-b">
+        <div>
+          <div id="modal-article-meta" class="font-mono-tech text-xs mb-2" style="color: var(--accent-secondary);"></div>
+          <h3 id="modal-article-title" class="text-2xl sm:text-3xl font-bold"></h3>
+        </div>
+        <button id="close-article-modal" type="button" class="btn-secondary p-2 shrink-0 cursor-pointer" aria-label="Close Article">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-article-body" class="space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"></div>
+
+      <div id="modal-article-tags" class="flex flex-wrap gap-2 mt-6 pt-5 hairline-t"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER (Identical to index.html)
+       ======================================================================== -->
+  <footer id="site-footer" class="hairline-t py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+        <span id="footer-tagline"></span>
+      </div>
+      <div id="footer-copyright" class="footer-copy-line font-mono-tech">
+        © <span id="current-year"></span> PARSA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top Action -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="Scroll to top"
+    class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
+  >
+    <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <script>
+    const ARTICLES_DATA = {
+      nav: [
+        { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html#home' },
+        { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'index.html#about' },
+        { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
+        { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html' },
+        { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
+        { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html', active: true },
+        { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'index.html#books' },
+        { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+      ],
+
+      ui: {
+        en: {
+          breadcrumbHome: 'Back to Portfolio',
+          breadcrumbCurrent: 'Articles & Notes',
+          pageHeading: 'Engineering Articles & Architecture Notes',
+          heroSubtitle: 'Distributed Systems · Zero-Downtime Migrations · Rust & Unicode · API Security',
+          pageSummary: 'Field-tested essays distilling lessons from industrial automation, legacy code migrations, Rust crate engineering, and API contract governance.',
+          metrics: [
+            { value: '4 ESSAYS', label: 'Published Architecture Notes' },
+            { value: '6–9 MIN', label: 'Deep Technical Reads' },
+            { value: 'PRODUCTION', label: 'Grounded in Real Systems' },
+            { value: 'BILINGUAL', label: 'EN & FA Technical Notes' }
+          ],
+          listHeading: 'Published Technical Essays',
+          filters: {
+            all: 'All Topics',
+            architecture: 'Architecture',
+            migration: 'Migrations & APIs',
+            rust: 'Rust & Text'
+          },
+          readBtn: 'Read Full Essay',
+          ctaKicker: 'SYSTEMS & IMPLEMENTATION',
+          ctaTitle: 'Explore the Production Projects Behind These Notes',
+          ctaDesc: 'See how CQRS pipelines, OpenAPI migrations, and Rust normalization crates operate in real-world deployments.',
+          ctaPrimaryBtn: 'View Case Studies',
+          ctaSecondaryBtn: 'Get in Touch',
+          footerTagline: 'Software Engineer · Backend & Architecture'
+        },
+        fa: {
+          breadcrumbHome: 'بازگشت به صفحه اصلی',
+          breadcrumbCurrent: 'مقالات و یادداشت‌های فنی',
+          pageHeading: 'مقالات مهندسی و یادداشت‌های معماری',
+          heroSubtitle: 'سیستم‌های توزیع‌شده · مهاجرت بدون وقفه · Rust و یونیکد · امنیت API',
+          pageSummary: 'یادداشت‌ها و مقالات تحلیلی برگرفته از تجربه واقعی اتوماسیون صنعتی، مهاجرت سیستم‌های قدیمی، توسعه کتابخانه‌های Rust و استانداردسازی API.',
+          metrics: [
+            { value: '۴ مقاله', label: 'یادداشت‌های فنی منتشرشده' },
+            { value: '۶ تا ۹ دقیقه', label: 'مطالعه عمیق و کاربردی' },
+            { value: 'عملیاتی', label: 'مبتنی بر تجربه پروداکشن' },
+            { value: 'دوزبانه', label: 'پشتیبانی کامل فارسی و انگلیسی' }
+          ],
+          listHeading: 'مقالات و یادداشت‌های منتشرشده',
+          filters: {
+            all: 'همه موضوعات',
+            architecture: 'معماری سیستم',
+            migration: 'مهاجرت و API',
+            rust: 'Rust و پردازش متن'
+          },
+          readBtn: 'مطالعه متن کامل مقاله',
+          ctaKicker: 'پیاده‌سازی عملی',
+          ctaTitle: 'پروژه‌های واقعی پشت این یادداشت‌های فنی را ببینید',
+          ctaDesc: 'بررسی جزئیات معماری، پایگاه داده و تصمیمات فنی در صفحه مطالعات موردی پروژه‌ها.',
+          ctaPrimaryBtn: 'مشاهده پروژه‌ها',
+          ctaSecondaryBtn: 'ارتباط با پارسا',
+          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+          footerBrand: 'پارسا',
+          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+        }
+      },
+
+      articles: {
+        en: [
+          {
+            id: 'cqrs-industrial-telemetry',
+            topic: 'architecture',
+            date: 'SEP 2025',
+            readTime: '7 MIN READ',
+            title: 'Applying CQRS & Async Pipelines to Industrial Telemetry',
+            summary: 'Why separating high-throughput sensor ingestion and computer vision events from operator read models prevents lock contention under factory load.',
+            tags: ['CQRS', 'Async Workers', 'Telemetry'],
+            body: [
+              'In high-frequency industrial environments, write workloads generated by cameras, sensors, and inspection pipelines have fundamentally different latency and consistency characteristics than human operator dashboards.',
+              'By separating command ingestion paths from query projections, we isolate bursty telemetry writes behind asynchronous queues and idempotent handlers while keeping operator queries fast and predictable.',
+              'Pairing structured domain boundaries with audit-grade logging ensures that every state transition remains traceable during operational reviews without degrading real-time throughput.'
+            ]
+          },
+          {
+            id: 'zero-downtime-laravel-to-drf',
+            topic: 'migration',
+            date: 'APR 2025',
+            readTime: '8 MIN READ',
+            title: 'Zero-Downtime Migration from Legacy Laravel to Django REST',
+            summary: 'Practical patterns for strangler-fig cutovers, multilingual parity, query profiling, and OWASP hardening without interrupting active users.',
+            tags: ['Migration', 'DRF', 'OWASP'],
+            body: [
+              'Rewriting a live business platform in a single cutover introduces unnecessary operational risk. An incremental migration strategy lets teams validate behavior, latency, and security controls progressively.',
+              'Before optimizing queries or adding caching layers, baseline profiling exposed redundant joins and unindexed lookups across multilingual endpoints.',
+              'Enforcing strict input validation, authentication boundaries, and structured error contracts early prevented regressions during traffic shifts.'
+            ]
+          },
+          {
+            id: 'rust-unicode-persian-normalization',
+            topic: 'rust',
+            date: 'AUG 2025',
+            readTime: '6 MIN READ',
+            title: 'Designing Deterministic Persian Text Normalization in Rust',
+            summary: 'Handling Arabic vs. Persian character variants, ZWNJ (Half-Space), diacritics, and digit normalization with zero-copy mindset and clear APIs.',
+            tags: ['Rust', 'Unicode', 'persian-normalizer'],
+            body: [
+              'Inconsistent character encodings—such as Arabic Kaf and Yeh variants, mixed Persian/Arabic digits, and inconsistent half-space (ZWNJ) usage—silently break search indexing, deduplication, and NLP pipelines.',
+              'Implementing normalization in Rust provides predictable performance, explicit error and configuration handling, and composable transformation stages.',
+              'Clear, well-tested transformation rules make text preprocessing deterministic across batch jobs and high-throughput services.'
+            ]
+          },
+          {
+            id: 'openapi-first-api-governance',
+            topic: 'migration',
+            date: 'JUN 2026',
+            readTime: '6 MIN READ',
+            title: 'Contract-First API Design with OpenAPI for Multi-Team Systems',
+            summary: 'Using OpenAPI specifications as a single source of truth to align backend security, schema validation, and frontend/partner integrations.',
+            tags: ['OpenAPI', 'API Security', 'Architecture'],
+            body: [
+              'When API contracts live only in informal notes or scattered implementations, integration drift and subtle security gaps quickly appear across teams.',
+              'Treating OpenAPI (Swagger) specifications as an explicit contract clarifies request/response shapes, authentication schemes, and error semantics before implementation spreads.',
+              'Combined with normalized data models and consistent access controls, contract-first design reduces ambiguity in both internal builds and external technical negotiations.'
+            ]
+          }
+        ],
+        fa: [
+          {
+            id: 'cqrs-industrial-telemetry',
+            topic: 'architecture',
+            date: 'شهریور ۱۴۰۴',
+            readTime: 'مطالعه ۷ دقیقه‌ای',
+            title: 'پیاده‌سازی CQRS و صف‌های غیرهمزمان در سامانه‌های تله‌متری صنعتی',
+            summary: 'چرا جداسازی مسیر ثبت داده‌های پرحجم سنسورها و بینایی ماشین از مدل خوانش اپراتورها، از قفل شدن دیتابیس در خط تولید جلوگیری می‌کند؟',
+            tags: ['CQRS', 'Async Workers', 'Telemetry'],
+            body: [
+              'در سامانه‌های صنعتی، بار کاری ناشی از دوربین‌ها، سنسورها و پردازش‌های تصویر از نظر تاخیر و الگوی دسترسی کاملاً متفاوت از کوئری‌های نمایش وضعیت برای اپراتورهاست.',
+              'جداسازی مسیر دستورات (Commands) و ثبت رویدادها از مسیر خوانش (Queries) باعث می‌شود جهش‌های لحظه‌ای داده بدون ایجاد گلوگاه روی گزارش‌ها و داشبوردها پردازش شوند.',
+              'استفاده از لاگینگ ساختاریافته و قابل ممیزی در کنار مرزهای شفاف دامنه، امکان ردیابی دقیق رویدادها را بدون افت کارایی لحظه‌ای فراهم می‌کند.'
+            ]
+          },
+          {
+            id: 'zero-downtime-laravel-to-drf',
+            topic: 'migration',
+            date: 'فروردین ۱۴۰۴',
+            readTime: 'مطالعه ۸ دقیقه‌ای',
+            title: 'مهاجرت بدون وقفه از Laravel قدیمی به Django REST Framework',
+            summary: 'الگوهای عملی برای انتقال مرحله‌به‌مرحله، حفظ هم‌ترازی داده‌های چندزبانه، بهینه‌سازی کوئری‌ها و اعمال کنترل‌های امنیتی OWASP.',
+            tags: ['Migration', 'DRF', 'OWASP'],
+            body: [
+              'بازنویسی ناگهانی یک سامانه فعال در یک مرحله، ریسک عملیاتی بالایی به همراه دارد؛ مهاجرت تدریجی امکان سنجش عملکرد و امنیت را در هر گام فراهم می‌کند.',
+              'پیش از اعمال کشینگ چندلایه، پروفایل کردن کوئری‌ها جوین‌های تکراری و نبود ایندکس در اندپوینت‌های چندزبانه را مشخص کرد.',
+              'رعایت اصول OWASP و یکپارچه‌سازی اعتبارسنجی ورودی‌ها باعث شد انتقال ترافیک بدون اختلال در تجربه کاربران انجام شود.'
+            ]
+          },
+          {
+            id: 'rust-unicode-persian-normalization',
+            topic: 'rust',
+            date: 'مرداد ۱۴۰۴',
+            readTime: 'مطالعه ۶ دقیقه‌ای',
+            title: 'طراحی نرمال‌سازی قطعی متن فارسی با Rust و کنترل نیم‌فاصله',
+            summary: 'مدیریت یکسان‌سازی حروف عربی و فارسی، نیم‌فاصله (ZWNJ)، اعراب و ارقام با رویکردی دقیق، قابل تست و پرسرعت.',
+            tags: ['Rust', 'Unicode', 'persian-normalizer'],
+            body: [
+              'ناهمگونی کاراکترها مانند تفاوت «ک/ي» عربی و فارسی، ترکیب ارقام و استفاده ناهماهنگ از نیم‌فاصله، دقت جست‌وجو و یکسان‌سازی داده‌ها را کاهش می‌دهد.',
+              'استفاده از Rust برای پیاده‌سازی قوانین نرمال‌سازی، عملکرد پایدار و کنترل صریح بر گزینه‌های پردازش متن را در اختیار می‌گذارد.',
+              'تعریف قوانین شفاف و قابل ترکیب کمک می‌کند خروجی پردازش متن در سرویس‌های مختلف کاملاً یکنواخت و قابل پیش‌بینی باشد.'
+            ]
+          },
+          {
+            id: 'openapi-first-api-governance',
+            topic: 'migration',
+            date: 'خرداد ۱۴۰۵',
+            readTime: 'مطالعه ۶ دقیقه‌ای',
+            title: 'حاکمیت بر API با رویکرد قراردادمحور و OpenAPI در تیم‌های چندگانه',
+            summary: 'استفاده از مستندات OpenAPI به عنوان مرجع واحد برای هم‌راستاسازی امنیت، ساختار داده و هماهنگی تیم‌ها و شرکای فنی.',
+            tags: ['OpenAPI', 'API Security', 'Architecture'],
+            body: [
+              'وقتی ساختار API تنها در کد یا یادداشت‌های پراکنده وجود داشته باشد، ناهماهنگی بین سرویس‌ها و ریسک‌های امنیتی سریع‌تر بروز می‌کند.',
+              'تعریف دقیق قراردادها با OpenAPI پیش از توسعه نهایی، شفافیت در ورودی‌ها، خروجی‌ها، احراز هویت و خطاها را تضمین می‌کند.',
+              'ترکیب این رویکرد با مدل داده نرمال‌شده، همکاری بین تیم‌های فنی و مذاکرات تخصصی را بسیار ساختاریافته‌تر می‌کند.'
+            ]
+          }
+        ]
+      }
+    };
+
+    const state = {
+      lang: document.documentElement.getAttribute('lang') || 'en',
+      theme: document.documentElement.getAttribute('data-theme') || 'light',
+      activeTopic: 'all',
+      activeArticleId: null
+    };
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function localizeDigits(str, lang = state.lang) {
+      if (str === null || str === undefined) return '';
+      const text = String(str);
+      if (lang !== 'fa') return text;
+      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatText(str, lang = state.lang) {
+      return escapeHTML(localizeDigits(str, lang));
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('parsa_theme', theme);
+
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      if (theme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      localStorage.setItem('parsa_lang', lang);
+
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
+      syncSectionTypewritersLanguage();
+      renderAll();
+      if (state.activeArticleId) {
+        openArticleModal(state.activeArticleId);
+      }
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNavLinks = document.getElementById('mobile-nav-links');
+      const isEn = state.lang === 'en';
+
+      const logoEn = document.getElementById('brand-logo-en');
+      const logoFa = document.getElementById('brand-logo-fa');
+      if (logoEn && logoFa) {
+        logoEn.classList.toggle('hidden', !isEn);
+        logoFa.classList.toggle('hidden', isEn);
+      }
+
+      const navbarBrandEl = document.getElementById('navbar-brand-name');
+      if (navbarBrandEl) {
+        const brandText = isEn ? 'PARSA' : 'پارسا';
+        navbarBrandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
+        navbarBrandEl.innerHTML = `${escapeHTML(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+      }
+
+      desktopNav.innerHTML = ARTICLES_DATA.nav.map(item => `
+        <a href="${item.href}" class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 ${item.active ? 'nav-active-pill font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+
+      mobileNavLinks.innerHTML = ARTICLES_DATA.nav.map(item => `
+        <a href="${item.href}" class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 ${item.active ? 'nav-active-pill' : ''}">
+          <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${formatText(item.num)}</span>
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderHeroAndFilters() {
+      const t = ARTICLES_DATA.ui[state.lang];
+      const isEn = state.lang === 'en';
+      const year = document.getElementById('current-year')?.textContent || String(new Date().getFullYear());
+
+      document.querySelector('#breadcrumb-home span').textContent = localizeDigits(t.breadcrumbHome);
+      document.getElementById('breadcrumb-current').textContent = localizeDigits(t.breadcrumbCurrent);
+      document.getElementById('page-heading').textContent = localizeDigits(t.pageHeading);
+      document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
+      document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
+
+      document.getElementById('articles-metrics').innerHTML = t.metrics.map(m => `
+        <div class="surface-card p-4">
+          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('list-heading').textContent = localizeDigits(t.listHeading);
+      document.getElementById('topic-filters').innerHTML = Object.entries(t.filters).map(([key, label]) => {
+        const isActive = state.activeTopic === key;
+        return `
+          <button
+            type="button"
+            data-topic="${key}"
+            class="topic-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${isActive ? 'btn-primary border-transparent' : 'btn-secondary'}"
+          >
+            ${formatText(label)}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTopic = btn.getAttribute('data-topic');
+          renderHeroAndFilters();
+          renderArticlesGrid();
+        });
+      });
+
+      document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
+      document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
+      document.getElementById('cta-desc').textContent = localizeDigits(t.ctaDesc);
+      document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
+      document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
+      document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
+
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      if (footerBrandEl) {
+        const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
+        footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+        footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+      }
+
+      const footerCopyEl = document.getElementById('footer-copyright');
+      if (footerCopyEl) {
+        const faYear = localizeDigits(year, 'fa');
+        footerCopyEl.textContent = isEn
+          ? `© ${year} PARSA. All rights reserved.`
+          : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
+      }
+    }
+
+    function renderArticlesGrid() {
+      const t = ARTICLES_DATA.ui[state.lang];
+      const list = ARTICLES_DATA.articles[state.lang];
+      const filtered = state.activeTopic === 'all'
+        ? list
+        : list.filter(a => a.topic === state.activeTopic);
+
+      document.getElementById('articles-grid').innerHTML = filtered.map(art => `
+        <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-3" style="color: var(--text-muted);">
+              <span>${formatText(art.date)}</span>
+              <span style="color: var(--accent-secondary);">${formatText(art.readTime)}</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2.5">${formatText(art.title)}</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">${formatText(art.summary)}</p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${art.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
+            </div>
+            <button
+              type="button"
+              data-article-id="${escapeHTML(art.id)}"
+              class="read-article-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>${formatText(t.readBtn)}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.read-article-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openArticleModal(btn.getAttribute('data-article-id'));
+        });
+      });
+    }
+
+    function openArticleModal(articleId) {
+      const article = ARTICLES_DATA.articles[state.lang].find(a => a.id === articleId);
+      if (!article) return;
+
+      state.activeArticleId = articleId;
+      const modal = document.getElementById('article-modal');
+      document.getElementById('modal-article-meta').textContent = localizeDigits(`${article.date} · ${article.readTime}`);
+      document.getElementById('modal-article-title').textContent = localizeDigits(article.title);
+      document.getElementById('modal-article-body').innerHTML = article.body
+        .map(p => `<p>${formatText(p)}</p>`)
+        .join('');
+      document.getElementById('modal-article-tags').innerHTML = article.tags
+        .map(tag => `<span class="tech-badge">${formatText(tag)}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal() {
+      state.activeArticleId = null;
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderAll() {
+      renderNavigation();
+      renderHeroAndFilters();
+      renderArticlesGrid();
+    }
+
+    function setMobileMenuState(isOpen) {
+      const nav = document.getElementById('mobile-nav');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      nav.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      iconMenu.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    const typewriterControllers = [];
+
+    function getTypewriterTargetText(el) {
+      const lang = state.lang || 'en';
+      if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) return el.getAttribute('data-typewriter-fa');
+      if (lang === 'en' && el.hasAttribute('data-typewriter-en')) return el.getAttribute('data-typewriter-en');
+      return el.getAttribute('data-typewriter') || '';
+    }
+
+    function syncSectionTypewritersLanguage() {
+      typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
+    }
+
+    function initSectionTypewriters() {
+      document.querySelectorAll('[data-typewriter]').forEach((el, index) => {
+        el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
+        const textSpan = el.querySelector('.tw-text');
+        let fullText = getTypewriterTargetText(el);
+        let charIndex = 0;
+        let isDeleting = false;
+        let timerId = null;
+
+        function scheduleNext(fn, delay) {
+          if (timerId !== null) clearTimeout(timerId);
+          timerId = setTimeout(fn, delay);
+        }
+
+        function tick() {
+          if (!isDeleting) {
+            charIndex = Math.min(charIndex + 1, fullText.length);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === fullText.length) {
+              isDeleting = true;
+              scheduleNext(tick, 3500);
+              return;
+            }
+            scheduleNext(tick, 75);
+          } else {
+            charIndex = Math.max(charIndex - 1, 0);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === 0) {
+              isDeleting = false;
+              scheduleNext(tick, 600);
+              return;
+            }
+            scheduleNext(tick, 40);
+          }
+        }
+
+        function resetForCurrentLanguage() {
+          fullText = getTypewriterTargetText(el);
+          charIndex = 0;
+          isDeleting = false;
+          textSpan.textContent = '';
+          scheduleNext(tick, 120);
+        }
+
+        typewriterControllers.push({ resetForCurrentLanguage });
+        scheduleNext(tick, index * 220);
+      });
+    }
+
+    function initCustomScrollController() {
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const percentLabel = document.getElementById('scroll-percent-label');
+      if (!scrollTopBtn || !percentLabel) return;
+
+      let ticking = false;
+      function updateScrollMetrics() {
+        ticking = false;
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        const percentage = scrollableHeight > 0 ? Math.round(Math.min(1, Math.max(0, scrollTop / scrollableHeight)) * 100) : 0;
+
+        percentLabel.textContent = `${percentage}%`;
+        scrollTopBtn.classList.toggle('is-visible', scrollTop > 320);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollMetrics);
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+
+      updateScrollMetrics();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !document.getElementById('mobile-nav').classList.contains('hidden');
+        setMobileMenuState(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        const nav = document.getElementById('mobile-nav');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        if (!nav.classList.contains('hidden') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+          setMobileMenuState(false);
+        }
+      });
+
+      document.getElementById('close-article-modal').addEventListener('click', closeArticleModal);
+      document.getElementById('article-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'article-modal') closeArticleModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.activeArticleId) closeArticleModal();
+      });
+
+      initSectionTypewriters();
+      initCustomScrollController();
+    });
+  </script>
+</body>
+</html>
