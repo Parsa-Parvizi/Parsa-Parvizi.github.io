@@ -198,6 +198,19 @@
       display: inline-block;
     }
 
+    #breadcrumb-bar {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+    }
+    
+    html[lang="fa"] #breadcrumb-bar {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: right;
+      justify-content: flex-start;
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -441,18 +454,17 @@
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb back to index.html -->
-        <div class="mb-6 flex items-center gap-2 text-xs font-mono-tech" style="color: var(--text-muted);">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs" style="color: var(--text-muted);">
           <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
             </svg>
-            <span></span>
+            <span>بازگشت به صفحه اصلی</span>
           </a>
-          <span>/</span>
-          <span id="breadcrumb-current"></span>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current">پروژه‌ها و مطالعات موردی</span>
         </div>
-
         <div class="max-w-3xl">
           <span class="section-index mb-3" data-typewriter="04 // PROJECTS & CASE STUDIES" data-typewriter-en="04 // PROJECTS & CASE STUDIES" data-typewriter-fa="۰۴ // پروژه‌ها و مطالعات موردی">04 // PROJECTS & CASE STUDIES</span>
           <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
