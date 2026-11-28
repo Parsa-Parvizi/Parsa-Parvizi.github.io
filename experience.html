@@ -184,6 +184,38 @@
       text-align: left;
     }
 
+    /* راست‌چین شدن کل Hero در زبان فارسی */
+    html[lang="fa"] section.hairline-b,
+      [dir="rtl"] section.hairline-b {
+        direction: rtl;
+        text-align: right;
+      }
+      
+      /* راست‌چین شدن متن‌ها و کارت‌های متریک داخل Hero */
+      html[lang="fa"] #breadcrumb-bar,
+      html[lang="fa"] #page-heading,
+      html[lang="fa"] #hero-subtitle,
+      html[lang="fa"] #page-summary,
+      html[lang="fa"] #experience-metrics,
+      html[lang="fa"] #experience-metrics > *,
+      html[lang="fa"] #experience-metrics .surface-card,
+      [dir="rtl"] #breadcrumb-bar,
+      [dir="rtl"] #page-heading,
+      [dir="rtl"] #hero-subtitle,
+      [dir="rtl"] #page-summary,
+      [dir="rtl"] #experience-metrics,
+      [dir="rtl"] #experience-metrics > *,
+      [dir="rtl"] #experience-metrics .surface-card {
+        direction: rtl;
+        text-align: right;
+      }
+      
+      /* جلوگیری از به هم ریختن جهت اعداد و عبارات ترکیبی در کارت‌ها */
+      html[lang="fa"] #experience-metrics .font-mono-tech,
+        [dir="rtl"] #experience-metrics .font-mono-tech {
+          unicode-bidi: isolate;
+      }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -421,32 +453,32 @@
        ======================================================================== -->
   <main id="experience-main">
     <!-- Hero Header -->
-    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
-      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+<section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+  <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs" style="color: var(--text-muted);">
-          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span></span>
-          </a>
-          <span id="breadcrumb-sep">/</span>
-          <span id="breadcrumb-current"></span>
-        </div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
+      <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span></span>
+      </a>
+      <span id="breadcrumb-sep">/</span>
+      <span id="breadcrumb-current"></span>
+    </div>
 
-        <div class="max-w-3xl">
-          <span class="section-index mb-3" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
-          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
-          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
-          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+    <div class="max-w-3xl text-start rtl:text-right">
+      <span class="section-index mb-3 inline-block" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
+      <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+      <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+      <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
 
-          <div id="experience-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
-        </div>
-      </div>
-    </section>
+      <div id="experience-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+    </div>
+  </div>
+</section>
 
     <!-- Experience Timeline Grid -->
     <section id="timeline-section" class="py-16 sm:py-24 hairline-b">
