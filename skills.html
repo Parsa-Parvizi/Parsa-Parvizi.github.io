@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARSA. | Technical Stack, Security & Management Domains</title>
+  <meta name="description" content="Technical skills matrix spanning backend engineering, Rust systems programming, cybersecurity, Linux hardening, cloud DevOps, and program management by Parsa Parvizi." />
+  <meta name="theme-color" content="#171A1F" />
+
+  <!-- Icons & Social Link Preview -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
+
+  <!-- Prevent Theme & Language FOUC (Synchronized with index.html) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('parsa_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope, Inter, JetBrains Mono & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Identical to index.html)
+       ========================================================================== */
+    :root {
+      --palette-charcoal: #171A1F;
+      --palette-deep-blue: #263E54;
+      --palette-bronze: #A88B62;
+      --palette-stone: #E9E7E1;
+      --palette-off-white: #F8F8F6;
+
+      --bg-primary: var(--palette-off-white);
+      --bg-surface: var(--palette-stone);
+      --bg-elevated: #FFFFFF;
+      --bg-code: #171A1F;
+      --text-code: #F8F8F6;
+      --text-primary: var(--palette-charcoal);
+      --text-secondary: #4A515B;
+      --text-muted: #717882;
+      --accent-primary: var(--palette-deep-blue);
+      --accent-primary-hover: #1C2F40;
+      --accent-secondary: var(--palette-bronze);
+      --border-hairline: rgba(23, 26, 31, 0.12);
+      --border-strong: rgba(23, 26, 31, 0.24);
+      --header-backdrop: rgba(248, 248, 246, 0.88);
+      --shadow-subtle: 0 4px 20px -2px rgba(23, 26, 31, 0.05);
+
+      --font-en-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--palette-charcoal);
+      --bg-surface: #1E2229;
+      --bg-elevated: #232830;
+      --bg-code: #121418;
+      --text-code: #E9E7E1;
+      --text-primary: var(--palette-off-white);
+      --text-secondary: #A5ACB8;
+      --text-muted: #767E8C;
+      --accent-primary: #3D6487;
+      --accent-primary-hover: #4C7AA3;
+      --accent-secondary: #C2A376;
+      --border-hairline: rgba(248, 248, 246, 0.11);
+      --border-strong: rgba(248, 248, 246, 0.22);
+      --header-backdrop: rgba(23, 26, 31, 0.88);
+      --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & DIRECTIONAL RULES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-secondary) var(--bg-surface);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .typewriter-cursor { animation: none; }
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-body);
+      line-height: 1.65;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] h4,
+    html[lang="en"] .font-heading {
+      font-family: var(--font-en-heading);
+      letter-spacing: -0.02em;
+    }
+
+    html[lang="fa"] body,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] .font-heading {
+      font-family: var(--font-fa);
+      font-feature-settings: "ss01";
+    }
+
+    html[lang="fa"] body {
+      line-height: 1.85;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="fa"] button,
+    html[lang="fa"] a,
+    html[lang="fa"] span,
+    html[lang="fa"] p,
+    html[lang="fa"] li,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] #scroll-top-btn {
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] .font-mono-tech,
+    html[lang="fa"] .tech-badge,
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #skills-grid .font-mono-tech {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    html[lang="fa"] #hero-subtitle {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #site-footer {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] #site-footer .footer-copy-line {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       3. EDITORIAL & ENGINEERING COMPONENT STYLES
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .elevated-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #F8F8F6;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      direction: ltr;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      color: var(--accent-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+      min-height: 1.5rem;
+      vertical-align: top;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa);
+      line-height: 1.65rem;
+      height: 1.65rem;
+      min-height: 1.65rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    .section-index .tw-text {
+      display: inline-block;
+      line-height: inherit;
+      white-space: nowrap;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 0.5em;
+      height: 1em;
+      flex-shrink: 0;
+      background-color: var(--accent-secondary);
+      margin-inline-start: 0.25rem;
+      animation: cursor-blink 0.9s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .engineering-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    .nav-active-pill {
+      background-color: rgba(168, 139, 98, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(168, 139, 98, 0.32);
+    }
+
+    #breadcrumb-bar {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[lang="fa"] #breadcrumb-bar {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: right;
+      justify-content: flex-start;
+    }
+
+    /* Brand-Specific Hover Styles for Skill Badges (Identical to index.html) */
+    .skill-pill {
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .skill-pill--python:hover {
+      border-color: #3776AB !important;
+      background-color: rgba(55, 118, 171, 0.12) !important;
+      color: #2B5B84 !important;
+      box-shadow: 0 4px 12px -4px rgba(55, 118, 171, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--python:hover {
+      border-color: #FFD43B !important;
+      background-color: rgba(55, 118, 171, 0.22) !important;
+      color: #FFE873 !important;
+    }
+
+    .skill-pill--django:hover {
+      border-color: #0C4B33 !important;
+      background-color: rgba(12, 75, 51, 0.12) !important;
+      color: #092E20 !important;
+      box-shadow: 0 4px 12px -4px rgba(12, 75, 51, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--django:hover {
+      border-color: #44B78B !important;
+      background-color: rgba(68, 183, 139, 0.16) !important;
+      color: #7CE0B8 !important;
+    }
+
+    .skill-pill--fastapi:hover {
+      border-color: #009688 !important;
+      background-color: rgba(0, 150, 136, 0.12) !important;
+      color: #00695C !important;
+      box-shadow: 0 4px 12px -4px rgba(0, 150, 136, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--fastapi:hover {
+      border-color: #26A69A !important;
+      background-color: rgba(0, 150, 136, 0.2) !important;
+      color: #64FFDA !important;
+    }
+
+    .skill-pill--graphql:hover {
+      border-color: #E10098 !important;
+      background-color: rgba(225, 0, 152, 0.1) !important;
+      color: #B8007C !important;
+      box-shadow: 0 4px 12px -4px rgba(225, 0, 152, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--graphql:hover {
+      border-color: #F633B9 !important;
+      background-color: rgba(225, 0, 152, 0.18) !important;
+      color: #FF7AD6 !important;
+    }
+
+    .skill-pill--openapi:hover {
+      border-color: #85EA2D !important;
+      background-color: rgba(133, 234, 45, 0.16) !important;
+      color: #2F5E08 !important;
+      box-shadow: 0 4px 12px -4px rgba(133, 234, 45, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--openapi:hover {
+      border-color: #85EA2D !important;
+      background-color: rgba(133, 234, 45, 0.15) !important;
+      color: #A8F563 !important;
+    }
+
+    .skill-pill--vuejs:hover {
+      border-color: #42B883 !important;
+      background-color: rgba(66, 184, 131, 0.13) !important;
+      color: #267A54 !important;
+      box-shadow: 0 4px 12px -4px rgba(66, 184, 131, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--vuejs:hover {
+      border-color: #42B883 !important;
+      background-color: rgba(66, 184, 131, 0.18) !important;
+      color: #7AE0B2 !important;
+    }
+
+    .skill-pill--rust:hover {
+      border-color: #DEA584 !important;
+      background-color: rgba(222, 165, 132, 0.18) !important;
+      color: #6B3A1E !important;
+      box-shadow: 0 4px 12px -4px rgba(183, 65, 14, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--rust:hover {
+      border-color: #F7B28A !important;
+      background-color: rgba(222, 165, 132, 0.18) !important;
+      color: #FFD1B5 !important;
+    }
+
+    .skill-pill--sysdesign:hover {
+      border-color: #2563EB !important;
+      background-color: rgba(37, 99, 235, 0.12) !important;
+      color: #1D4ED8 !important;
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--sysdesign:hover {
+      border-color: #60A5FA !important;
+      background-color: rgba(59, 130, 246, 0.18) !important;
+      color: #93C5FD !important;
+    }
+
+    .skill-pill--dist:hover {
+      border-color: #4F46E5 !important;
+      background-color: rgba(79, 70, 229, 0.12) !important;
+      color: #3730A3 !important;
+      box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--dist:hover {
+      border-color: #818CF8 !important;
+      background-color: rgba(99, 102, 241, 0.18) !important;
+      color: #A5B4FC !important;
+    }
+
+    .skill-pill--arch:hover {
+      border-color: #0284C7 !important;
+      background-color: rgba(2, 132, 199, 0.12) !important;
+      color: #0369A1 !important;
+      box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--arch:hover {
+      border-color: #38BDF8 !important;
+      background-color: rgba(14, 165, 233, 0.18) !important;
+      color: #7DD3FC !important;
+    }
+
+    .skill-pill--ddd:hover {
+      border-color: #7C3AED !important;
+      background-color: rgba(124, 58, 237, 0.12) !important;
+      color: #5B21B6 !important;
+      box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--ddd:hover {
+      border-color: #A78BFA !important;
+      background-color: rgba(139, 92, 246, 0.18) !important;
+      color: #C4B5FD !important;
+    }
+
+    .skill-pill--solid:hover {
+      border-color: #0D9488 !important;
+      background-color: rgba(13, 148, 136, 0.12) !important;
+      color: #0F766E !important;
+      box-shadow: 0 4px 12px -4px rgba(13, 148, 136, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--solid:hover {
+      border-color: #2DD4BF !important;
+      background-color: rgba(20, 184, 166, 0.18) !important;
+      color: #5EEAD4 !important;
+    }
+
+    .skill-pill--postgres:hover {
+      border-color: #336791 !important;
+      background-color: rgba(51, 103, 145, 0.13) !important;
+      color: #244C6D !important;
+      box-shadow: 0 4px 12px -4px rgba(51, 103, 145, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--postgres:hover {
+      border-color: #699ECA !important;
+      background-color: rgba(51, 103, 145, 0.24) !important;
+      color: #A3C9E8 !important;
+    }
+
+    .skill-pill--redis:hover {
+      border-color: #DC382D !important;
+      background-color: rgba(220, 56, 45, 0.12) !important;
+      color: #A42219 !important;
+      box-shadow: 0 4px 12px -4px rgba(220, 56, 45, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--redis:hover {
+      border-color: #FF5A4F !important;
+      background-color: rgba(220, 56, 45, 0.2) !important;
+      color: #FF8E87 !important;
+    }
+
+    .skill-pill--celery:hover {
+      border-color: #FF6600 !important;
+      background-color: rgba(255, 102, 0, 0.12) !important;
+      color: #C24E00 !important;
+      box-shadow: 0 4px 12px -4px rgba(255, 102, 0, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--celery:hover {
+      border-color: #FF8533 !important;
+      background-color: rgba(255, 102, 0, 0.2) !important;
+      color: #FFB380 !important;
+    }
+
+    .skill-pill--elk:hover {
+      border-color: #FEC514 !important;
+      background-color: rgba(254, 197, 20, 0.18) !important;
+      color: #7A5900 !important;
+      box-shadow: 0 4px 12px -4px rgba(0, 169, 229, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--elk:hover {
+      border-color: #00A9E5 !important;
+      background-color: rgba(0, 169, 229, 0.18) !important;
+      color: #FEC514 !important;
+    }
+
+    .skill-pill--powerbi:hover {
+      border-color: #F2C811 !important;
+      background-color: rgba(242, 200, 17, 0.18) !important;
+      color: #6E5800 !important;
+      box-shadow: 0 4px 12px -4px rgba(242, 200, 17, 0.38);
+    }
+    [data-theme="dark"] .skill-pill--powerbi:hover {
+      border-color: #F2C811 !important;
+      background-color: rgba(242, 200, 17, 0.16) !important;
+      color: #FFE047 !important;
+    }
+
+    .skill-pill--queryopt:hover {
+      border-color: #059669 !important;
+      background-color: rgba(5, 150, 105, 0.12) !important;
+      color: #047857 !important;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--queryopt:hover {
+      border-color: #34D399 !important;
+      background-color: rgba(16, 185, 129, 0.18) !important;
+      color: #6EE7B7 !important;
+    }
+
+    .skill-pill--linux:hover {
+      border-color: #FCC624 !important;
+      background-color: rgba(252, 198, 36, 0.18) !important;
+      color: #5C4500 !important;
+      box-shadow: 0 4px 12px -4px rgba(252, 198, 36, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--linux:hover {
+      border-color: #FCC624 !important;
+      background-color: rgba(252, 198, 36, 0.16) !important;
+      color: #FFD95A !important;
+    }
+
+    .skill-pill--security:hover {
+      border-color: #E11D48 !important;
+      background-color: rgba(225, 29, 72, 0.11) !important;
+      color: #BE123C !important;
+      box-shadow: 0 4px 12px -4px rgba(225, 29, 72, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--security:hover {
+      border-color: #FB7185 !important;
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      color: #FDA4AF !important;
+    }
+
+    .skill-pill--owasp:hover {
+      border-color: #1D4ED8 !important;
+      background-color: rgba(29, 78, 216, 0.12) !important;
+      color: #1E40AF !important;
+      box-shadow: 0 4px 12px -4px rgba(29, 78, 216, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--owasp:hover {
+      border-color: #60A5FA !important;
+      background-color: rgba(59, 130, 246, 0.18) !important;
+      color: #93C5FD !important;
+    }
+
+    .skill-pill--comptia:hover {
+      border-color: #C8102E !important;
+      background-color: rgba(200, 16, 46, 0.11) !important;
+      color: #9F0B23 !important;
+      box-shadow: 0 4px 12px -4px rgba(200, 16, 46, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--comptia:hover {
+      border-color: #F43F5E !important;
+      background-color: rgba(225, 29, 72, 0.18) !important;
+      color: #FDA4AF !important;
+    }
+
+    .skill-pill--network:hover {
+      border-color: #0E7490 !important;
+      background-color: rgba(14, 116, 144, 0.12) !important;
+      color: #155E75 !important;
+      box-shadow: 0 4px 12px -4px rgba(14, 116, 144, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--network:hover {
+      border-color: #22D3EE !important;
+      background-color: rgba(6, 182, 212, 0.18) !important;
+      color: #67E8F9 !important;
+    }
+
+    .skill-pill--docker:hover {
+      border-color: #2496ED !important;
+      background-color: rgba(36, 150, 237, 0.12) !important;
+      color: #166EB3 !important;
+      box-shadow: 0 4px 12px -4px rgba(36, 150, 237, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--docker:hover {
+      border-color: #49AEFC !important;
+      background-color: rgba(36, 150, 237, 0.2) !important;
+      color: #82C8FF !important;
+    }
+
+    .skill-pill--aws:hover {
+      border-color: #FF9900 !important;
+      background-color: rgba(255, 153, 0, 0.13) !important;
+      color: #B86E00 !important;
+      box-shadow: 0 4px 12px -4px rgba(255, 153, 0, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--aws:hover {
+      border-color: #FF9900 !important;
+      background-color: rgba(255, 153, 0, 0.18) !important;
+      color: #FFB84D !important;
+    }
+
+    .skill-pill--terraform:hover {
+      border-color: #7B42BC !important;
+      background-color: rgba(123, 66, 188, 0.12) !important;
+      color: #5B2E91 !important;
+      box-shadow: 0 4px 12px -4px rgba(123, 66, 188, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--terraform:hover {
+      border-color: #A26BE3 !important;
+      background-color: rgba(123, 66, 188, 0.2) !important;
+      color: #C79FF5 !important;
+    }
+
+    .skill-pill--cicd:hover {
+      border-color: #FC6D26 !important;
+      background-color: rgba(252, 109, 38, 0.12) !important;
+      color: #C24B10 !important;
+      box-shadow: 0 4px 12px -4px rgba(252, 109, 38, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--cicd:hover {
+      border-color: #FF8A4F !important;
+      background-color: rgba(252, 109, 38, 0.2) !important;
+      color: #FFB38C !important;
+    }
+
+    .skill-pill--prometheus:hover {
+      border-color: #E6522C !important;
+      background-color: rgba(230, 82, 44, 0.12) !important;
+      color: #B0391A !important;
+      box-shadow: 0 4px 12px -4px rgba(230, 82, 44, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--prometheus:hover {
+      border-color: #FF7552 !important;
+      background-color: rgba(230, 82, 44, 0.2) !important;
+      color: #FFA38C !important;
+    }
+
+    .skill-pill--git:hover {
+      border-color: #F05032 !important;
+      background-color: rgba(240, 80, 50, 0.12) !important;
+      color: #B8351C !important;
+      box-shadow: 0 4px 12px -4px rgba(240, 80, 50, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--git:hover {
+      border-color: #FF7359 !important;
+      background-color: rgba(240, 80, 50, 0.2) !important;
+      color: #FFA191 !important;
+    }
+
+    .skill-pill--pmi:hover {
+      border-color: #4F2D7F !important;
+      background-color: rgba(79, 45, 127, 0.12) !important;
+      color: #361D59 !important;
+      box-shadow: 0 4px 12px -4px rgba(79, 45, 127, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--pmi:hover {
+      border-color: #9D73D9 !important;
+      background-color: rgba(124, 77, 191, 0.22) !important;
+      color: #C4A5F2 !important;
+    }
+
+    .skill-pill--ibm:hover {
+      border-color: #0F62FE !important;
+      background-color: rgba(15, 98, 254, 0.12) !important;
+      color: #0043CE !important;
+      box-shadow: 0 4px 12px -4px rgba(15, 98, 254, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--ibm:hover {
+      border-color: #4589FF !important;
+      background-color: rgba(15, 98, 254, 0.22) !important;
+      color: #78A9FF !important;
+    }
+
+    .skill-pill--googlems:hover {
+      border-color: #4285F4 !important;
+      background-color: rgba(66, 133, 244, 0.12) !important;
+      color: #1A56DB !important;
+      box-shadow: 0 4px 12px -4px rgba(66, 133, 244, 0.35);
+    }
+    [data-theme="dark"] .skill-pill--googlems:hover {
+      border-color: #669DF6 !important;
+      background-color: rgba(66, 133, 244, 0.2) !important;
+      color: #9EC0FA !important;
+    }
+
+    .skill-pill--leadership:hover {
+      border-color: #B45309 !important;
+      background-color: rgba(180, 83, 9, 0.12) !important;
+      color: #92400E !important;
+      box-shadow: 0 4px 12px -4px rgba(180, 83, 9, 0.32);
+    }
+    [data-theme="dark"] .skill-pill--leadership:hover {
+      border-color: #F59E0B !important;
+      background-color: rgba(217, 119, 6, 0.2) !important;
+      color: #FCD34D !important;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface);
+      border-inline-start: 1px solid var(--border-hairline);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 9999px;
+      border: 2px solid var(--bg-surface);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-secondary); }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      inset-inline-end: 1.5rem;
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, border-color 0.2s ease;
+    }
+    .scroll-top-fab.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#A88B62]/25">
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION (Synchronized with index.html)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        </svg>
+        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg>
+        <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
+          PARSA<span style="color: var(--accent-secondary);">.</span>
+        </span>
+      </a>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation"></nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-label">FA</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+          <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
+      <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT: SKILLS & CERTIFICATIONS MATRIX
+       ======================================================================== -->
+  <main id="skills-main">
+    <!-- Hero Header -->
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs" style="color: var(--text-muted);">
+          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span></span>
+          </a>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current"></span>
+        </div>
+
+        <div class="max-w-3xl">
+          <span class="section-index mb-3" data-typewriter="04 // SKILLS" data-typewriter-en="04 // SKILLS" data-typewriter-fa="۰۴ // مهارت‌ها">04 // SKILLS</span>
+          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+
+          <div id="skills-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section id="matrix-section" class="py-16 sm:py-24 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="section-index mb-2" data-typewriter="CAPABILITIES // MATRIX" data-typewriter-en="CAPABILITIES // MATRIX" data-typewriter-fa="تخصص‌ها // ماتریس مهارت‌ها">CAPABILITIES // MATRIX</span>
+            <h2 id="matrix-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+          </div>
+
+          <!-- Domain Filter Tabs -->
+          <div id="domain-filters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="projects.html" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="index.html#contact" id="cta-secondary-btn" class="btn-secondary px-5 py-3.5 text-sm font-medium"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER (Identical to index.html)
+       ======================================================================== -->
+  <footer id="site-footer" class="hairline-t py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+        <span id="footer-tagline"></span>
+      </div>
+      <div id="footer-copyright" class="footer-copy-line font-mono-tech">
+        © <span id="current-year"></span> PARSA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top Action -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="Scroll to top"
+    class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
+  >
+    <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <script>
+    const SKILLS_DATA = {
+      nav: [
+        { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html#home' },
+        { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'index.html#about' },
+        { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
+        { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html', active: true },
+        { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
+        { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'index.html#articles' },
+        { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'index.html#books' },
+        { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+      ],
+
+      ui: {
+        en: {
+          breadcrumbHome: 'Back to Portfolio',
+          breadcrumbCurrent: 'Skills & Domains',
+          pageHeading: 'Technical Stack, Security & Management Domains',
+          heroSubtitle: 'Backend Engineering · Systems Rust · Cybersecurity · Cloud DevOps · Program Management',
+          pageSummary: 'A multidisciplinary matrix spanning backend engineering, systems programming, cybersecurity, cloud DevOps, and certified program management.',
+          metrics: [
+            { value: '6 DOMAINS', label: 'Core Engineering Matrix' },
+            { value: '35+ TOOLS', label: 'Production Stack & Standards' },
+            { value: 'LPIC / CEH', label: 'Linux & Security Hardening' },
+            { value: 'MBA / PMP', label: 'Certified Program Delivery' }
+          ],
+          matrixHeading: 'Core Technical & Leadership Domains',
+          filters: {
+            all: 'All Domains',
+            engineering: 'Backend & Architecture',
+            data: 'Data & Infrastructure',
+            security: 'Security & Linux',
+            management: 'Management & Strategy'
+          },
+          ctaKicker: 'APPLIED IN PRODUCTION',
+          ctaTitle: 'See How These Technologies Come Together in Real Systems',
+          ctaDesc: 'Inspect full database schemas, OpenAPI specifications, security controls, and architectural trade-offs across selected case studies.',
+          ctaPrimaryBtn: 'Explore Case Studies',
+          ctaSecondaryBtn: 'Start a Conversation',
+          footerTagline: 'Software Engineer · Backend & Architecture'
+        },
+        fa: {
+          breadcrumbHome: 'بازگشت به صفحه اصلی',
+          breadcrumbCurrent: 'مهارت‌ها و حوزه‌های تخصصی',
+          pageHeading: 'پشته فناوری، امنیت سایبری و مدیریت برنامه',
+          heroSubtitle: 'مهندسی بک‌اند · برنامه‌نویسی سیستمی Rust · امنیت سایبری · دواپس ابری · مدیریت برنامه',
+          pageSummary: 'ترکیبی جامع از مهندسی بک‌اند، برنامه‌نویسی سیستمی با Rust، امنیت تهاجمی و دفاعی، دواپس ابری و مدیریت پروژه استاندارد.',
+          metrics: [
+            { value: '۶ حوزه', label: 'ماتریس جامع تخصصی' },
+            { value: '۳۵+ ابزار', label: 'فناوری‌ها و استانداردهای عملیاتی' },
+            { value: 'LPIC / CEH', label: 'امنیت سایبری و لینوکس پیشرفته' },
+            { value: 'MBA / PMP', label: 'مدیریت پروژه و رهبری فنی' }
+          ],
+          matrixHeading: 'حوزه‌های تخصصی فنی و مدیریتی',
+          filters: {
+            all: 'همه حوزه‌ها',
+            engineering: 'بک‌اند و معماری',
+            data: 'داده و زیرساخت',
+            security: 'امنیت و لینوکس',
+            management: 'مدیریت و استراتژی'
+          },
+          ctaKicker: 'کاربرد در پروژه‌های واقعی',
+          ctaTitle: 'مشاهده پیاده‌سازی این فناوری‌ها در سیستم‌های عملیاتی',
+          ctaDesc: 'اسکیمای پایگاه داده، قراردادهای OpenAPI، کنترل‌های امنیتی و تصمیمات معماری را در مطالعات موردی پروژه‌ها بررسی کنید.',
+          ctaPrimaryBtn: 'بررسی مطالعات موردی پروژه‌ها',
+          ctaSecondaryBtn: 'ارتباط و همکاری',
+          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+          footerBrand: 'پارسا',
+          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+        }
+      },
+
+      domains: [
+        {
+          filterKey: 'engineering',
+          code: 'DOMAIN // 01',
+          faCode: 'حوزه // ۰۱',
+          enTitle: 'Web Backend & Frontend Engineering',
+          faTitle: 'مهندسی بک‌اند و توسعه وب',
+          enDesc: 'Designing high-concurrency REST/GraphQL APIs, real-time sockets, and responsive operator interfaces.',
+          faDesc: 'طراحی و توسعه APIهای پرسرعت REST و GraphQL، ارتباطات بلادرنگ و رابط‌های کاربری واکنش‌گرا.',
+          items: ['Python', 'Django & Django REST Framework', 'FastAPI & Flask', 'GraphQL & REST APIs', 'OpenAPI (Swagger)', 'JavaScript & Vue.js']
+        },
+        {
+          filterKey: 'engineering',
+          code: 'DOMAIN // 02',
+          faCode: 'حوزه // ۰۲',
+          enTitle: 'Systems Programming & Software Architecture',
+          faTitle: 'برنامه‌نویسی سیستمی و معماری نرم‌افزار',
+          enDesc: 'Building memory-safe libraries in Rust and structuring resilient enterprise domains with clean patterns.',
+          faDesc: 'توسعه کتابخانه‌های ایمن و پرسرعت با Rust و معماری سیستم‌های توزیع‌شده مبتنی بر الگوهای استاندارد.',
+          items: ['Rust', 'System Design', 'Distributed Systems', 'Microservices & Modular Monoliths', 'DDD / BDD & CQRS', 'SOLID & Design Patterns']
+        },
+        {
+          filterKey: 'data',
+          code: 'DOMAIN // 03',
+          faCode: 'حوزه // ۰۳',
+          enTitle: 'Data Architecture, Queues & Analytics',
+          faTitle: 'معماری پایگاه داده، صف‌ها و تحلیل داده',
+          enDesc: 'Modeling relational & NoSQL stores, distributed task workers, observability logs, and BI automation.',
+          faDesc: 'مدل‌سازی پایگاه‌های داده رابطه‌ای و غیررابطه‌ای، پردازشگرهای صف توزیع‌شده و تحلیل داده.',
+          items: ['PostgreSQL & MySQL', 'MongoDB & Redis', 'Celery & RabbitMQ', 'ELK Stack', 'Power BI & Python ETL', 'Query & Index Optimization']
+        },
+        {
+          filterKey: 'security',
+          code: 'DOMAIN // 04',
+          faCode: 'حوزه // ۰۴',
+          enTitle: 'Cybersecurity & Linux Hardening',
+          faTitle: 'امنیت سایبری و مقاوم‌سازی لینوکس',
+          enDesc: 'Offensive security testing, OWASP mitigation, firewall/VPN architecture, and enterprise Linux administration.',
+          faDesc: 'ارزیابی امنیتی، مقابله با آسیب‌پذیری‌های OWASP، پیکربندی فایروال و مدیریت پیشرفته سرورهای لینوکس.',
+          items: ['LPIC-1, LPIC-2 & LPIC-3', 'CEH & CySA+', 'PWK (Penetration Testing)', 'OWASP Top 10 & API Security', 'CompTIA Security+ & Network+', 'Firewalls, DNS & VPN']
+        },
+        {
+          filterKey: 'data',
+          code: 'DOMAIN // 05',
+          faCode: 'حوزه // ۰۵',
+          enTitle: 'Cloud Infrastructure & DevOps',
+          faTitle: 'زیرساخت ابری و دواپس (DevOps)',
+          enDesc: 'Automating CI/CD delivery pipelines, infrastructure-as-code, container orchestration, and telemetry.',
+          faDesc: 'خودکارسازی پایپ‌لاین‌های استقرار، زیرساخت به عنوان کد (IaC)، کانتینرسازی و مانیتورینگ سیستم‌ها.',
+          items: ['Docker & Nginx', 'AWS (SAA) & Cloud+', 'Terraform & Ansible', 'GitHub Actions & GitLab CI', 'Prometheus Monitoring', 'Git / GitHub / GitLab']
+        },
+        {
+          filterKey: 'management',
+          code: 'DOMAIN // 06',
+          faCode: 'حوزه // ۰۶',
+          enTitle: 'Program & Project Management',
+          faTitle: 'مدیریت برنامه، پروژه و استراتژی',
+          enDesc: 'Aligning technical roadmaps with business KPIs, cross-functional leadership, and agile/hybrid delivery.',
+          faDesc: 'هم‌راستاسازی نقشه راه فنی با اهداف کسب‌وکار، رهبری تیم‌های چندتخصصی و تحویل ساختاریافته پروژه‌ها.',
+          items: ['MBA & PMP', 'IBM Program Management', 'Google & Microsoft PM', 'CompTIA Project+', 'Technical Mentorship', 'Cross-Cultural Negotiation']
+        }
+      ]
+    };
+
+    const state = {
+      lang: document.documentElement.getAttribute('lang') || 'en',
+      theme: document.documentElement.getAttribute('data-theme') || 'light',
+      activeFilter: 'all'
+    };
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function localizeDigits(str, lang = state.lang) {
+      if (str === null || str === undefined) return '';
+      const text = String(str);
+      if (lang !== 'fa') return text;
+      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatText(str, lang = state.lang) {
+      return escapeHTML(localizeDigits(str, lang));
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('parsa_theme', theme);
+
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      if (theme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      localStorage.setItem('parsa_lang', lang);
+
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
+      syncSectionTypewritersLanguage();
+      renderAll();
+    }
+
+    function getSkillHoverClass(skillName) {
+      const map = {
+        'Python': 'skill-pill--python',
+        'Django & Django REST Framework': 'skill-pill--django',
+        'FastAPI & Flask': 'skill-pill--fastapi',
+        'GraphQL & REST APIs': 'skill-pill--graphql',
+        'OpenAPI (Swagger)': 'skill-pill--openapi',
+        'JavaScript & Vue.js': 'skill-pill--vuejs',
+        'Rust': 'skill-pill--rust',
+        'System Design': 'skill-pill--sysdesign',
+        'Distributed Systems': 'skill-pill--dist',
+        'Microservices & Modular Monoliths': 'skill-pill--arch',
+        'DDD / BDD & CQRS': 'skill-pill--ddd',
+        'SOLID & Design Patterns': 'skill-pill--solid',
+        'PostgreSQL & MySQL': 'skill-pill--postgres',
+        'MongoDB & Redis': 'skill-pill--redis',
+        'Celery & RabbitMQ': 'skill-pill--celery',
+        'ELK Stack': 'skill-pill--elk',
+        'Power BI & Python ETL': 'skill-pill--powerbi',
+        'Query & Index Optimization': 'skill-pill--queryopt',
+        'LPIC-1, LPIC-2 & LPIC-3': 'skill-pill--linux',
+        'CEH & CySA+': 'skill-pill--security',
+        'PWK (Penetration Testing)': 'skill-pill--security',
+        'OWASP Top 10 & API Security': 'skill-pill--owasp',
+        'CompTIA Security+ & Network+': 'skill-pill--comptia',
+        'Firewalls, DNS & VPN': 'skill-pill--network',
+        'Docker & Nginx': 'skill-pill--docker',
+        'AWS (SAA) & Cloud+': 'skill-pill--aws',
+        'Terraform & Ansible': 'skill-pill--terraform',
+        'GitHub Actions & GitLab CI': 'skill-pill--cicd',
+        'Prometheus Monitoring': 'skill-pill--prometheus',
+        'Git / GitHub / GitLab': 'skill-pill--git',
+        'MBA & PMP': 'skill-pill--pmi',
+        'IBM Program Management': 'skill-pill--ibm',
+        'Google & Microsoft PM': 'skill-pill--googlems',
+        'CompTIA Project+': 'skill-pill--comptia',
+        'Technical Mentorship': 'skill-pill--leadership',
+        'Cross-Cultural Negotiation': 'skill-pill--leadership'
+      };
+      return map[skillName] || 'skill-pill--sysdesign';
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNavLinks = document.getElementById('mobile-nav-links');
+      const isEn = state.lang === 'en';
+
+      const logoEn = document.getElementById('brand-logo-en');
+      const logoFa = document.getElementById('brand-logo-fa');
+      if (logoEn && logoFa) {
+        logoEn.classList.toggle('hidden', !isEn);
+        logoFa.classList.toggle('hidden', isEn);
+      }
+
+      const navbarBrandEl = document.getElementById('navbar-brand-name');
+      if (navbarBrandEl) {
+        const brandText = isEn ? 'PARSA' : 'پارسا';
+        navbarBrandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
+        navbarBrandEl.innerHTML = `${escapeHTML(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+      }
+
+      desktopNav.innerHTML = SKILLS_DATA.nav.map(item => `
+        <a href="${item.href}" class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 ${item.active ? 'nav-active-pill font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+
+      mobileNavLinks.innerHTML = SKILLS_DATA.nav.map(item => `
+        <a href="${item.href}" class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 ${item.active ? 'nav-active-pill' : ''}">
+          <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${formatText(item.num)}</span>
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderHeroAndFilters() {
+      const t = SKILLS_DATA.ui[state.lang];
+      const isEn = state.lang === 'en';
+      const year = document.getElementById('current-year')?.textContent || String(new Date().getFullYear());
+
+      document.querySelector('#breadcrumb-home span').textContent = localizeDigits(t.breadcrumbHome);
+      document.getElementById('breadcrumb-current').textContent = localizeDigits(t.breadcrumbCurrent);
+      document.getElementById('page-heading').textContent = localizeDigits(t.pageHeading);
+      document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
+      document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
+
+      document.getElementById('skills-metrics').innerHTML = t.metrics.map(m => `
+        <div class="surface-card p-4">
+          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('matrix-heading').textContent = localizeDigits(t.matrixHeading);
+      document.getElementById('domain-filters').innerHTML = Object.entries(t.filters).map(([key, label]) => {
+        const isActive = state.activeFilter === key;
+        return `
+          <button
+            type="button"
+            data-filter="${key}"
+            class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${isActive ? 'btn-primary border-transparent' : 'btn-secondary'}"
+          >
+            ${formatText(label)}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.getAttribute('data-filter');
+          renderHeroAndFilters();
+          renderSkillsGrid();
+        });
+      });
+
+      document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
+      document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
+      document.getElementById('cta-desc').textContent = localizeDigits(t.ctaDesc);
+      document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
+      document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
+      document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
+
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      if (footerBrandEl) {
+        const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
+        footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+        footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+      }
+
+      const footerCopyEl = document.getElementById('footer-copyright');
+      if (footerCopyEl) {
+        const faYear = localizeDigits(year, 'fa');
+        footerCopyEl.textContent = isEn
+          ? `© ${year} PARSA. All rights reserved.`
+          : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
+      }
+    }
+
+    function renderSkillsGrid() {
+      const isEn = state.lang === 'en';
+      const filtered = state.activeFilter === 'all'
+        ? SKILLS_DATA.domains
+        : SKILLS_DATA.domains.filter(d => d.filterKey === state.activeFilter);
+
+      document.getElementById('skills-grid').innerHTML = filtered.map(group => `
+        <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-mono-tech text-xs block mb-2" style="color: var(--accent-secondary);">${formatText(isEn ? group.code : (group.faCode || group.code))}</span>
+            <h3 class="text-xl font-bold mb-2">${formatText(isEn ? group.enTitle : group.faTitle)}</h3>
+            <p class="text-sm mb-5" style="color: var(--text-secondary);">${formatText(isEn ? group.enDesc : group.faDesc)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 hairline-t">
+            ${group.items.map(skill => `<span class="tech-badge skill-pill ${getSkillHoverClass(skill)}">${formatText(skill)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderNavigation();
+      renderHeroAndFilters();
+      renderSkillsGrid();
+    }
+
+    function setMobileMenuState(isOpen) {
+      const nav = document.getElementById('mobile-nav');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      nav.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      iconMenu.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    const typewriterControllers = [];
+
+    function getTypewriterTargetText(el) {
+      const lang = state.lang || 'en';
+      if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) return el.getAttribute('data-typewriter-fa');
+      if (lang === 'en' && el.hasAttribute('data-typewriter-en')) return el.getAttribute('data-typewriter-en');
+      return el.getAttribute('data-typewriter') || '';
+    }
+
+    function syncSectionTypewritersLanguage() {
+      typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
+    }
+
+    function initSectionTypewriters() {
+      document.querySelectorAll('[data-typewriter]').forEach((el, index) => {
+        el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
+        const textSpan = el.querySelector('.tw-text');
+        let fullText = getTypewriterTargetText(el);
+        let charIndex = 0;
+        let isDeleting = false;
+        let timerId = null;
+
+        function scheduleNext(fn, delay) {
+          if (timerId !== null) clearTimeout(timerId);
+          timerId = setTimeout(fn, delay);
+        }
+
+        function tick() {
+          if (!isDeleting) {
+            charIndex = Math.min(charIndex + 1, fullText.length);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === fullText.length) {
+              isDeleting = true;
+              scheduleNext(tick, 3500);
+              return;
+            }
+            scheduleNext(tick, 75);
+          } else {
+            charIndex = Math.max(charIndex - 1, 0);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === 0) {
+              isDeleting = false;
+              scheduleNext(tick, 600);
+              return;
+            }
+            scheduleNext(tick, 40);
+          }
+        }
+
+        function resetForCurrentLanguage() {
+          fullText = getTypewriterTargetText(el);
+          charIndex = 0;
+          isDeleting = false;
+          textSpan.textContent = '';
+          scheduleNext(tick, 120);
+        }
+
+        typewriterControllers.push({ resetForCurrentLanguage });
+        scheduleNext(tick, index * 220);
+      });
+    }
+
+    function initCustomScrollController() {
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const percentLabel = document.getElementById('scroll-percent-label');
+      if (!scrollTopBtn || !percentLabel) return;
+
+      let ticking = false;
+      function updateScrollMetrics() {
+        ticking = false;
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        const percentage = scrollableHeight > 0 ? Math.round(Math.min(1, Math.max(0, scrollTop / scrollableHeight)) * 100) : 0;
+
+        percentLabel.textContent = `${percentage}%`;
+        scrollTopBtn.classList.toggle('is-visible', scrollTop > 320);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollMetrics);
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+
+      updateScrollMetrics();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !document.getElementById('mobile-nav').classList.contains('hidden');
+        setMobileMenuState(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        const nav = document.getElementById('mobile-nav');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        if (!nav.classList.contains('hidden') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+          setMobileMenuState(false);
+        }
+      });
+
+      initSectionTypewriters();
+      initCustomScrollController();
+    });
+  </script>
+</body>
+</html>
