@@ -185,6 +185,19 @@
       text-align: left;
     }
 
+    .section-title-rtl {
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+    
+    /* برای مواردی که عبارت لاتین یا نماد ریاضی مثل 3NF + ACID دارند */
+    .section-title-rtl .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
