@@ -184,6 +184,21 @@
       text-align: left;
     }
 
+    #breadcrumb-bar {
+      font-family: var(--font-mono);
+    }
+    
+    html[lang="fa"] #breadcrumb-bar {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: right;
+      justify-content: flex-start;
+    }
+    
+    html[lang="fa"] #breadcrumb-sep {
+      font-family: var(--font-fa);
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -427,7 +442,7 @@
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb back to index.html -->
-        <div class="mb-6 flex items-center gap-2 text-xs font-mono-tech" style="color: var(--text-muted);">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs" style="color: var(--text-muted);">
           <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
               <line x1="19" y1="12" x2="5" y2="12" />
@@ -435,7 +450,7 @@
             </svg>
             <span></span>
           </a>
-          <span>/</span>
+          <span id="breadcrumb-sep" class="font-mono-tech">/</span>
           <span id="breadcrumb-current"></span>
         </div>
 
