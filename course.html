@@ -467,23 +467,23 @@
     <!-- YouTube Hub & Fluent Python Playlist Section -->
     <section id="youtube-hub" class="py-12 sm:py-16 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="surface-card p-6 sm:p-8">
+        <div class="surface-card p-6 sm:p-8 relative overflow-hidden" style="border-color: rgba(255, 0, 0, 0.24); box-shadow: 0 10px 28px -12px rgba(255, 0, 0, 0.14);">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 hairline-b">
             <div class="flex items-start sm:items-center gap-3.5">
-              <span class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border" style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--accent-secondary);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border" style="background-color: rgba(255, 0, 0, 0.08); border-color: rgba(255, 0, 0, 0.35); color: #FF4E45;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                  <polygon points="10 15.2 15.2 11.75 10 8.3 10 15.2" fill="#171A1F" />
                 </svg>
               </span>
               <div>
-                <span id="yt-hub-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-1" style="color: var(--accent-secondary);"></span>
+                <span id="yt-hub-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-1" style="color: #FF4E45;"></span>
                 <h2 id="yt-hub-title" class="text-xl sm:text-2xl font-bold"></h2>
                 <p id="yt-hub-desc" class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);"></p>
               </div>
             </div>
 
-            <a href="https://www.youtube.com/@Parsasoftware" target="_blank" rel="noopener noreferrer" id="yt-channel-btn" class="btn-primary px-5 py-3 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-center">
+            <a href="https://www.youtube.com/@Parsasoftware" target="_blank" rel="noopener noreferrer" id="yt-channel-btn" class="px-5 py-3 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-center text-white transition-transform duration-150 hover:scale-[1.02]" style="background-color: #DC2626; box-shadow: 0 6px 18px -6px rgba(220, 38, 38, 0.55);">
               <span></span>
               <svg class="rtl:-scale-x-100" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7" />
@@ -493,10 +493,16 @@
           </div>
 
           <!-- TODO: Add Fluent Python YouTube Playlist link here later (e.g., https://www.youtube.com/playlist?list=...) -->
-          <a id="fluent-python-playlist-link" href="" target="_blank" rel="noopener noreferrer" class="elevated-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:border-[#A88B62]">
+          <a id="fluent-python-playlist-link" href="" target="_blank" rel="noopener noreferrer" class="elevated-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:border-[#FF4E45]">
             <div class="flex items-start sm:items-center gap-4">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-mono-tech text-xs font-bold border" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--accent-secondary);">
-                PY
+              <!-- Fluent Python Book Tutorial Playlist Custom Icon -->
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border" style="background-color: var(--bg-surface); border-color: rgba(168, 139, 98, 0.45); color: var(--accent-secondary);" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H14v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" />
+                  <path d="M7.5 7.5h3.5M7.5 11h3.5" />
+                  <circle cx="17.5" cy="15.5" r="4" fill="var(--bg-surface)" stroke="#FF4E45" />
+                  <polygon points="16.4 13.7 19.6 15.5 16.4 17.3 16.4 13.7" fill="#FF4E45" stroke="none" />
+                </svg>
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech mb-1" style="color: var(--accent-secondary);">
