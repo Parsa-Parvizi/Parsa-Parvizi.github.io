@@ -1917,6 +1917,16 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       });
 
       document.getElementById('close-project-modal').addEventListener('click', closeProjectCaseStudy);
+      
+      // new
+      const projectModal = document.getElementById('project-modal');
+        projectModal.addEventListener('click', (e) => {
+          const panel = e.target.closest('.relative.w-full.max-w-5xl.elevated-panel.overflow-hidden.my-4');
+          if (!panel) {
+            closeProjectCaseStudy();
+          }
+        });
+      
       document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectCaseStudy);
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeProjectCaseStudy();
