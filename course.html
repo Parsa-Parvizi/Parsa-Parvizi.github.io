@@ -2035,7 +2035,7 @@ LIMIT 25;`
 
       document.getElementById('modal-tag').textContent = isEn ? 'SYLLABUS' : 'سرفصل‌های دوره';
       document.getElementById('modal-course-title').textContent = localizeDigits(content.title);
-
+      
       document.getElementById('course-modal-body').innerHTML = `
         <div class="pb-6 hairline-b flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
@@ -2104,6 +2104,15 @@ LIMIT 25;`
 
       document.getElementById('course-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      // new
+      const courseModal = document.getElementById('course-modal');
+        courseModal.addEventListener('click', (e) => {
+          const panel = e.target.closest('.relative.w-full.max-w-4xl.elevated-panel.overflow-hidden.my-4');
+          if (!panel) {
+            closeCourseModal();
+          }
+        });
     }
 
     function openLabModal(id) {
