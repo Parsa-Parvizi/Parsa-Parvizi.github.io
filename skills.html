@@ -220,7 +220,9 @@
     /* جلوگیری از به هم ریختن جهت اعداد، نشانه‌ها و نام ابزارها در کارت‌ها */
     html[lang="fa"] #skills-metrics .font-mono-tech,
     [dir="rtl"] #skills-metrics .font-mono-tech {
+      direction: rtl;
       unicode-bidi: isolate;
+      text-align: right;
     }
 
     /* ==========================================================================
@@ -980,7 +982,7 @@
           breadcrumbHome: 'Back to Portfolio',
           breadcrumbCurrent: 'Skills & Domains',
           pageHeading: 'Technical Stack, Security & Management Domains',
-          heroSubtitle: 'Backend Engineering · Systems Rust · Cybersecurity · Cloud DevOps · Program Management',
+          heroSubtitle: 'Backend & Database Engineering · Cybersecurity · Systems Programming & Rust · Program Management',
           pageSummary: 'A multidisciplinary matrix spanning backend engineering, systems programming, cybersecurity, cloud DevOps, and certified program management.',
           metrics: [
             { value: '6 DOMAINS', label: 'Core Engineering Matrix' },
@@ -1006,8 +1008,8 @@
         fa: {
           breadcrumbHome: 'بازگشت به صفحه اصلی',
           breadcrumbCurrent: 'مهارت‌ها و حوزه‌های تخصصی',
-          pageHeading: 'پشته فناوری، امنیت سایبری و مدیریت برنامه',
-          heroSubtitle: ' توسعه‌دهنده · برنامه‌نویسی سیستمی Rust · امنیت سایبری · مدیریت پروژه',
+          pageHeading: 'پشته فناوری، امنیت سایبری و مدیریت پروژه',
+          heroSubtitle: 'مهندسی بک‌اند و دیتابیس · امنیت سایبری · برنامه‌نویسی سیستمی و Rust · مدیریت پروژه',
           pageSummary: 'ترکیبی جامع از مهندسی بک‌اند، برنامه‌نویسی سیستمی با Rust، امنیت تهاجمی و دفاعی، دواپس ابری و مدیریت پروژه استاندارد.',
           metrics: [
             { value: '۶ حوزه', label: 'ماتریس جامع تخصصی' },
@@ -1090,7 +1092,7 @@
           code: 'DOMAIN // 06',
           faCode: 'حوزه // ۰۶',
           enTitle: 'Program & Project Management',
-          faTitle: 'مدیریت برنامه، پروژه و استراتژی',
+          faTitle: 'مدیریت پروژه و استراتژی',
           enDesc: 'Aligning technical roadmaps with business KPIs, cross-functional leadership, and agile/hybrid delivery.',
           faDesc: 'هم‌راستاسازی نقشه راه فنی با اهداف کسب‌وکار، رهبری تیم‌های چندتخصصی و تحویل ساختاریافته پروژه‌ها.',
           items: ['MBA & PMP', 'IBM Program Management', 'Google & Microsoft PM', 'CompTIA Project+', 'Technical Mentorship', 'Cross-Cultural Negotiation']
@@ -1234,12 +1236,20 @@
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
 
-      document.getElementById('skills-metrics').innerHTML = t.metrics.map(m => `
+      document.getElementById('skills-metrics').innerHTML = t.metrics.map(m => {
+        const parts = String(m.value).trim().split(/\s+/);
+        const hasSplitUnit = !isEn && parts.length >= 2;
+        const valueHtml = hasSplitUnit
+          ? `<span dir="ltr" style="unicode-bidi: isolate;">${formatText(parts[0])}</span> <span>${formatText(parts.slice(1).join(' '))}</span>`
+          : `<span dir="${isEn ? 'ltr' : 'rtl'}" style="unicode-bidi: isolate;">${formatText(m.value)}</span>`;
+
+        return `
         <div class="surface-card p-4">
-          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${valueHtml}</div>
           <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       document.getElementById('matrix-heading').textContent = localizeDigits(t.matrixHeading);
       document.getElementById('domain-filters').innerHTML = Object.entries(t.filters).map(([key, label]) => {
