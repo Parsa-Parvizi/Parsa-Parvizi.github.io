@@ -1767,21 +1767,6 @@
       </div>
     </section>
 
-    <!-- 06 · BOOK REVIEWS -->
-    <section id="books" class="py-16 sm:py-24 hairline-b">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <span class="section-index mb-2" data-typewriter="06 // BOOK REVIEWS" data-typewriter-en="06 // BOOK REVIEWS" data-typewriter-fa="۰۶ // مرور کتاب‌ها">06 // BOOK REVIEWS</span>
-          <h2 id="books-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
-          <p id="books-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
-        </div>
-
-        <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </section>
-
     <!-- 07 · CONTACT (FORMSPREE INTEGRATION) -->
     <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -3592,61 +3577,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         btn.addEventListener('click', () => openArticleReader(btn.getAttribute('data-article-id')));
       });
     }
-
-    function renderBooks() {
-      const t = PORTFOLIO_DATA.ui[state.lang];
-      const isEn = state.lang === 'en';
-
-      document.getElementById('books-heading').textContent = localizeDigits(t.booksHeading);
-      document.getElementById('books-desc').textContent = localizeDigits(t.booksDesc);
-
-      document.getElementById('books-grid').innerHTML = PORTFOLIO_DATA.books.map(book => {
-        const content = isEn ? book.en : book.fa;
-        const yearLabel = isEn ? book.year : (book.faYear || book.year);
-        const ratingLabel = isEn ? book.rating : (book.faRating || book.rating);
-        const fallbackCover = `https://placehold.co/640x380/171A1F/A88B62?text=${encodeURIComponent(content.title)}`;
-        const coverSrc = book.coverUrl || fallbackCover;
-        return `
-          <article class="surface-card overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="aspect-[16/9] overflow-hidden hairline-b bg-black/10">
-                <img
-                  src="${escapeHTML(coverSrc)}"
-                  alt="${escapeHTML(content.title)}"
-                  loading="lazy"
-                  onerror="this.onerror=null;this.src='${escapeHTML(fallbackCover)}';"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div class="p-6">
-                <div class="book-meta-row flex items-center justify-between text-xs font-mono-tech mb-3" style="color: var(--accent-secondary);">
-                  <span>${formatText(yearLabel)}</span>
-                  <span>★ ${formatText(ratingLabel)}</span>
-                </div>
-                <h3 class="text-lg font-bold mb-1">${formatText(content.title)}</h3>
-                ${content.subtitle ? `<p class="text-xs font-medium mb-2" style="color: var(--accent-primary);">${formatText(content.subtitle)}</p>` : ''}
-                <p class="text-xs font-mono-tech mb-4" style="color: var(--text-muted);">${formatText(book.author)}</p>
-                <p class="text-sm" style="color: var(--text-secondary);">${formatText(content.verdict)}</p>
-              </div>
-            </div>
-            <div class="px-6 pb-6">
-              <button
-                type="button"
-                data-book-id="${book.id}"
-                class="open-book-btn btn-secondary w-full py-2.5 px-4 text-xs font-mono-tech cursor-pointer"
-              >
-                ${formatText(t.readReview)}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.open-book-btn').forEach(btn => {
-        btn.addEventListener('click', () => openBookReader(btn.getAttribute('data-book-id')));
-      });
-    }
-
+    
     function renderContact() {
       const t = PORTFOLIO_DATA.ui[state.lang];
       const isEn = state.lang === 'en';
@@ -4019,7 +3950,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       renderSkills();
       renderProjects();
       renderArticles();
-      renderBooks();
       renderContact();
     }
 
