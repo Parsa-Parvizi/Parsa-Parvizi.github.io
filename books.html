@@ -1058,6 +1058,7 @@
           ? `© ${year} PARSA. All rights reserved.`
           : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
       }
+    }
 
     function renderBooksGrid() {
       const t = BOOKS_DATA.ui[state.lang];
