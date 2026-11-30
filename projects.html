@@ -1462,12 +1462,21 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
 
 
       // CTA & Footer
+      setElText('cta-kicker', t.ctaKicker);
+      setElText('cta-title', t.ctaTitle);
+      setElText('cta-desc', t.ctaDesc);
+      const ctaPrimarySpan = document.querySelector('#cta-primary-btn span');
+      if (ctaPrimarySpan) ctaPrimarySpan.textContent = localizeDigits(t.ctaPrimaryBtn);
+      setElText('cta-secondary-btn', t.ctaSecondaryBtn);
+      setElText('footer-tagline', t.footerTagline);
       document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
       document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
       document.getElementById('cta-desc').textContent = localizeDigits(t.ctaDesc);
       document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
       document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
       document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
+
+      
       
       const footerBrandEl = document.getElementById('footer-brand-name');
       if (footerBrandEl) {
@@ -1693,7 +1702,10 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       if (ghSubEl) ghSubEl.textContent = localizeDigits(t.githubTitle);
       if (ghBtnSpan) ghBtnSpan.textContent = localizeDigits(t.githubBtn);
 
-    }
+      const setElText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = localizeDigits(val);
+      };
 
     function closeProjectCaseStudy() {
       const modal = document.getElementById('project-modal');
