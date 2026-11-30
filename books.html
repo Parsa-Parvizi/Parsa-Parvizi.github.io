@@ -301,6 +301,49 @@
       -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
     }
 
+    /* Brand-Specific Hover Styles for Network & Profile Cards */
+    .social-card {
+      position: relative;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-card-icon {
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .social-card:hover .social-card-icon {
+      transform: scale(1.06);
+    }
+
+    /* Goodreads Brand Hover (#553B08 / Warm Amber-Brown) */
+    .social-card--goodreads:hover {
+      border-color: #7A5828 !important;
+      background-color: rgba(122, 88, 40, 0.08) !important;
+      box-shadow: 0 8px 20px -6px rgba(85, 59, 8, 0.28);
+    }
+    [data-theme="dark"] .social-card--goodreads:hover {
+      border-color: #C49A5A !important;
+      background-color: rgba(196, 154, 90, 0.14) !important;
+      box-shadow: 0 8px 22px -6px rgba(85, 59, 8, 0.45);
+    }
+    .social-card--goodreads:hover .social-card-icon {
+      background-color: #553B08 !important;
+      border-color: #553B08 !important;
+      color: #F8F5EE !important;
+    }
+
+    html[lang="fa"] #goodreads-shelf-box,
+    html[lang="fa"] #goodreads-shelf-label,
+    html[lang="fa"] #goodreads-shelf-sub {
+      direction: rtl;
+      text-align: right;
+      letter-spacing: 0;
+    }
+
     .nav-active-pill {
       background-color: rgba(168, 139, 98, 0.14);
       color: var(--accent-secondary);
@@ -475,24 +518,36 @@
 
     <!-- Bottom CTA -->
     <section class="py-16 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-start rtl:text-right">
-          <div class="max-w-2xl">
-            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
-            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
-            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="articles.html" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
-              <span></span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <!-- Goodreads Profile Card Above Bottom CTA -->
+        <div id="goodreads-shelf-box" class="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-start rtl:text-right">
+          <div class="flex items-center gap-4 min-w-0">
+            <span class="social-card-icon w-11 h-11 rounded-lg flex items-center justify-center shrink-0 border" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--accent-secondary);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
-            </a>
-            <a href="index.html#contact" id="cta-secondary-btn" class="btn-secondary px-5 py-3.5 text-sm font-medium"></a>
+            </span>
+            <div class="min-w-0">
+              <span id="goodreads-shelf-label" class="block font-mono-tech text-xs uppercase tracking-wider mb-0.5" style="color: var(--accent-secondary);"></span>
+              <span id="goodreads-shelf-sub" class="block text-sm sm:text-base font-semibold truncate"></span>
+              <span class="block font-mono-tech text-xs truncate mt-0.5" style="color: var(--text-muted);">goodreads.com/user/show/178508447-parsa-parvizi</span>
+            </div>
           </div>
+          <a href="https://www.goodreads.com/user/show/178508447-parsa-parvizi"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="goodreads-profile-btn"
+            class="social-card social-card--goodreads btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0">
+            <span></span>
+            <svg class="rtl:-scale-x-100" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
         </div>
+
+        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-start rtl:text-right">
       </div>
     </section>
   </main>
@@ -592,6 +647,9 @@
           },
           readBtn: 'Read Review & Takeaways',
           takeawaysLabel: 'KEY ENGINEERING TAKEAWAYS',
+          goodreadsLabel: 'GOODREADS READING LOG',
+          goodreadsTitle: 'Follow My Full Reading Shelf & Ratings on Goodreads',
+          goodreadsBtn: 'Open Goodreads Profile',
           ctaKicker: 'FROM THEORY TO PRACTICE',
           ctaTitle: 'Want to See How These Principles Shape Real Projects?',
           ctaDesc: 'Read technical articles or explore production case studies where architecture and domain boundaries are applied in practice.',
@@ -620,6 +678,9 @@
           },
           readBtn: 'مشاهده جزئیات و نکات کلیدی',
           takeawaysLabel: 'نکات کلیدی و برداشت‌های عملی',
+          goodreadsLabel: 'قفسه مطالعه در گودریدز',
+          goodreadsTitle: 'مشاهده فهرست کامل کتاب‌ها و امتیازها در صفحه Goodreads من',
+          goodreadsBtn: 'ورود به پروفایل Goodreads',
           ctaKicker: 'از نظریه تا عمل',
           ctaTitle: 'پیاده‌سازی این مفاهیم را در مقالات و پروژه‌ها ببینید',
           ctaDesc: 'یادداشت‌های فنی را مطالعه کنید یا جزئیات پیاده‌سازی معماری در پروژه‌های واقعی را بررسی نمایید.',
@@ -936,6 +997,13 @@
           renderBooksGrid();
         });
       });
+
+      const grLabelEl = document.getElementById('goodreads-shelf-label');
+      const grSubEl = document.getElementById('goodreads-shelf-sub');
+      const grBtnSpan = document.querySelector('#goodreads-profile-btn span');
+      if (grLabelEl) grLabelEl.textContent = localizeDigits(t.goodreadsLabel);
+      if (grSubEl) grSubEl.textContent = localizeDigits(t.goodreadsTitle);
+      if (grBtnSpan) grBtnSpan.textContent = localizeDigits(t.goodreadsBtn);
 
       document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
       document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
