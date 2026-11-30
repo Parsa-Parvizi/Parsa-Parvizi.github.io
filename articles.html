@@ -195,6 +195,16 @@
       text-align: right;
     }
 
+    html[lang="fa"] #articles-metrics .metric-value-rtl,
+    [dir="rtl"] #articles-metrics .metric-value-rtl {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.35rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
     /* RTL alignment for Bottom CTA ("پیاده‌سازی عملی") in FA */
     html[lang="fa"] #cta-kicker,
     html[lang="fa"] #cta-title,
@@ -862,9 +872,25 @@
         let valueHtml = `<span dir="${isEn ? 'ltr' : 'rtl'}" style="unicode-bidi: isolate;">${formatText(raw)}</span>`;
 
         if (!isEn) {
-          const match = raw.match(/^(.+?)\s+(مقاله|دقیقه)$/);
-          if (match) {
-            valueHtml = `<span dir="ltr" style="unicode-bidi: isolate;">${formatText(match[1])}</span> <span>${formatText(match[2])}</span>`;
+          const rangeMatch = raw.match(/^([۰-۹0-9]+)\s*تا\s*([۰-۹0-9]+)\s+(.+)$/);
+          const singleMatch = raw.match(/^([۰-۹0-9]+(?:\+)?)\s+(.+)$/);
+
+          if (rangeMatch) {
+            valueHtml = `
+              <span class="metric-value-rtl">
+                <span dir="ltr" style="unicode-bidi: isolate;">${formatText(rangeMatch[1])}</span>
+                <span>تا</span>
+                <span dir="ltr" style="unicode-bidi: isolate;">${formatText(rangeMatch[2])}</span>
+                <span>${formatText(rangeMatch[3])}</span>
+              </span>
+            `;
+          } else if (singleMatch) {
+            valueHtml = `
+              <span class="metric-value-rtl">
+                <span dir="ltr" style="unicode-bidi: isolate;">${formatText(singleMatch[1])}</span>
+                <span>${formatText(singleMatch[2])}</span>
+              </span>
+            `;
           }
         }
 
