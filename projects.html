@@ -651,6 +651,22 @@
         </div>
 
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="index.html#contact" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <span></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="index.html" id="cta-secondary-btn" class="btn-secondary px-5 py-3.5 text-sm font-medium"></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1460,6 +1476,17 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
         });
       });
 
+      const ghLabelEl = document.getElementById('github-profile-label');
+      const ghSubEl = document.getElementById('github-profile-sub');
+      const ghBtnSpan = document.querySelector('#github-profile-btn span');
+      if (ghLabelEl) ghLabelEl.textContent = localizeDigits(t.githubLabel);
+      if (ghSubEl) ghSubEl.textContent = localizeDigits(t.githubTitle);
+      if (ghBtnSpan) ghBtnSpan.textContent = localizeDigits(t.githubBtn);
+
+      const setElText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = localizeDigits(val);
+      };
 
       // CTA & Footer
       setElText('cta-kicker', t.ctaKicker);
@@ -1469,14 +1496,7 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       if (ctaPrimarySpan) ctaPrimarySpan.textContent = localizeDigits(t.ctaPrimaryBtn);
       setElText('cta-secondary-btn', t.ctaSecondaryBtn);
       setElText('footer-tagline', t.footerTagline);
-      document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
-      document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
-      document.getElementById('cta-desc').textContent = localizeDigits(t.ctaDesc);
-      document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
-      document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
-      document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
 
-      
       
       const footerBrandEl = document.getElementById('footer-brand-name');
       if (footerBrandEl) {
