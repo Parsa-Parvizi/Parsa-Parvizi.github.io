@@ -225,6 +225,20 @@
       text-align: right;
     }
 
+    /* RTL alignment for Bottom CTA ("کاربرد در پروژه‌های واقعی") in FA */
+    html[lang="fa"] #cta-kicker,
+    html[lang="fa"] #cta-title,
+    html[lang="fa"] #cta-desc,
+    [dir="rtl"] #cta-kicker,
+    [dir="rtl"] #cta-title,
+    [dir="rtl"] #cta-desc {
+      direction: rtl !important;
+      unicode-bidi: isolate;
+      text-align: right !important;
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -914,10 +928,10 @@
     <section class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-2xl">
-            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
-            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
-            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          <div class="max-w-2xl text-start rtl:text-right">
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2 text-start rtl:text-right" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5 text-start rtl:text-right"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base text-start rtl:text-right" style="color: var(--text-secondary);"></p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="projects.html" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
