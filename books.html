@@ -534,11 +534,13 @@
               <span class="block font-mono-tech text-xs truncate mt-0.5" style="color: var(--text-muted);">goodreads.com/user/show/178508447-parsa-parvizi</span>
             </div>
           </div>
-          <a href="https://www.goodreads.com/user/show/178508447-parsa-parvizi"
+          <a
+            href="https://www.goodreads.com/user/show/178508447-parsa-parvizi"
             target="_blank"
             rel="noopener noreferrer"
             id="goodreads-profile-btn"
-            class="social-card social-card--goodreads btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0">
+            class="social-card social-card--goodreads btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0"
+          >
             <span></span>
             <svg class="rtl:-scale-x-100" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7" />
@@ -1004,6 +1006,26 @@
       if (grLabelEl) grLabelEl.textContent = localizeDigits(t.goodreadsLabel);
       if (grSubEl) grSubEl.textContent = localizeDigits(t.goodreadsTitle);
       if (grBtnSpan) grBtnSpan.textContent = localizeDigits(t.goodreadsBtn);
+
+      const setElText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = localizeDigits(val);
+      };
+
+      setElText('cta-kicker', t.ctaKicker);
+      setElText('cta-title', t.ctaTitle);
+      setElText('cta-desc', t.ctaDesc);
+      const ctaPrimarySpan = document.querySelector('#cta-primary-btn span');
+      if (ctaPrimarySpan) ctaPrimarySpan.textContent = localizeDigits(t.ctaPrimaryBtn);
+      setElText('cta-secondary-btn', t.ctaSecondaryBtn);
+      setElText('footer-tagline', t.footerTagline);
+
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      if (footerBrandEl) {
+        const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
+        footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+        footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+      }
 
       document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
       document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
