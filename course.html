@@ -199,6 +199,18 @@
       font-family: var(--font-fa);
     }
 
+    /* RTL alignment for FA badges, lab meta & YouTube/CTA blocks */
+    html[lang="fa"] #yt-hub-kicker,
+    html[lang="fa"] #fp-playlist-badge,
+    html[lang="fa"] #cta-kicker,
+    html[lang="fa"] #labs-list .font-mono-tech {
+      font-family: var(--font-fa) !important;
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-align: right;
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -477,7 +489,7 @@
                 </svg>
               </span>
               <div>
-                <span id="yt-hub-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-1" style="color: #FF4E45;"></span>
+                <span id="yt-hub-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-1 text-start rtl:text-right" style="color: #FF4E45;"></span>
                 <h2 id="yt-hub-title" class="text-xl sm:text-2xl font-bold"></h2>
                 <p id="yt-hub-desc" class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);"></p>
               </div>
@@ -502,7 +514,7 @@
                 </svg>
               </div>
               <div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech mb-1" style="color: var(--accent-secondary);">
+               <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech mb-1 text-start rtl:text-right" style="color: var(--accent-secondary);">
                   <span id="fp-playlist-badge"></span>
                 </div>
                 <h3 id="fp-playlist-title" class="text-base sm:text-lg font-bold"></h3>
@@ -558,7 +570,7 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-2xl">
-            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2 text-start rtl:text-right" style="color: var(--accent-secondary);"></span>
             <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
             <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
           </div>
@@ -839,7 +851,7 @@
           ytHubTitle: 'Video Tutorials & Fluent Python Series',
           ytHubDesc: 'Click to visit the official YouTube channel or open the dedicated Fluent Python book tutorial playlist.',
           ytChannelBtn: 'Open YouTube Channel',
-          fpPlaylistBadge: 'FEATURED PLAYLIST · FLUENT PYTHON',
+          fpPlaylistBadge: 'FEATURED PLAYLIST FLUENT PYTHON',
           fpPlaylistTitle: 'Fluent Python Book Tutorial Playlist',
           fpPlaylistDesc: 'Deep-dive video walkthroughs covering Python data model, idioms, protocols, concurrency, and clean design.',
           fpPlaylistCta: 'Open Playlist',
@@ -887,7 +899,7 @@
           ytHubTitle: 'آموزش‌های ویدیویی و پلی‌لیست کتاب Fluent Python',
           ytHubDesc: 'برای ورود به کانال یوتیوب کلیک کنید یا مستقیماً وارد پلی‌لیست آموزش کتاب Fluent Python شوید.',
           ytChannelBtn: 'ورود به کانال یوتیوب',
-          fpPlaylistBadge: 'پلی‌لیست ویژه · FLUENT PYTHON',
+          fpPlaylistBadge: 'پلی‌لیست ویژه FLUENT PYTHON',
           fpPlaylistTitle: 'پلی‌لیست آموزش کتاب Fluent Python',
           fpPlaylistDesc: 'بررسی ویدیویی و گام‌به‌گام مدل داده پایتون، ساختارهای استاندارد، پروتکل‌ها، هم‌زمانی و کدنویسی حرفه‌ای.',
           fpPlaylistCta: 'مشاهده پلی‌لیست',
@@ -1985,7 +1997,7 @@ LIMIT 25;`
         return `
           <article class="py-6 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="max-w-2xl">
-              <div class="flex flex-wrap items-center gap-3 text-xs font-mono-tech mb-2" style="color: var(--accent-secondary);">
+              <div class="flex flex-wrap items-center gap-3 text-xs mb-2 text-start rtl:text-right ${isEn ? 'font-mono-tech' : ''}" style="color: var(--accent-secondary);">
                 <span>${formatText(tagLabel)}</span>
                 <span>•</span>
                 <span>${formatText(timeLabel)}</span>
