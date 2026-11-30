@@ -216,6 +216,39 @@
       unicode-bidi: isolate;
     }
 
+    html[lang="fa"] #cta-title,
+    html[lang="fa"] #cta-desc,
+    html[lang="fa"] #cta-kicker {
+      direction: rtl;
+      text-align: right;
+    }
+
+    html[lang="fa"] #cta-title,
+    html[lang="fa"] #cta-desc,
+    html[lang="fa"] #cta-kicker {
+      direction: rtl;
+      text-align: right;
+    }
+
+    html[lang="fa"] [data-section="11"],
+    html[lang="fa"] .section-11-card,
+    html[lang="fa"] #section-11,
+    html[lang="fa"] .case-study-section-11 {
+      direction: rtl;
+      text-align: right;
+    }
+    
+    html[lang="fa"] [data-section="11"] *,
+    html[lang="fa"] .section-11-card *,
+    html[lang="fa"] #section-11 *,
+    html[lang="fa"] .case-study-section-11 * {
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+    }
+
     .section-title-rtl {
       direction: rtl;
       text-align: right;
@@ -757,7 +790,7 @@
           metrics: [
             { value: '11 SECTIONS', label: 'Deep Architecture Specs' },
             { value: '0% LOSS', label: 'Concurrent Data Integrity' },
-            { value: '3NF + ACID', label: 'Relational Core Modeling' },
+            { value: 'Zero-Trust + RBAC', label: 'Layered Security & Access Control' }
             { value: 'OSS + ENT', label: 'Systems & Enterprise Scope' }
           ],
           archiveHeading: 'Engineering Case Studies',
@@ -802,7 +835,7 @@
           metrics: [
             { value: '۱۱ بخش', label: 'مستندسازی کامل معماری' },
             { value: 'صفر درصد', label: 'اتلاف داده زیر بار هم‌زمان' },
-            { value: '3NF + ACID', label: 'مدل‌سازی رابطه‌ای دقیق' },
+            { value: 'Zero-Trust + RBAC', label: 'امنیت و کنترل دسترسی لایه‌ای' }
             { value: 'سازمانی و متن‌باز', label: 'تنوع حوزه‌های اجرایی' }
           ],
           archiveHeading: 'آرشیو مطالعات موردی پروژه‌ها',
