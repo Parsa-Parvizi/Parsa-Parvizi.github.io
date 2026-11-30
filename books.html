@@ -550,6 +550,22 @@
         </div>
 
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-start rtl:text-right">
+          <div class="max-w-2xl">
+            <span id="cta-kicker" class="block font-mono-tech text-xs uppercase tracking-wider mb-2" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a id="cta-primary-btn" href="articles.html" class="btn-primary px-5 py-3 text-sm font-medium inline-flex items-center gap-2">
+              <span></span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a id="cta-secondary-btn" href="index.html#contact" class="btn-secondary px-5 py-3 text-sm font-medium"></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -960,17 +976,17 @@
         if (localized === '۴ نقد و بررسی') {
           return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">۴</bdi> نقد و بررسی</span>`;
         }
-      //   if (localized === '۱۲+ نکته عملی') {
-      //     return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">۱۲+</bdi> نکته عملی</span>`;
-      //   }
+        if (localized === '۱۲+ نکته عملی') {
+          return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">۱۲+</bdi> نکته عملی</span>`;
+        }
 
-      //   const match = localized.match(/^([۰-۹0-9+٪%\-\s]+)(.*)$/);
-      //   if (match && match[1].trim()) {
-      //     return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">${escapeHTML(match[1].trim())}</bdi> ${escapeHTML(match[2].trim())}</span>`;
-      //   }
-      //   return `<span dir="rtl" style="unicode-bidi: isolate;">${escapeHTML(localized)}</span>`;
-      // }
-      
+        const match = localized.match(/^([۰-۹0-9+٪%\-\s]+)(.*)$/);
+        if (match && match[1].trim()) {
+          return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">${escapeHTML(match[1].trim())}</bdi> ${escapeHTML(match[2].trim())}</span>`;
+        }
+        return `<span dir="rtl" style="unicode-bidi: isolate;">${escapeHTML(localized)}</span>`;
+      }
+
       document.getElementById('books-metrics').innerHTML = t.metrics.map(m => `
         <div class="surface-card p-4">
           <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatMetricValue(m.value)}</div>
@@ -1026,30 +1042,7 @@
         footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
         footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
       }
-        if (localized === '۱۲+ نکته عملی') {
-          return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">۱۲+</bdi> نکته عملی</span>`;
-        }
 
-        const match = localized.match(/^([۰-۹0-9+٪%\-\s]+)(.*)$/);
-        if (match && match[1].trim()) {
-          return `<span dir="rtl" style="unicode-bidi: isolate;"><bdi dir="ltr">${escapeHTML(match[1].trim())}</bdi> ${escapeHTML(match[2].trim())}</span>`;
-        }
-        return `<span dir="rtl" style="unicode-bidi: isolate;">${escapeHTML(localized)}</span>`;
-      }
-
-      // document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
-      // document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
-      // document.getElementById('cta-desc').textContent = localizeDigits(t.ctaDesc);
-      // document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
-      // document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
-      // document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
-
-      // const footerBrandEl = document.getElementById('footer-brand-name');
-      // if (footerBrandEl) {
-      //   const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
-      //   footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
-      //   footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
-      // }
 
       const footerCopyEl = document.getElementById('footer-copyright');
       if (footerCopyEl) {
