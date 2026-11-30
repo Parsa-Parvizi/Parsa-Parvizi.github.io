@@ -1714,18 +1714,7 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
           }
         });
       });
-
-      const ghLabelEl = document.getElementById('github-profile-label');
-      const ghSubEl = document.getElementById('github-profile-sub');
-      const ghBtnSpan = document.querySelector('#github-profile-btn span');
-      if (ghLabelEl) ghLabelEl.textContent = localizeDigits(t.githubLabel);
-      if (ghSubEl) ghSubEl.textContent = localizeDigits(t.githubTitle);
-      if (ghBtnSpan) ghBtnSpan.textContent = localizeDigits(t.githubBtn);
-
-      const setElText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = localizeDigits(val);
-      };
+    }
 
     function closeProjectCaseStudy() {
       const modal = document.getElementById('project-modal');
@@ -1909,7 +1898,6 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       initSectionTypewriters();
       initCustomScrollController();
     });
-    }
   </script>
 </body>
 </html>
