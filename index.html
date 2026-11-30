@@ -1650,6 +1650,60 @@
               </div>
             </div>
           </div>
+
+
+          <!-- Secondary Supporting Row: Education, Languages & Personal Pursuits -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Education -->
+            <div class="lg:col-span-4 meta-bento-card">
+              <div>
+                <div class="meta-bento-header">
+                  <h3 id="about-edu-title" class="meta-bento-label"></h3>
+                  <span class="meta-bento-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="about-edu-content" class="space-y-1.5 text-sm"></div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="lg:col-span-4 meta-bento-card">
+              <div>
+                <div class="meta-bento-header">
+                  <h3 id="about-languages-title" class="meta-bento-label"></h3>
+                  <span class="meta-bento-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="about-languages-content" class="space-y-2 text-xs sm:text-sm"></div>
+              </div>
+            </div>
+
+            <!-- Personal Pursuits -->
+            <div class="md:col-span-2 lg:col-span-4 meta-bento-card">
+              <div>
+                <div class="meta-bento-header">
+                  <h3 id="about-hobbies-title" class="meta-bento-label"></h3>
+                  <span class="meta-bento-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="about-hobbies-content" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+          
           <!-- Standalone Work Experience & Career Milestones Section -->
           <div id="experience-block" class="pt-10 mt-6 hairline-t">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
@@ -3276,59 +3330,113 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
           `).join('');
       }
 
-      // setTextIfExists('about-edu-title', t.aboutEduTitle);
-      // const aboutEduContentEl = document.getElementById('about-edu-content');
-      // if (aboutEduContentEl) {
-      //   aboutEduContentEl.innerHTML = `
-      //     <div class="space-y-1.5">
-      //       <p class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.degree)}</p>
-      //       <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.university)}</p>
-      //       <div class="pt-2 mt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hairline);">
-      //         <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(t.aboutEducation.period)}</span>
-      //       </div>
-      //     </div>
-      //   `;
-      // }
+      setTextIfExists('about-edu-title', t.aboutEduTitle);
+      const aboutEduContentEl = document.getElementById('about-edu-content');
+      if (aboutEduContentEl) {
+        aboutEduContentEl.innerHTML = `
+          <div class="space-y-1.5">
+            <p class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.degree)}</p>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.university)}</p>
+            <div class="pt-2 mt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hairline);">
+              <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(t.aboutEducation.period)}</span>
+            </div>
+          </div>
+        `;
+      }
 
-      // const aboutLangTitleEl = document.getElementById('about-languages-title');
-      // const aboutLangContentEl = document.getElementById('about-languages-content');
-      // if (aboutLangTitleEl) {
-      //   aboutLangTitleEl.textContent = localizeDigits(t.aboutEducation.languageLabel || (isEn ? 'Languages' : 'زبان‌های ارتباطی'));
-      // }
-      // if (aboutLangContentEl) {
-      //   aboutLangContentEl.innerHTML = `
-      //     <div class="space-y-2">
-      //       <div class="flex items-center justify-between gap-2">
-      //         <span class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.languageLevel)}</span>
-      //         <span class="pursuit-dot" aria-hidden="true"></span>
-      //       </div>
-      //       <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.languageValue)}</p>
-      //       <div class="pt-2 mt-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border-hairline);">
-      //         <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Technical Writing' : formatText('نگارش و مکاتبه فنی')}</span>
-      //         <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Tech & Negotiation' : formatText('فنی و مذاکره')}</span>
-      //       </div>
-      //     </div>
-      //   `;
-      // }
+      const aboutLangTitleEl = document.getElementById('about-languages-title');
+      const aboutLangContentEl = document.getElementById('about-languages-content');
+      if (aboutLangTitleEl) {
+        aboutLangTitleEl.textContent = localizeDigits(t.aboutEducation.languageLabel || (isEn ? 'Languages' : 'زبان‌های ارتباطی'));
+      }
+      if (aboutLangContentEl) {
+        aboutLangContentEl.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.languageLevel)}</span>
+              <span class="pursuit-dot" aria-hidden="true"></span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.languageValue)}</p>
+            <div class="pt-2 mt-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border-hairline);">
+              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Technical Writing' : formatText('نگارش و مکاتبه فنی')}</span>
+              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Tech & Negotiation' : formatText('فنی و مذاکره')}</span>
+            </div>
+          </div>
+        `;
+      }
 
-      // setTextIfExists('about-interests-title', t.aboutInterestsTitle);
-      // const aboutInterestsContentEl = document.getElementById('about-interests-content');
-      // if (aboutInterestsContentEl) {
-      //   aboutInterestsContentEl.innerHTML = `
-      //     <div class="flex flex-wrap gap-2.5">
-      //       ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
-      //     </div>
-      //   `;
-      // }
+      setTextIfExists('about-interests-title', t.aboutInterestsTitle);
+      const aboutInterestsContentEl = document.getElementById('about-interests-content');
+      if (aboutInterestsContentEl) {
+        aboutInterestsContentEl.innerHTML = `
+          <div class="flex flex-wrap gap-2.5">
+            ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
+          </div>
+        `;
+      }
 
-      // const hobbiesTitleEl = document.getElementById('about-hobbies-title');
-      // const hobbiesContentEl = document.getElementById('about-hobbies-content');
-      // if (hobbiesTitleEl && hobbiesContentEl) {
-      //   hobbiesTitleEl.textContent = localizeDigits(t.aboutHobbiesLabel);
-      //   hobbiesContentEl.innerHTML = t.aboutHobbies
-      //     .map(hobby => `<span class="pursuit-chip"><span class="pursuit-dot" aria-hidden="true"></span>${formatText(hobby)}</span>`)
-      //     .join('');
-      // }
+      const hobbiesTitleEl = document.getElementById('about-hobbies-title');
+      const hobbiesContentEl = document.getElementById('about-hobbies-content');
+      if (hobbiesTitleEl && hobbiesContentEl) {
+        hobbiesTitleEl.textContent = localizeDigits(t.aboutHobbiesLabel);
+        hobbiesContentEl.innerHTML = t.aboutHobbies
+          .map(hobby => `<span class="pursuit-chip"><span class="pursuit-dot" aria-hidden="true"></span>${formatText(hobby)}</span>`)
+          .join('');
+      }
+
+      setTextIfExists('about-edu-title', t.aboutEduTitle);
+      const aboutEduContentEl = document.getElementById('about-edu-content');
+      if (aboutEduContentEl) {
+        aboutEduContentEl.innerHTML = `
+          <div class="space-y-1.5">
+            <p class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.degree)}</p>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.university)}</p>
+            <div class="pt-2 mt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hairline);">
+              <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(t.aboutEducation.period)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const aboutLangTitleEl = document.getElementById('about-languages-title');
+      const aboutLangContentEl = document.getElementById('about-languages-content');
+      if (aboutLangTitleEl) {
+        aboutLangTitleEl.textContent = localizeDigits(t.aboutEducation.languageLabel || (isEn ? 'Languages' : 'زبان‌های ارتباطی'));
+      }
+      if (aboutLangContentEl) {
+        aboutLangContentEl.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.languageLevel)}</span>
+              <span class="pursuit-dot" aria-hidden="true"></span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.languageValue)}</p>
+            <div class="pt-2 mt-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border-hairline);">
+              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Technical Writing' : formatText('نگارش و مکاتبه فنی')}</span>
+              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Tech & Negotiation' : formatText('فنی و مذاکره')}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      setTextIfExists('about-interests-title', t.aboutInterestsTitle);
+      const aboutInterestsContentEl = document.getElementById('about-interests-content');
+      if (aboutInterestsContentEl) {
+        aboutInterestsContentEl.innerHTML = `
+          <div class="flex flex-wrap gap-2.5">
+            ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
+          </div>
+        `;
+      }
+
+      const hobbiesTitleEl = document.getElementById('about-hobbies-title');
+      const hobbiesContentEl = document.getElementById('about-hobbies-content');
+      if (hobbiesTitleEl && hobbiesContentEl) {
+        hobbiesTitleEl.textContent = localizeDigits(t.aboutHobbiesLabel);
+        hobbiesContentEl.innerHTML = t.aboutHobbies
+          .map(hobby => `<span class="pursuit-chip"><span class="pursuit-dot" aria-hidden="true"></span>${formatText(hobby)}</span>`)
+          .join('');
+      }
 
       setTextIfExists('about-timeline-kicker', t.aboutTimelineKicker);
       setTextIfExists('about-timeline-title', t.aboutTimelineTitle);
