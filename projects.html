@@ -1479,12 +1479,22 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
 
-      document.getElementById('project-metrics').innerHTML = t.metrics.map(m => `
-        <div class="surface-card p-4">
-          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
-          <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
-        </div>
-      `).join('');
+      document.getElementById('project-metrics').innerHTML = t.metrics.map(m => {
+        const formattedVal = formatText(m.value);
+        const displayVal = !isEn && m.value.includes(' ')
+          ? (() => {
+              const [numPart, ...rest] = m.value.split(' ');
+              return `<span dir="ltr" style="unicode-bidi: isolate;">${formatText(numPart)}</span> ${formatText(rest.join(' '))}`;
+            })()
+          : formattedVal;
+      
+        return `
+          <div class="surface-card p-4">
+            <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${displayVal}</div>
+            <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
+          </div>
+        `;
+      }).join('');
 
       document.getElementById('archive-heading').textContent = localizeDigits(t.archiveHeading);
 
