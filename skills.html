@@ -1324,7 +1324,7 @@
             <p class="text-sm mb-5" style="color: var(--text-secondary);">${formatText(isEn ? group.enDesc : group.faDesc)}</p>
           </div>
           <div class="flex flex-wrap gap-2 pt-4 hairline-t">
-            ${group.items.map(skill => `<span class="tech-badge skill-pill ${getSkillHoverClass(skill)}">${formatText(skill)}</span>`).join('')}
+            ${group.items.map(skill => `<span class="tech-badge skill-pill ${getSkillHoverClass(skill)}">${escapeHTML(skill)}</span>`).join('')}
           </div>
         </div>
       `).join('');
