@@ -184,6 +184,31 @@
       text-align: left;
     }
 
+    html[lang="fa"] #articles-metrics,
+    html[lang="fa"] #articles-metrics .surface-card,
+    html[lang="fa"] #articles-metrics .font-mono-tech,
+    [dir="rtl"] #articles-metrics,
+    [dir="rtl"] #articles-metrics .surface-card,
+    [dir="rtl"] #articles-metrics .font-mono-tech {
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+    }
+
+    /* RTL alignment for Bottom CTA ("پیاده‌سازی عملی") in FA */
+    html[lang="fa"] #cta-kicker,
+    html[lang="fa"] #cta-title,
+    html[lang="fa"] #cta-desc,
+    [dir="rtl"] #cta-kicker,
+    [dir="rtl"] #cta-title,
+    [dir="rtl"] #cta-desc {
+      direction: rtl !important;
+      unicode-bidi: isolate;
+      text-align: right !important;
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -468,10 +493,10 @@
     <section class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-2xl">
-            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
-            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
-            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+         <div class="max-w-2xl text-start rtl:text-right">
+            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2 text-start rtl:text-right" style="color: var(--accent-secondary);"></span>
+            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5 text-start rtl:text-right"></h2>
+            <p id="cta-desc" class="text-sm sm:text-base text-start rtl:text-right" style="color: var(--text-secondary);"></p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="projects.html" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
@@ -678,7 +703,7 @@
             id: 'cqrs-industrial-telemetry',
             topic: 'architecture',
             date: 'شهریور ۱۴۰۴',
-            readTime: 'مطالعه ۷ دقیقه‌ای',
+            readTime: 'مدت مطالعه: ۷ دقیقه',
             title: 'پیاده‌سازی CQRS و صف‌های غیرهمزمان در سامانه‌های تله‌متری صنعتی',
             summary: 'چرا جداسازی مسیر ثبت داده‌های پرحجم سنسورها و بینایی ماشین از مدل خوانش اپراتورها، از قفل شدن دیتابیس در خط تولید جلوگیری می‌کند؟',
             tags: ['CQRS', 'Async Workers', 'Telemetry'],
@@ -692,7 +717,7 @@
             id: 'zero-downtime-laravel-to-drf',
             topic: 'migration',
             date: 'فروردین ۱۴۰۴',
-            readTime: 'مطالعه ۸ دقیقه‌ای',
+            readTime: 'مدت مطالعه: ۸ دقیقه',
             title: 'مهاجرت بدون وقفه از Laravel قدیمی به Django REST Framework',
             summary: 'الگوهای عملی برای انتقال مرحله‌به‌مرحله، حفظ هم‌ترازی داده‌های چندزبانه، بهینه‌سازی کوئری‌ها و اعمال کنترل‌های امنیتی OWASP.',
             tags: ['Migration', 'DRF', 'OWASP'],
@@ -706,7 +731,7 @@
             id: 'rust-unicode-persian-normalization',
             topic: 'rust',
             date: 'مرداد ۱۴۰۴',
-            readTime: 'مطالعه ۶ دقیقه‌ای',
+            readTime: 'مدت مطالعه: ۶ دقیقه',
             title: 'طراحی نرمال‌سازی قطعی متن فارسی با Rust و کنترل نیم‌فاصله',
             summary: 'مدیریت یکسان‌سازی حروف عربی و فارسی، نیم‌فاصله (ZWNJ)، اعراب و ارقام با رویکردی دقیق، قابل تست و پرسرعت.',
             tags: ['Rust', 'Unicode', 'persian-normalizer'],
@@ -720,7 +745,7 @@
             id: 'openapi-first-api-governance',
             topic: 'migration',
             date: 'خرداد ۱۴۰۵',
-            readTime: 'مطالعه ۶ دقیقه‌ای',
+            readTime: 'مدت مطالعه: ۶ دقیقه',
             title: 'حاکمیت بر API با رویکرد قراردادمحور و OpenAPI در تیم‌های چندگانه',
             summary: 'استفاده از مستندات OpenAPI به عنوان مرجع واحد برای هم‌راستاسازی امنیت، ساختار داده و هماهنگی تیم‌ها و شرکای فنی.',
             tags: ['OpenAPI', 'API Security', 'Architecture'],
@@ -832,12 +857,24 @@
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
 
-      document.getElementById('articles-metrics').innerHTML = t.metrics.map(m => `
+      document.getElementById('articles-metrics').innerHTML = t.metrics.map(m => {
+        const raw = String(m.value).trim();
+        let valueHtml = `<span dir="${isEn ? 'ltr' : 'rtl'}" style="unicode-bidi: isolate;">${formatText(raw)}</span>`;
+
+        if (!isEn) {
+          const match = raw.match(/^(.+?)\s+(مقاله|دقیقه)$/);
+          if (match) {
+            valueHtml = `<span dir="ltr" style="unicode-bidi: isolate;">${formatText(match[1])}</span> <span>${formatText(match[2])}</span>`;
+          }
+        }
+
+        return `
         <div class="surface-card p-4">
-          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${valueHtml}</div>
           <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       document.getElementById('list-heading').textContent = localizeDigits(t.listHeading);
       document.getElementById('topic-filters').innerHTML = Object.entries(t.filters).map(([key, label]) => {
