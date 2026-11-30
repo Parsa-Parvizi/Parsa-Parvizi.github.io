@@ -320,6 +320,15 @@
       justify-content: flex-start;
     }
 
+    html[lang="fa"] #cta-kicker,
+    html[lang="fa"] #cta-title,
+    html[lang="fa"] #cta-desc {
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: right;
+      letter-spacing: 0;
+    }
+
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track {
       background: var(--bg-surface);
@@ -467,7 +476,7 @@
     <!-- Bottom CTA -->
     <section class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-start rtl:text-right">
           <div class="max-w-2xl">
             <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
             <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
