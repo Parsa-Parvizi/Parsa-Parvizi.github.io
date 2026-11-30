@@ -464,6 +464,61 @@
       </div>
     </section>
 
+    <!-- YouTube Hub & Fluent Python Playlist Section -->
+    <section id="youtube-hub" class="py-12 sm:py-16 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="surface-card p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 hairline-b">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <span class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border" style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--accent-secondary);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </svg>
+              </span>
+              <div>
+                <span id="yt-hub-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-1" style="color: var(--accent-secondary);"></span>
+                <h2 id="yt-hub-title" class="text-xl sm:text-2xl font-bold"></h2>
+                <p id="yt-hub-desc" class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);"></p>
+              </div>
+            </div>
+
+            <a href="https://www.youtube.com/@Parsasoftware" target="_blank" rel="noopener noreferrer" id="yt-channel-btn" class="btn-primary px-5 py-3 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-center">
+              <span></span>
+              <svg class="rtl:-scale-x-100" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- TODO: Add Fluent Python YouTube Playlist link here later (e.g., https://www.youtube.com/playlist?list=...) -->
+          <a id="fluent-python-playlist-link" href="" target="_blank" rel="noopener noreferrer" class="elevated-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:border-[#A88B62]">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 font-mono-tech text-xs font-bold border" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                PY
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech mb-1" style="color: var(--accent-secondary);">
+                  <span id="fp-playlist-badge"></span>
+                </div>
+                <h3 id="fp-playlist-title" class="text-base sm:text-lg font-bold"></h3>
+                <p id="fp-playlist-desc" class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);"></p>
+              </div>
+            </div>
+
+            <span id="fp-playlist-cta" class="btn-secondary px-4 py-2.5 text-xs font-mono-tech inline-flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span></span>
+              <svg class="rtl:rotate-180" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Courses & Workshops Catalog -->
     <section id="catalog" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -777,6 +832,15 @@
       
       ui: {
         en: {
+          ytHubKicker: 'YOUTUBE CHANNEL & PLAYLISTS',
+          ytHubTitle: 'Video Tutorials & Fluent Python Series',
+          ytHubDesc: 'Click to visit the official YouTube channel or open the dedicated Fluent Python book tutorial playlist.',
+          ytChannelBtn: 'Open YouTube Channel',
+          fpPlaylistBadge: 'FEATURED PLAYLIST · FLUENT PYTHON',
+          fpPlaylistTitle: 'Fluent Python Book Tutorial Playlist',
+          fpPlaylistDesc: 'Deep-dive video walkthroughs covering Python data model, idioms, protocols, concurrency, and clean design.',
+          fpPlaylistCta: 'Open Playlist',
+          
           breadcrumbHome: 'Back to Portfolio',
           breadcrumbCurrent: 'Tutorials & Courses',
           pageHeading: 'Engineering Courses & Practical Tutorials',
@@ -816,6 +880,15 @@
           }
         },
         fa: {
+          ytHubKicker: 'کانال یوتیوب و پلی‌لیست‌ها',
+          ytHubTitle: 'آموزش‌های ویدیویی و پلی‌لیست کتاب Fluent Python',
+          ytHubDesc: 'برای ورود به کانال یوتیوب کلیک کنید یا مستقیماً وارد پلی‌لیست آموزش کتاب Fluent Python شوید.',
+          ytChannelBtn: 'ورود به کانال یوتیوب',
+          fpPlaylistBadge: 'پلی‌لیست ویژه · FLUENT PYTHON',
+          fpPlaylistTitle: 'پلی‌لیست آموزش کتاب Fluent Python',
+          fpPlaylistDesc: 'بررسی ویدیویی و گام‌به‌گام مدل داده پایتون، ساختارهای استاندارد، پروتکل‌ها، هم‌زمانی و کدنویسی حرفه‌ای.',
+          fpPlaylistCta: 'مشاهده پلی‌لیست',
+          
           breadcrumbHome: 'بازگشت به صفحه اصلی',
           breadcrumbCurrent: 'آموزش‌ها و دوره‌ها',
           pageHeading: 'دوره‌های مهندسی نرم‌افزار و آموزش‌های کاربردی',
@@ -1753,6 +1826,15 @@ LIMIT 25;`
       const isEn = state.lang === 'en';
       const year = document.getElementById('current-year')?.textContent || String(new Date().getFullYear());
 
+      document.getElementById('yt-hub-kicker').textContent = localizeDigits(t.ytHubKicker);
+      document.getElementById('yt-hub-title').textContent = localizeDigits(t.ytHubTitle);
+      document.getElementById('yt-hub-desc').textContent = localizeDigits(t.ytHubDesc);
+      document.querySelector('#yt-channel-btn span').textContent = localizeDigits(t.ytChannelBtn);
+      document.getElementById('fp-playlist-badge').textContent = localizeDigits(t.fpPlaylistBadge);
+      document.getElementById('fp-playlist-title').textContent = localizeDigits(t.fpPlaylistTitle);
+      document.getElementById('fp-playlist-desc').textContent = localizeDigits(t.fpPlaylistDesc);
+      document.querySelector('#fp-playlist-cta span').textContent = localizeDigits(t.fpPlaylistCta);
+
       document.querySelector('#breadcrumb-home span').textContent = localizeDigits(t.breadcrumbHome);
       document.getElementById('breadcrumb-current').textContent = localizeDigits(t.breadcrumbCurrent);
       document.getElementById('page-heading').textContent = localizeDigits(t.pageHeading);
@@ -2198,6 +2280,15 @@ LIMIT 25;`
       initSectionTypewriters();
       initCustomScrollController();
     });
+
+    // TODO: Paste Fluent Python playlist URL in #fluent-python-playlist-link href above
+      const fpPlaylistLink = document.getElementById('fluent-python-playlist-link');
+      if (fpPlaylistLink) {
+        fpPlaylistLink.addEventListener('click', (e) => {
+          const url = fpPlaylistLink.getAttribute('href')?.trim();
+          if (!url) e.preventDefault();
+        });
+      }
   </script>
 </body>
 </html>
