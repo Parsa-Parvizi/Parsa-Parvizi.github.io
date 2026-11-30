@@ -570,7 +570,7 @@
           pageSummary: 'Structured notes and engineering reflections on foundational books covering Python architecture, domain-driven design, distributed data systems, and career strategy.',
           metrics: [
             { value: '4 REVIEWS', label: 'Annotated Book Notes' },
-            { value: '5.0 / 5.0', label: 'Curated Engineering Impact' },
+            { value: '12+ ACTIONABLE', label: 'Applied to Production' }
             { value: 'ARCH & DATA', label: 'Core Technical Focus' },
             { value: 'BILINGUAL', label: 'EN & FA Reading Notes' }
           ],
@@ -598,7 +598,7 @@
           pageSummary: 'خلاصه تحلیلی و برداشت‌های مهندسی از کتاب‌های تاثیرگذار در حوزه معماری پایتون، طراحی دامنه‌محور (DDD)، سامانه‌های داده و مسیر حرفه‌ای.',
           metrics: [
             { value: '۴ نقد و بررسی', label: 'یادداشت‌های ساختاربندی‌شده' },
-            { value: '۵.۰ / ۵.۰', label: 'ارزش کاربردی در پروژه‌ها' },
+            { value: '۱۲+ نکته عملی', label: 'تبدیل نظریه به کد واقعی' }
             { value: 'معماری و داده', label: 'محور اصلی مطالعات فنی' },
             { value: 'دوزبانه', label: 'پشتیبانی کامل فارسی و انگلیسی' }
           ],
@@ -725,7 +725,7 @@
             id: 'fluent-python',
             category: 'python',
             rating: '۵.۰ / ۵.۰',
-            tag: 'درون‌گرایی پایتون',
+            tag: 'اجزای داخلی پایتون',
             title: 'پایتون روان (Fluent Python)',
             author: 'لوسیانو رامالیو',
             summary: 'بررسی عمیق مدل داده پایتون، پروتکل‌ها، iteratorها، مدیریت منابع، هم‌روندی و نوشتن کد تمیز و حرفه‌ای در محیط پروداکشن.',
@@ -744,7 +744,7 @@
             id: 'designing-data-intensive-apps',
             category: 'architecture',
             rating: '۵.۰ / ۵.۰',
-            tag: 'سامانه‌های داده',
+            tag: 'ساختمان داده',
             title: 'طراحی برنامه‌های داده‌محور (DDIA)',
             author: 'مارتین کلمن',
             summary: 'کتاب مرجع درباره موتورهای ذخیره‌سازی، ایندکس‌گذاری، تکثیر (Replication)، پارتیشن‌بندی، تراکنش‌ها و پردازش جریانی در سامانه‌های توزیع‌شده.',
@@ -880,9 +880,24 @@
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
 
+      function formatMetricValue(val) {
+        const localized = localizeDigits(val);
+        if (state.lang !== 'fa') return escapeHTML(localized);
+        // Isolate leading digits and numeric symbols (including '+' or '＋') so RTL ordering does not flip '+'
+        const match = localized.match(/^([۰-۹0-9+＋٪%\-\s]+)(.*)$/);
+        if (match && match[1].trim()) {
+          const leading = match[1].trim();
+          const trailing = match[2].trim();
+          return trailing
+            ? `<bdi dir="ltr" style="unicode-bidi: isolate;">${escapeHTML(leading)}</bdi> ${escapeHTML(trailing)}`
+            : `<bdi dir="ltr" style="unicode-bidi: isolate;">${escapeHTML(leading)}</bdi>`;
+        }
+        return escapeHTML(localized);
+      }
+      
       document.getElementById('books-metrics').innerHTML = t.metrics.map(m => `
         <div class="surface-card p-4">
-          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);">${formatMetricValue(m.value)}</div>
           <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
         </div>
       `).join('');
