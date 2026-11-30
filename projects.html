@@ -374,6 +374,93 @@
       border: 1px solid rgba(168, 139, 98, 0.32);
     }
 
+    /* Editorial GitHub Spotlight Banner */
+    #github-profile-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #github-profile-box::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #24292F 0%, var(--accent-secondary) 100%);
+    }
+
+    [data-theme="dark"] #github-profile-box::before {
+      background: linear-gradient(180deg, #F0F6FC 0%, var(--accent-secondary) 100%);
+    }
+
+    #github-profile-box:hover {
+      transform: translateY(-2px);
+      border-color: #333B44;
+      box-shadow: 0 12px 28px -8px rgba(23, 26, 31, 0.22);
+    }
+
+    [data-theme="dark"] #github-profile-box:hover {
+      border-color: #9BA3B0;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.52);
+    }
+
+    .github-badge-icon {
+      background: linear-gradient(135deg, rgba(36, 41, 47, 0.08) 0%, rgba(168, 139, 98, 0.16) 100%);
+      border: 1px solid rgba(36, 41, 47, 0.24);
+      color: #24292F;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dark"] .github-badge-icon {
+      background: linear-gradient(135deg, rgba(240, 246, 252, 0.1) 0%, rgba(194, 163, 118, 0.16) 100%);
+      border-color: rgba(240, 246, 252, 0.24);
+      color: #F0F6FC;
+    }
+
+    #github-profile-box:hover .github-badge-icon {
+      transform: scale(1.06) rotate(-2deg);
+      background: #24292F;
+      border-color: #24292F;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] #github-profile-box:hover .github-badge-icon {
+      background: #F0F6FC;
+      border-color: #F0F6FC;
+      color: #171A1F;
+    }
+
+    .social-card--github {
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-card--github:hover {
+      border-color: #24292F !important;
+      background-color: #24292F !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 8px 20px -6px rgba(23, 26, 31, 0.32);
+    }
+
+    [data-theme="dark"] .social-card--github:hover {
+      border-color: #F0F6FC !important;
+      background-color: #F0F6FC !important;
+      color: #171A1F !important;
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html[lang="fa"] #github-profile-box,
+    html[lang="fa"] #github-profile-label,
+    html[lang="fa"] #github-profile-sub {
+      direction: rtl;
+      text-align: right;
+      letter-spacing: 0;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track {
@@ -530,24 +617,40 @@
 
     <!-- Architecture Collaboration CTA Banner -->
     <section class="py-16 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-2xl">
-            <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);"></span>
-            <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5"></h2>
-            <p id="cta-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="index.html#contact" id="cta-primary-btn" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
-              <span></span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <!-- GitHub Profile Card Above Architecture Collaboration CTA Banner -->
+        <div id="github-profile-box" class="surface-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-start rtl:text-right">
+          <div class="flex items-start sm:items-center gap-4 sm:gap-5 min-w-0">
+            <span class="github-badge-icon w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
               </svg>
-            </a>
-            <a href="course.html" id="cta-secondary-btn" class="btn-secondary px-5 py-3.5 text-sm font-medium"></a>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="github-profile-label" class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-secondary);"></span>
+                <span class="text-[11px] font-mono-tech px-2 py-0.5 rounded-full border" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--text-muted);">OPEN SOURCE &amp; REPOS</span>
+              </div>
+              <h3 id="github-profile-sub" class="text-base sm:text-xl font-bold leading-snug"></h3>
+              <p class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">github.com/Parsa-Parvizi</p>
+            </div>
           </div>
+          <a
+            href="https://github.com/Parsa-Parvizi"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="github-profile-btn"
+            class="social-card--github btn-secondary px-5 py-3 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2.5 shrink-0 self-start lg:self-center"
+          >
+            <span></span>
+            <svg class="rtl:-scale-x-100" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
         </div>
+
+        <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       </div>
     </section>
   </main>
@@ -650,6 +753,9 @@
             systems: 'Rust & Open Source'
           },
           viewCaseStudy: 'Inspect Architecture & Details',
+          githubLabel: 'GITHUB REPOSITORIES & CODE',
+          githubTitle: 'Explore My Open-Source Crates, Backend Architectures & Codebases on GitHub',
+          githubBtn: 'Open GitHub Profile',
           ctaKicker: 'ARCHITECTURAL CONSULTING & DELIVERY',
           ctaTitle: 'Planning a System Rebuild or High-Throughput Backend?',
           ctaDesc: 'Let’s discuss database modeling, OpenAPI contracts, legacy platform migrations, or custom Rust/Python engineering for your team.',
@@ -692,6 +798,9 @@
             systems: 'Rust و متن‌باز'
           },
           viewCaseStudy: 'مشاهده معماری و جزئیات کامل',
+          githubLabel: 'مخازن کد و پروژه‌های متن‌باز در گیت‌هاب',
+          githubTitle: 'مشاهده کدبیس‌ها، کتابخانه‌های Rust و پروژه‌های متن‌باز در پروفایل GitHub من',
+          githubBtn: 'ورود به پروفایل GitHub',
           ctaKicker: 'مشاوره معماری و پیاده‌سازی سیستم',
           ctaTitle: 'قصد بازطراحی سیستم قدیمی یا توسعه بک‌اند پرترافیک را دارید؟',
           ctaDesc: 'برای مشاوره طراحی پایگاه داده، استانداردسازی قراردادهای OpenAPI، مهاجرت از سیستم‌های Legacy یا توسعه با Python و Rust در ارتباط باشید.',
@@ -1351,6 +1460,7 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
         });
       });
 
+
       // CTA & Footer
       document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
       document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
@@ -1358,7 +1468,7 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
       document.querySelector('#cta-primary-btn span').textContent = localizeDigits(t.ctaPrimaryBtn);
       document.getElementById('cta-secondary-btn').textContent = localizeDigits(t.ctaSecondaryBtn);
       document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
-
+      
       const footerBrandEl = document.getElementById('footer-brand-name');
       if (footerBrandEl) {
         const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
@@ -1575,6 +1685,14 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
           }
         });
       });
+
+      const ghLabelEl = document.getElementById('github-profile-label');
+      const ghSubEl = document.getElementById('github-profile-sub');
+      const ghBtnSpan = document.querySelector('#github-profile-btn span');
+      if (ghLabelEl) ghLabelEl.textContent = localizeDigits(t.githubLabel);
+      if (ghSubEl) ghSubEl.textContent = localizeDigits(t.githubTitle);
+      if (ghBtnSpan) ghBtnSpan.textContent = localizeDigits(t.githubBtn);
+
     }
 
     function closeProjectCaseStudy() {
