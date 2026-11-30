@@ -202,13 +202,12 @@
     /* RTL alignment for FA badges, lab meta & YouTube/CTA blocks */
     html[lang="fa"] #yt-hub-kicker,
     html[lang="fa"] #fp-playlist-badge,
-    html[lang="fa"] #cta-kicker,
-    html[lang="fa"] #labs-list .font-mono-tech {
+    html[lang="fa"] #fp-playlist-badge * {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      text-align: right !important;
       font-family: var(--font-fa) !important;
-      direction: rtl;
-      unicode-bidi: isolate;
-      letter-spacing: 0;
-      text-align: right;
+      letter-spacing: 0 !important;
     }
 
     /* ==========================================================================
@@ -514,8 +513,8 @@
                 </svg>
               </div>
               <div>
-               <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech mb-1 text-start rtl:text-right" style="color: var(--accent-secondary);">
-                  <span id="fp-playlist-badge"></span>
+               <div class="flex flex-wrap items-center justify-start gap-2 text-xs mb-1 w-full text-start rtl:text-right" style="color: var(--accent-secondary);">
+                  <span id="fp-playlist-badge" dir="auto" class="block w-full text-start rtl:text-right"></span>
                 </div>
                 <h3 id="fp-playlist-title" class="text-base sm:text-lg font-bold"></h3>
                 <p id="fp-playlist-desc" class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);"></p>
