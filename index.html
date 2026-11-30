@@ -587,6 +587,40 @@
       color: #171A1F !important;
     }
 
+    /* YouTube Brand Hover (#FF0000) */
+    .social-card--youtube:hover {
+      border-color: #FF0000 !important;
+      background-color: rgba(255, 0, 0, 0.07) !important;
+      box-shadow: 0 8px 20px -6px rgba(255, 0, 0, 0.28);
+    }
+    [data-theme="dark"] .social-card--youtube:hover {
+      border-color: #FF4E45 !important;
+      background-color: rgba(255, 0, 0, 0.16) !important;
+      box-shadow: 0 8px 22px -6px rgba(255, 0, 0, 0.45);
+    }
+    .social-card--youtube:hover .social-card-icon {
+      background-color: #FF0000 !important;
+      border-color: #FF0000 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Telegram Brand Hover (#229ED9) */
+    .social-card--telegram:hover {
+      border-color: #229ED9 !important;
+      background-color: rgba(34, 158, 217, 0.08) !important;
+      box-shadow: 0 8px 20px -6px rgba(34, 158, 217, 0.28);
+    }
+    [data-theme="dark"] .social-card--telegram:hover {
+      border-color: #38BDF8 !important;
+      background-color: rgba(34, 158, 217, 0.16) !important;
+      box-shadow: 0 8px 22px -6px rgba(34, 158, 217, 0.45);
+    }
+    .social-card--telegram:hover .social-card-icon {
+      background-color: #229ED9 !important;
+      border-color: #229ED9 !important;
+      color: #FFFFFF !important;
+    }
+
     /* Brand-Specific Hover Styles for Skill Badges */
     .skill-pill {
       transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -1824,6 +1858,46 @@
                     </svg>
                   </a>
 
+                  <!-- YouTube -->
+                  <a href="https://www.youtube.com/@Parsasoftware" target="_blank" rel="noopener noreferrer" class="social-card social-card--youtube group flex items-center justify-between gap-3 p-3 rounded-lg border" style="background-color: var(--bg-primary); border-color: var(--border-hairline);">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="social-card-icon w-9 h-9 rounded-md flex items-center justify-center shrink-0 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                        </svg>
+                      </span>
+                      <div class="min-w-0">
+                        <span id="contact-youtube-title" class="block text-xs font-semibold">YouTube</span>
+                        <span class="block font-mono-tech text-xs truncate" style="color: var(--text-secondary);">youtube.com/@Parsasoftware</span>
+                      </div>
+                    </div>
+                    <svg class="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity rtl:-scale-x-100" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-secondary);">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
+
+                  <!-- Telegram -->
+                  <a href="https://t.me/ParsaSoftware" target="_blank" rel="noopener noreferrer" class="social-card social-card--telegram group flex items-center justify-between gap-3 p-3 rounded-lg border" style="background-color: var(--bg-primary); border-color: var(--border-hairline);">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="social-card-icon w-9 h-9 rounded-md flex items-center justify-center shrink-0 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="22" y1="2" x2="11" y2="13" />
+                          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                      </span>
+                      <div class="min-w-0">
+                        <span id="contact-telegram-title" class="block text-xs font-semibold">Telegram</span>
+                        <span class="block font-mono-tech text-xs truncate" style="color: var(--text-secondary);">@ParsaSoftware</span>
+                      </div>
+                    </div>
+                    <svg class="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity rtl:-scale-x-100" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-secondary);">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
+
                   <!-- Instagram -->
                   <a href="https://www.instagram.com/parsasoftware?lqvp=MTR0eXF6bjdpMHJ3OA==" target="_blank" rel="noopener noreferrer" class="social-card social-card--instagram group flex items-center justify-between gap-3 p-3 rounded-lg border" style="background-color: var(--bg-primary); border-color: var(--border-hairline);">
                     <div class="flex items-center gap-3 min-w-0">
@@ -2166,6 +2240,8 @@
           contactProfilesLabel: 'NETWORK & PROFILES',
           contactGithubTitle: 'GitHub',
           contactLinkedinTitle: 'LinkedIn',
+          contactYoutubeTitle: 'YouTube',
+          contactTelegramTitle: 'Telegram',
           contactInstagramTitle: 'Instagram',
           contactGoodreadsTitle: 'Goodreads',
           contactCratesioTitle: 'Crates.io',
@@ -2310,6 +2386,8 @@
           contactProfilesLabel: 'شبکه‌های تخصصی و پروفایل‌ها',
           contactGithubTitle: 'گیت‌هاب (GitHub)',
           contactLinkedinTitle: 'لینکدین (LinkedIn)',
+          contactYoutubeTitle: 'یوتیوب (YouTube)',
+          contactTelegramTitle: 'تلگرام (Telegram)',
           contactInstagramTitle: 'اینستاگرام (Instagram)',
           contactGoodreadsTitle: 'گودریدز (Goodreads)',
           contactCratesioTitle: 'کریتس‌دات‌آی‌و (Crates.io)',
@@ -3583,6 +3661,10 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       if (githubTitleEl) githubTitleEl.textContent = localizeDigits(t.contactGithubTitle);
       const linkedinTitleEl = document.getElementById('contact-linkedin-title');
       if (linkedinTitleEl) linkedinTitleEl.textContent = localizeDigits(t.contactLinkedinTitle);
+      const youtubeTitleEl = document.getElementById('contact-youtube-title');
+      if (youtubeTitleEl) youtubeTitleEl.textContent = localizeDigits(t.contactYoutubeTitle);
+      const telegramTitleEl = document.getElementById('contact-telegram-title');
+      if (telegramTitleEl) telegramTitleEl.textContent = localizeDigits(t.contactTelegramTitle);
       const instagramTitleEl = document.getElementById('contact-instagram-title');
       if (instagramTitleEl) instagramTitleEl.textContent = localizeDigits(t.contactInstagramTitle);
       const goodreadsTitleEl = document.getElementById('contact-goodreads-title');
