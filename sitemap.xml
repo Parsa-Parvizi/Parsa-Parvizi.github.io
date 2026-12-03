@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Homepage -->
+    <url>
+        <loc>https://parsaparvizi.ir/</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+
+    <!-- Articles -->
+    <url>
+        <loc>https://parsaparvizi.ir/articles.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+  
+
+    <!-- Courses -->
+    <url>
+        <loc>https://parsaparvizi.ir/course.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+
+    <!-- Skills -->
+    <url>
+        <loc>https://parsaparvizi.ir/skills.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+
+    <!-- Experience -->
+    <url>
+        <loc>https://parsaparvizi.ir/experience.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+
+    <!-- Book Reviews -->
+    <url>
+        <loc>https://parsaparvizi.ir/books.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+  
+
+    <!-- Projects Archive -->
+    <url>
+        <loc>https://parsaparvizi.ir/projects.html</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+
+</urlset>
