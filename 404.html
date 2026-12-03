@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Route Not Found | PARSA. Software Engineer</title>
+  <meta name="description" content="404 Not Found — The requested endpoint or resource could not be located on PARSA." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#171A1F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
+
+  <!-- Prevent Theme & Language FOUC (Synced with index.html localStorage keys) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('parsa_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope, Inter, JetBrains Mono & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Identical to index.html)
+       ========================================================================== */
+    :root {
+      --palette-charcoal: #171A1F;
+      --palette-deep-blue: #263E54;
+      --palette-bronze: #A88B62;
+      --palette-stone: #E9E7E1;
+      --palette-off-white: #F8F8F6;
+
+      --bg-primary: var(--palette-off-white);
+      --bg-surface: var(--palette-stone);
+      --bg-elevated: #FFFFFF;
+      --bg-code: #171A1F;
+      --text-code: #F8F8F6;
+      --text-primary: var(--palette-charcoal);
+      --text-secondary: #4A515B;
+      --text-muted: #717882;
+      --accent-primary: var(--palette-deep-blue);
+      --accent-primary-hover: #1C2F40;
+      --accent-secondary: var(--palette-bronze);
+      --border-hairline: rgba(23, 26, 31, 0.12);
+      --border-strong: rgba(23, 26, 31, 0.24);
+      --header-backdrop: rgba(248, 248, 246, 0.88);
+      --shadow-subtle: 0 4px 20px -2px rgba(23, 26, 31, 0.05);
+
+      --font-en-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--palette-charcoal);
+      --bg-surface: #1E2229;
+      --bg-elevated: #232830;
+      --bg-code: #121418;
+      --text-code: #E9E7E1;
+      --text-primary: var(--palette-off-white);
+      --text-secondary: #A5ACB8;
+      --text-muted: #767E8C;
+      --accent-primary: #3D6487;
+      --accent-primary-hover: #4C7AA3;
+      --accent-secondary: #C2A376;
+      --border-hairline: rgba(248, 248, 246, 0.11);
+      --border-strong: rgba(248, 248, 246, 0.22);
+      --header-backdrop: rgba(23, 26, 31, 0.88);
+      --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & DIRECTIONAL RULES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-secondary) var(--bg-surface);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-body);
+      line-height: 1.65;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] .font-heading {
+      font-family: var(--font-en-heading);
+      letter-spacing: -0.02em;
+    }
+
+    html[lang="fa"] body,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] .font-heading,
+    html[lang="fa"] button,
+    html[lang="fa"] a,
+    html[lang="fa"] span,
+    html[lang="fa"] p {
+      font-family: var(--font-fa);
+      font-feature-settings: "ss01";
+    }
+
+    html[lang="fa"] body {
+      line-height: 1.85;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono) !important;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="fa"] .section-index-fa {
+      font-family: var(--font-fa) !important;
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    /* ==========================================================================
+       3. COMPONENTS & ENGINEERING BACKGROUND TELEMETRY
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hairline-b {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hairline-t {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #F8F8F6;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .code-window {
+      background-color: var(--bg-code);
+      color: var(--text-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .engineering-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 0.5em;
+      height: 1em;
+      background-color: var(--accent-secondary);
+      margin-inline-start: 0.25rem;
+      vertical-align: -0.1em;
+      animation: cursor-blink 0.9s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes heroDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(10px, -12px, 0) rotate(0.5deg); }
+    }
+
+    @keyframes heroDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-10px, 10px, 0); }
+    }
+
+    @keyframes heroFlowDash {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes heroPulseNode {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    .hero-bg-card {
+      position: absolute;
+      border-radius: 0.625rem;
+      border: 1px solid var(--border-hairline);
+      background-color: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+      backdrop-filter: blur(4px);
+      box-shadow: var(--shadow-subtle);
+      opacity: 0.34;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    [data-theme="dark"] .hero-bg-card {
+      opacity: 0.28;
+    }
+
+    .hero-bg-decision {
+      top: 14%;
+      inset-inline-end: 5%;
+      width: min(16rem, 40vw);
+      padding: 0.7rem 0.85rem;
+      animation: heroDriftA 13s ease-in-out infinite;
+    }
+
+    .hero-bg-metrics {
+      bottom: 12%;
+      inset-inline-end: 7%;
+      width: min(17rem, 42vw);
+      padding: 0.75rem 0.9rem;
+      animation: heroDriftB 15s ease-in-out infinite;
+    }
+
+    .hero-flow-line {
+      stroke-dasharray: 6 6;
+      animation: heroFlowDash 4.5s linear infinite;
+    }
+
+    .hero-decision-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroPulseNode 3.2s ease-in-out infinite;
+    }
+
+    .quick-route-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-route-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-secondary);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    @media (max-width: 767px) {
+      .hero-bg-decision,
+      .hero-bg-metrics {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter-cursor,
+      .hero-bg-decision,
+      .hero-bg-metrics,
+      .hero-flow-line,
+      .hero-decision-dot {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#A88B62]/25">
+
+  <!-- ========================================================================
+       STICKY HEADER (Matches index.html Navigation & Controls)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo: PARSA. -->
+      <a href="/" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+        <!-- English Geometric Brand Mark -->
+        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        </svg>
+        <!-- Persian Brand Mark -->
+        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg>
+        <span id="navbar-brand-name" class="font-mono-tech font-bold text-xl tracking-tight">
+          PARSA<span style="color: var(--accent-secondary);">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Quick Navigation -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+        <!-- Populated dynamically via JS -->
+      </nav>
+
+      <!-- Controls: Language & Theme Switchers -->
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-label">FA</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN 404 DIAGNOSTIC HERO SECTION
+       ======================================================================== -->
+  <main class="relative flex-1 flex items-center overflow-hidden py-14 sm:py-20">
+    <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+
+    <!-- Subtle Architectural Telemetry Background Cards -->
+    <div class="hero-bg-card hero-bg-decision" aria-hidden="true">
+      <div class="flex items-center justify-between text-[10px] mb-1.5 font-mono-tech" style="color: var(--text-muted);">
+        <span>ROUTER // FALLBACK</span>
+        <span style="color: var(--accent-secondary);">HTTP 404</span>
+      </div>
+      <svg viewBox="0 0 210 64" class="w-full h-14 overflow-visible">
+        <line x1="34" y1="32" x2="96" y2="16" stroke="var(--border-strong)" stroke-width="1.5" class="hero-flow-line" />
+        <line x1="34" y1="32" x2="96" y2="48" stroke="var(--accent-secondary)" stroke-width="1.5" class="hero-flow-line" />
+        <line x1="114" y1="48" x2="176" y2="32" stroke="var(--accent-secondary)" stroke-width="1.5" class="hero-flow-line" />
+        <circle cx="26" cy="32" r="9" fill="var(--accent-primary)" class="hero-decision-dot" />
+        <polygon points="105,6 116,16 105,26 94,16" fill="var(--bg-elevated)" stroke="var(--text-muted)" stroke-width="1.5" />
+        <circle cx="105" cy="48" r="7" fill="var(--bg-elevated)" stroke="var(--accent-secondary)" stroke-width="1.6" class="hero-decision-dot" style="animation-delay: 0.7s;" />
+        <circle cx="184" cy="32" r="9" fill="var(--accent-secondary)" class="hero-decision-dot" style="animation-delay: 1.4s;" />
+      </svg>
+    </div>
+
+    <div class="hero-bg-card hero-bg-metrics" aria-hidden="true">
+      <div class="flex items-center justify-between text-[10px] mb-1.5 font-mono-tech" style="color: var(--text-muted);">
+        <span>EDGE // GITHUB PAGES</span>
+        <span style="color: var(--accent-secondary);">CUSTOM 404</span>
+      </div>
+      <div class="font-mono-tech text-[11px] space-y-1" style="color: var(--text-secondary);">
+        <div>status: <span style="color: var(--accent-secondary);">404_NOT_FOUND</span></div>
+        <div>handler: <span style="color: var(--text-primary);">/404.html</span></div>
+        <div>recovery: <span style="color: var(--accent-primary);">READY</span></div>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Status Code, Message & Primary Actions -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 font-mono-tech text-xs sm:text-sm font-semibold uppercase tracking-wider mb-4 px-3 py-1.5 rounded-md surface-card" style="color: var(--accent-secondary);">
+            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-secondary);"></span>
+            <span id="err-kicker">HTTP 404 // ROUTE UNRESOLVED</span>
+            <span class="typewriter-cursor" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="font-mono-tech text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none mb-4">
+            404<span style="color: var(--accent-secondary);">.</span>
+          </h1>
+
+          <h2 id="err-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
+            Endpoint Not Found
+          </h2>
+
+          <p id="err-desc" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);">
+            The requested URI path does not map to any active route, case study, or document on this server. It may have been moved, renamed, or never existed.
+          </p>
+
+          <!-- Primary Recovery Buttons -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-10">
+            <a href="/" id="btn-home" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Return to Home</span>
+            </a>
+
+            <button type="button" id="btn-back" class="btn-secondary px-5 py-3.5 text-sm font-medium inline-flex items-center gap-2 cursor-pointer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Previous Page</span>
+            </button>
+
+            <a href="/#contact" id="btn-report" class="btn-secondary px-5 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <span>Report Broken Link</span>
+            </a>
+          </div>
+
+          <!-- Valid Route Directory -->
+          <div class="pt-6 hairline-t">
+            <span id="quick-routes-label" class="block font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--text-muted);">
+              AVAILABLE SYSTEM ROUTES
+            </span>
+            <div id="quick-routes-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Request Diagnostic Trace Window -->
+        <div class="lg:col-span-5">
+          <div class="code-window overflow-hidden">
+            <!-- Terminal Header Bar -->
+            <div class="px-4 py-3 flex items-center justify-between border-b" style="border-color: rgba(248, 248, 246, 0.1); background-color: rgba(255, 255, 255, 0.03);">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]/80"></span>
+                <span class="font-mono-tech text-xs ml-2 text-[#A5ACB8]">http-trace.log</span>
+              </div>
+              <button type="button" id="copy-trace-btn" class="font-mono-tech text-[11px] px-2.5 py-1 rounded border cursor-pointer transition-colors hover:border-[#A88B62]" style="border-color: rgba(248, 248, 246, 0.2); color: #C2A376;">
+                Copy Trace
+              </button>
+            </div>
+
+            <!-- Diagnostic JSON / HTTP Output -->
+            <pre id="diagnostic-output" class="p-5 text-xs sm:text-[13px] font-mono-tech leading-relaxed overflow-x-auto text-[#E9E7E1]"></pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="site-footer" class="hairline-t py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+        <span id="footer-tagline">Software Engineer · Backend &amp; Architecture</span>
+      </div>
+      <div id="footer-copyright" class="font-mono-tech">
+        &copy; <span id="current-year"></span> PARSA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BILINGUAL CONTROLLER & REQUEST DIAGNOSTIC ENGINE
+       ======================================================================== -->
+  <script>
+    const PAGE_404_DATA = {
+      nav: [
+        { num: '01', en: 'Home', fa: 'خانه', href: '/' },
+        { num: '02', en: 'About', fa: 'درباره من', href: '/#about' },
+        { num: '03', en: 'Experience', fa: 'سوابق کاری', href: '/experience.html' },
+        { num: '04', en: 'Skills', fa: 'مهارت‌ها', href: '/skills.html' },
+        { num: '05', en: 'Projects', fa: 'پروژه‌ها', href: '/projects.html' },
+        { num: '06', en: 'Articles', fa: 'مقالات', href: '/articles.html' },
+        { num: '07', en: 'Books', fa: 'مرور کتاب‌ها', href: '/books.html' },
+        { num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: '/course.html' },
+        { num: '09', en: 'Contact', fa: 'ارتباط', href: '/#contact' }
+      ],
+      quickRoutes: [
+        { code: '/projects', en: 'Projects', fa: 'پروژه‌ها', href: '/projects.html' },
+        { code: '/articles', en: 'Articles', fa: 'مقالات', href: '/articles.html' },
+        { code: '/skills', en: 'Skills', fa: 'مهارت‌ها', href: '/skills.html' },
+        { code: '/#contact', en: 'Contact', fa: 'ارتباط با من', href: '/#contact' }
+      ],
+      ui: {
+        en: {
+          kicker: 'HTTP 404 // ROUTE UNRESOLVED',
+          title: 'Endpoint Not Found',
+          desc: 'The requested URI path does not map to any active route, case study, or document on this server. It may have been moved, renamed, or never existed.',
+          btnHome: 'Return to Home',
+          btnBack: 'Previous Page',
+          btnReport: 'Report Broken Link',
+          quickRoutesLabel: 'AVAILABLE SYSTEM ROUTES',
+          copyTrace: 'Copy Trace',
+          copiedTrace: 'Copied!',
+          footerTagline: 'Software Engineer · Backend & Architecture'
+        },
+        fa: {
+          kicker: 'خطای ۴۰۴ // مسیر درخواستی یافت نشد',
+          title: 'صفحه یا مسیر مورد نظر وجود ندارد',
+          desc: 'آدرس واردشده با هیچ‌یک از صفحات، مطالعات موردی پروژه‌ها یا مستندات فعال در این وب‌سایت مطابقت ندارد. ممکن است نشانی تغییر کرده یا حذف شده باشد.',
+          btnHome: 'بازگشت به صفحه اصلی',
+          btnBack: 'صفحه قبلی',
+          btnReport: 'گزارش لینک خراب',
+          quickRoutesLabel: 'مسیرهای معتبر و در دسترس وب‌سایت',
+          copyTrace: 'کپی گزارش',
+          copiedTrace: 'کپی شد!',
+          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+          footerBrand: 'پارسا',
+          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+        }
+      }
+    };
+
+    const state = {
+      lang: document.documentElement.getAttribute('lang') || 'en',
+      theme: document.documentElement.getAttribute('data-theme') || 'light'
+    };
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function localizeDigits(str, lang = state.lang) {
+      if (str === null || str === undefined) return '';
+      const text = String(str);
+      if (lang !== 'fa') return text;
+      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('parsa_theme', theme);
+
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      if (theme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', dir);
+      localStorage.setItem('parsa_lang', lang);
+
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
+      renderPage();
+    }
+
+    function buildDiagnosticTrace() {
+      const requestedPath = window.location.pathname || '/unknown-route';
+      const requestedQuery = window.location.search || '';
+      const fullUri = `${requestedPath}${requestedQuery}`;
+      const referrer = document.referrer || 'direct_request';
+      const timestamp = new Date().toISOString();
+
+      return [
+        `HTTP/1.1 404 Not Found`,
+        `Server: GitHub.com (Custom Handler)`,
+        `Content-Type: text/html; charset=utf-8`,
+        ``,
+        `{`,
+        `  "status": 404,`,
+        `  "error": "ROUTE_NOT_FOUND",`,
+        `  "host": "${window.location.host || 'parsaparvizi.ir'}",`,
+        `  "requested_uri": "${fullUri}",`,
+        `  "referrer": "${referrer}",`,
+        `  "timestamp_utc": "${timestamp}",`,
+        `  "resolution": "Redirecting user to valid routes"`,
+        `}`
+      ].join('\n');
+    }
+
+    function renderPage() {
+      const isEn = state.lang === 'en';
+      const t = PAGE_404_DATA.ui[state.lang];
+      const year = String(new Date().getFullYear());
+
+      // Brand Logos
+      document.getElementById('brand-logo-en').classList.toggle('hidden', !isEn);
+      document.getElementById('brand-logo-fa').classList.toggle('hidden', isEn);
+
+      const navbarBrandEl = document.getElementById('navbar-brand-name');
+      navbarBrandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
+      navbarBrandEl.innerHTML = `${escapeHTML(isEn ? 'PARSA' : 'پارسا')}<span style="color: var(--accent-secondary);">.</span>`;
+
+      // Desktop Nav
+      document.getElementById('desktop-nav').innerHTML = PAGE_404_DATA.nav.map(item => `
+        <a href="${item.href}" class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-1.5">
+          <span>${escapeHTML(isEn ? item.en : item.fa)}</span>
+        </a>
+      `).join('');
+
+      // Main 404 Copy
+      const kickerEl = document.getElementById('err-kicker');
+      kickerEl.textContent = t.kicker;
+      kickerEl.className = isEn ? 'font-mono-tech' : 'section-index-fa';
+
+      document.getElementById('err-title').textContent = t.title;
+      document.getElementById('err-desc').textContent = t.desc;
+      document.querySelector('#btn-home span').textContent = t.btnHome;
+      document.querySelector('#btn-back span').textContent = t.btnBack;
+      document.querySelector('#btn-report span').textContent = t.btnReport;
+
+      const quickLabelEl = document.getElementById('quick-routes-label');
+      quickLabelEl.textContent = t.quickRoutesLabel;
+      quickLabelEl.className = isEn
+        ? 'block font-mono-tech text-xs uppercase tracking-wider mb-3'
+        : 'block text-xs font-bold mb-3';
+
+      document.getElementById('quick-routes-grid').innerHTML = PAGE_404_DATA.quickRoutes.map(route => `
+        <a href="${route.href}" class="quick-route-card surface-card p-3 flex flex-col justify-between gap-1">
+          <span class="font-mono-tech text-[11px]" style="color: var(--accent-secondary);">${escapeHTML(route.code)}</span>
+          <span class="text-xs sm:text-sm font-semibold">${escapeHTML(isEn ? route.en : route.fa)}</span>
+        </a>
+      `).join('');
+
+      // Diagnostic Trace
+      document.getElementById('diagnostic-output').textContent = buildDiagnosticTrace();
+      document.getElementById('copy-trace-btn').textContent = t.copyTrace;
+
+      // Footer
+      document.getElementById('footer-tagline').textContent = t.footerTagline;
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+      footerBrandEl.innerHTML = `${escapeHTML(isEn ? 'PARSA' : t.footerBrand)}<span style="color: var(--accent-secondary);">.</span>`;
+
+      const footerCopyEl = document.getElementById('footer-copyright');
+      if (isEn) {
+        footerCopyEl.className = 'font-mono-tech';
+        footerCopyEl.textContent = `© ${year} PARSA. All rights reserved.`;
+      } else {
+        footerCopyEl.className = '';
+        footerCopyEl.textContent = t.footerCopyright(localizeDigits(year, 'fa'));
+      }
+    }
+
+    function copyTextFallback(text, triggerBtn) {
+      const t = PAGE_404_DATA.ui[state.lang];
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        triggerBtn.textContent = t.copiedTrace;
+        setTimeout(() => { triggerBtn.textContent = t.copyTrace; }, 1800);
+      } catch (err) {}
+      document.body.removeChild(textarea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+      });
+
+      document.getElementById('btn-back').addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      });
+
+      document.getElementById('copy-trace-btn').addEventListener('click', function () {
+        const traceText = document.getElementById('diagnostic-output').textContent;
+        copyTextFallback(traceText, this);
+      });
+    });
+  </script>
+</body>
+</html>
