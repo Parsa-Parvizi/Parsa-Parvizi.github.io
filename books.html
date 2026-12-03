@@ -450,6 +450,407 @@
       visibility: visible;
       transform: translateY(0);
     }
+
+    /* ==========================================================================
+       4. INTERACTIVE 3D PHYSICAL BOOKSHELF SECTION STYLES
+       ========================================================================== */
+    .shelf-stage-wrapper {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background:
+        linear-gradient(180deg, rgba(22, 15, 9, 0.36) 0%, rgba(22, 15, 9, 0.14) 48%, rgba(18, 12, 7, 0.46) 100%),
+        radial-gradient(circle at 50% 24%, rgba(255, 224, 178, 0.28) 0%, transparent 62%),
+        linear-gradient(180deg, #5A3D23 0%, #442C17 55%, #2E1D0E 100%);
+      box-shadow: var(--shadow-subtle);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    [data-theme="dark"] .shelf-stage-wrapper {
+      background:
+        linear-gradient(180deg, rgba(8, 6, 4, 0.52) 0%, rgba(10, 8, 6, 0.28) 50%, rgba(6, 5, 4, 0.65) 100%),
+        radial-gradient(circle at 50% 22%, rgba(216, 180, 124, 0.16) 0%, transparent 62%),
+        linear-gradient(180deg, #3B2716 0%, #291B0E 55%, #1A1008 100%);
+    }
+
+    /* Architectural Library Back Wall & Vertical Cabinet Uprights */
+    .library-room-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .library-upper-shelf-rail {
+      position: absolute;
+      top: 108px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(180deg, #8A633D 0%, #583B20 65%, #372311 100%);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+      opacity: 0.78;
+    }
+
+    [data-theme="dark"] .library-upper-shelf-rail {
+      background: linear-gradient(180deg, #5C3F24 0%, #3A2614 65%, #22150A 100%);
+    }
+
+    .library-vertical-pillar {
+      position: absolute;
+      top: 0;
+      bottom: 34px;
+      width: 20px;
+      background: linear-gradient(90deg, #3A2513 0%, #6D4B2B 45%, #4A3018 82%, #2B1A0C 100%);
+      box-shadow: 4px 0 14px rgba(0, 0, 0, 0.35), inset -2px 0 4px rgba(255, 220, 175, 0.16);
+    }
+
+    .library-vertical-pillar--left {
+      left: 6%;
+    }
+
+    .library-vertical-pillar--right {
+      right: 6%;
+    }
+
+    /* Subtle Background Library Spine Silhouettes for Depth */
+    .library-bg-row {
+      position: absolute;
+      top: 44px;
+      left: calc(6% + 22px);
+      right: calc(6% + 22px);
+      height: 64px;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 0 8px;
+      opacity: 0.42;
+    }
+
+    .library-bg-spine {
+      flex: 0 0 auto;
+      border-radius: 2px 2px 0 0;
+      box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.14), 2px 0 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .shelf-ambient-glow {
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      height: 55%;
+      background: radial-gradient(ellipse at center, rgba(168, 139, 98, 0.22) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    [data-theme="dark"] .shelf-ambient-glow {
+      background: radial-gradient(ellipse at center, rgba(194, 163, 118, 0.16) 0%, transparent 72%);
+    }
+
+    .shelf-viewport {
+      position: relative;
+      z-index: 2;
+      height: 410px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 1650px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 640px) {
+      .shelf-viewport {
+        height: 455px;
+      }
+    }
+
+    .shelf-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .shelf-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Individual 3D Book Object */
+    .shelf-book-item {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform-origin: center bottom;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .shelf-viewport.is-dragging .shelf-book-item {
+      transition: transform 0.08s linear, opacity 0.2s ease;
+    }
+
+    /* 3D Box Assembly Pivot inside each Book Item */
+    .book-3d-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Contact shadow under each book on the wooden plank */
+    .shelf-book-item::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      right: -6px;
+      height: 14px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.58) 0%, transparent 74%);
+      transform: rotateX(90deg);
+      pointer-events: none;
+    }
+
+    /* Front Hardcover Face (Visible when selected / pulled out) */
+    .book-face-front {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--cover-w, 200px);
+      height: var(--book-h, 290px);
+      border-radius: 3px 8px 8px 3px;
+      transform-origin: left center;
+      transform: translateX(var(--spine-w, 48px)) translateZ(calc(var(--spine-w, 48px) / 2)) rotateY(0deg);
+      box-shadow:
+        inset 4px 0 10px rgba(0, 0, 0, 0.28),
+        inset -1px 0 2px rgba(255, 255, 255, 0.18),
+        14px 18px 32px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.15rem;
+      overflow: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* Back Hardcover Face (Closes the 3D volume of the book) */
+    .book-face-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--cover-w, 200px);
+      height: var(--book-h, 290px);
+      border-radius: 8px 3px 3px 8px;
+      transform-origin: left center;
+      transform: translateX(var(--spine-w, 48px)) translateZ(calc(var(--spine-w, 48px) / -2)) rotateY(180deg) translateX(calc(var(--cover-w, 200px) * -1));
+      box-shadow: inset -4px 0 10px rgba(0, 0, 0, 0.32);
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Decorative subtle hardcover crease groove near spine */
+    .book-face-front::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.15));
+      pointer-events: none;
+    }
+
+    /* Spine Face (Visible when standing upright in the row) */
+    .book-face-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--spine-w, 48px);
+      height: var(--book-h, 290px);
+      border-radius: 4px 2px 2px 4px;
+      transform-origin: right center;
+      transform: translateZ(calc(var(--spine-w, 48px) / 2)) rotateY(-90deg);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+        -4px 8px 16px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0.25rem;
+      overflow: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* Right Fore-Edge Page Block (Full book thickness visible from the side & angle) */
+    .book-face-pages {
+      position: absolute;
+      top: 5px;
+      left: calc(var(--spine-w, 48px) + var(--cover-w, 200px) - 4px);
+      width: calc(var(--spine-w, 48px) - 5px);
+      height: calc(var(--book-h, 290px) - 10px);
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, transparent 9%, transparent 91%, rgba(0, 0, 0, 0.24) 100%),
+        repeating-linear-gradient(
+          90deg,
+          #F6F1E7 0px,
+          #F6F1E7 2px,
+          #D8CEBC 2px,
+          #D8CEBC 3px
+        );
+      transform-origin: left center;
+      transform: translateZ(calc(var(--spine-w, 48px) / 2 - 2px)) rotateY(90deg);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Top Head-Edge Page Block (Thickness visible from above) */
+    .book-face-top {
+      position: absolute;
+      top: 4px;
+      left: calc(var(--spine-w, 48px) + 1px);
+      width: calc(var(--cover-w, 200px) - 5px);
+      height: calc(var(--spine-w, 48px) - 5px);
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, transparent 12%, transparent 94%, rgba(0, 0, 0, 0.14) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #F5EFE4 0px,
+          #F5EFE4 2px,
+          #D6CCB8 2px,
+          #D6CCB8 3px
+        );
+      transform-origin: top center;
+      transform: translateZ(calc(var(--spine-w, 48px) / 2 - 2px)) rotateX(-90deg);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.16);
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Bottom Tail-Edge Page Block (Closes bottom 3D volume of pages) */
+    .book-face-bottom {
+      position: absolute;
+      bottom: 4px;
+      left: calc(var(--spine-w, 48px) + 1px);
+      width: calc(var(--cover-w, 200px) - 5px);
+      height: calc(var(--spine-w, 48px) - 5px);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #EAE3D5 0px,
+          #EAE3D5 2px,
+          #C9BFA9 2px,
+          #C9BFA9 3px
+        );
+      transform-origin: bottom center;
+      transform: translateZ(calc(var(--spine-w, 48px) / 2 - 2px)) rotateX(90deg);
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Top Head-Edge Page Block (Thickness visible from above) */
+    .book-face-top {
+      position: absolute;
+      top: 4px;
+      left: calc(var(--spine-w, 48px) + 1px);
+      width: calc(var(--cover-w, 200px) - 6px);
+      height: calc(var(--spine-w, 48px) - 6px);
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, transparent 12%, transparent 94%, rgba(0, 0, 0, 0.12) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #F5EFE4 0px,
+          #F5EFE4 2px,
+          #DCD2C0 2px,
+          #DCD2C0 3px
+        );
+      transform-origin: top center;
+      transform: translateZ(calc(var(--spine-w, 48px) / 2 - 3px)) rotateX(-90deg);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+    }
+
+    .book-spine-title {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      max-height: 68%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    html[lang="fa"] .book-spine-title {
+      writing-mode: vertical-rl;
+      letter-spacing: 0;
+      font-size: 0.82rem;
+    }
+
+    .book-spine-band {
+      width: 65%;
+      height: 2px;
+      border-radius: 999px;
+      opacity: 0.45;
+    }
+
+    /* Realistic Solid Wood Plank */
+    .wooden-shelf-plank {
+      position: relative;
+      z-index: 5;
+      height: 34px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 18px,
+          rgba(0, 0, 0, 0.04) 18px,
+          rgba(0, 0, 0, 0.04) 36px
+        ),
+        linear-gradient(180deg, #9C7248 0%, #7C5633 38%, #583B20 82%, #3C2613 100%);
+      border-top: 1px solid rgba(255, 224, 185, 0.35);
+      box-shadow:
+        0 -8px 22px rgba(0, 0, 0, 0.22),
+        0 14px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] .wooden-shelf-plank {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 18px,
+          rgba(0, 0, 0, 0.08) 18px,
+          rgba(0, 0, 0, 0.08) 36px
+        ),
+        linear-gradient(180deg, #6E4E30 0%, #523820 42%, #382514 85%, #24170B 100%);
+      border-top: 1px solid rgba(216, 180, 124, 0.25);
+    }
+
+    /* Hover lift feedback when hovering inactive books */
+    .shelf-book-item:not(.is-focused):hover .book-face-spine {
+      filter: brightness(1.08);
+    }
+
+    .shelf-book-item.is-focused .book-face-front {
+      box-shadow:
+        inset 4px 0 10px rgba(0, 0, 0, 0.25),
+        0 24px 48px -10px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(168, 139, 98, 0.45);
+    }
   </style>
 </head>
 <body class="selection:bg-[#A88B62]/25">
@@ -550,6 +951,92 @@
     </div>
   </div>
 </section>
+
+    <!-- ======================================================================
+         NEW SECTION: INTERACTIVE 3D PHYSICAL BOOKSHELF
+         ====================================================================== -->
+    <section id="interactive-bookshelf-section" class="py-14 sm:py-20 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-start rtl:text-right">
+          <div>
+            <span class="section-index mb-2" data-typewriter="INTERACTIVE SHELF // 3D" data-typewriter-en="INTERACTIVE SHELF // 3D" data-typewriter-fa="قفسه تعاملی // کتابخانه">INTERACTIVE SHELF // 3D</span>
+            <h2 id="shelf-section-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+            <p id="shelf-section-desc" class="text-sm mt-1.5" style="color: var(--text-secondary);"></p>
+          </div>
+
+          <div class="flex items-center gap-2 self-start md:self-end">
+            <button id="shelf-prev-btn" type="button" class="btn-secondary p-2.5 cursor-pointer" aria-label="Previous Book">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" class="rtl:rotate-180">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <span id="shelf-counter-pill" class="font-mono-tech text-xs px-3 py-2 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-hairline); color: var(--accent-secondary);">1 / 4</span>
+            <button id="shelf-next-btn" type="button" class="btn-secondary p-2.5 cursor-pointer" aria-label="Next Book">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" class="rtl:rotate-180">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Wooden Shelf Stage -->
+        <div class="shelf-stage-wrapper">
+          <div class="library-room-backdrop" aria-hidden="true">
+            <div class="library-bg-row">
+              <div class="library-bg-spine" style="width: 16px; height: 52px; background: #2A3D4F;"></div>
+              <div class="library-bg-spine" style="width: 20px; height: 58px; background: #6E342A;"></div>
+              <div class="library-bg-spine" style="width: 14px; height: 48px; background: #8B7355;"></div>
+              <div class="library-bg-spine" style="width: 22px; height: 61px; background: #242933;"></div>
+              <div class="library-bg-spine" style="width: 15px; height: 50px; background: #4F5D46;"></div>
+              <div class="library-bg-spine" style="width: 18px; height: 56px; background: #7A5836;"></div>
+              <div class="library-bg-spine" style="width: 14px; height: 47px; background: #2D3B48;"></div>
+              <div class="library-bg-spine" style="width: 21px; height: 59px; background: #5C2822;"></div>
+              <div class="library-bg-spine" style="width: 16px; height: 53px; background: #9B8565;"></div>
+              <div class="library-bg-spine" style="width: 19px; height: 57px; background: #252B34;"></div>
+              <div class="library-bg-spine" style="width: 15px; height: 49px; background: #6A4A2E;"></div>
+              <div class="library-bg-spine" style="width: 22px; height: 60px; background: #2F465B;"></div>
+            </div>
+            <div class="library-upper-shelf-rail"></div>
+            <div class="library-vertical-pillar library-vertical-pillar--left"></div>
+            <div class="library-vertical-pillar library-vertical-pillar--right"></div>
+          </div>
+          <div class="shelf-ambient-glow"></div>
+
+          <!-- Top Live Selected Book Caption inside the Shelf -->
+          <div class="relative z-10 pt-5 px-4 text-center pointer-events-none">
+            <div id="shelf-active-tag" class="font-mono-tech text-[11px] uppercase tracking-widest mb-1" style="color: var(--accent-secondary);"></div>
+            <h3 id="shelf-active-title" class="text-lg sm:text-2xl font-bold truncate max-w-xl mx-auto"></h3>
+            <p id="shelf-active-author" class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);"></p>
+          </div>
+
+          <!-- Interactive 3D Track -->
+          <div id="shelf-viewport" class="shelf-viewport" role="region" aria-label="Interactive Bookshelf">
+            <div id="shelf-track" class="shelf-track"></div>
+          </div>
+
+          <!-- Solid Wooden Shelf Plank -->
+          <div class="wooden-shelf-plank"></div>
+
+          <!-- Bottom Shelf Action Bar -->
+          <div class="relative z-10 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 border-t" style="background-color: var(--bg-elevated); border-color: var(--border-hairline);">
+            <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="color: var(--accent-secondary);">
+                <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M19 9l3 3-3 3M2 12h20" />
+              </svg>
+              <span id="shelf-drag-hint"></span>
+            </div>
+
+            <button id="shelf-open-review-btn" type="button" class="btn-primary px-4 py-2 text-xs sm:text-sm font-medium inline-flex items-center gap-2 cursor-pointer">
+              <span></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Books Grid Section -->
     <section id="books-list-section" class="py-16 sm:py-24 hairline-b">
@@ -708,6 +1195,10 @@
             { value: 'ARCH & DATA', label: 'Core Technical Focus' },
             { value: 'BILINGUAL', label: 'EN & FA Reading Notes' }
           ],
+          shelfHeading: 'Interactive Reading Shelf',
+          shelfDesc: 'Drag horizontally, scroll, or click any spine on the shelf to pull out the book and read my review.',
+          shelfDragHint: 'Drag across the shelf or click any spine to browse · Click front cover to read review',
+          shelfOpenBtn: 'Open Full Review & Notes',
           listHeading: 'Curated Book Reviews',
           filters: {
             all: 'All Categories',
@@ -739,6 +1230,10 @@
             { value: 'معماری و داده', label: 'محور اصلی مطالعات فنی' },
             { value: 'دوزبانه', label: 'پشتیبانی کامل فارسی و انگلیسی' }
           ],
+          shelfHeading: 'قفسه کتاب تعاملی',
+          shelfDesc: 'کتاب‌ها را با ماوس یا لمس جابه‌جا کنید، روی عطف هر کتاب کلیک کنید تا از قفسه بیرون بیاید و نقد آن را بخوانید.',
+          shelfDragHint: 'قفسه را بکشید یا روی عطف کتاب‌ها کلیک کنید · برای مشاهده نقد، روی جلد کتاب بزنید',
+          shelfOpenBtn: 'مطالعه کامل نقد و یادداشت‌ها',
           listHeading: 'نقد و بررسی کتاب‌ها',
           filters: {
             all: 'همه دسته‌ها',
@@ -926,7 +1421,44 @@
       lang: document.documentElement.getAttribute('lang') || 'en',
       theme: document.documentElement.getAttribute('data-theme') || 'light',
       activeCategory: 'all',
-      activeBookId: null
+      activeBookId: null,
+      shelfActiveIndex: 0
+    };
+
+    /* Visual styling tokens for physical books on the 3D shelf */
+    const BOOK_PHYSICAL_STYLES = {
+      'architecture-patterns-python': {
+        coverBg: 'linear-gradient(155deg, #1E364B 0%, #142433 100%)',
+        spineBg: 'linear-gradient(90deg, #132331 0%, #26435D 48%, #152635 100%)',
+        textColor: '#F8F8F6',
+        accentColor: '#C9A875',
+        height: 294,
+        spineWidth: 50
+      },
+      'fluent-python': {
+        coverBg: 'linear-gradient(155deg, #F3EFE6 0%, #E3DDD0 100%)',
+        spineBg: 'linear-gradient(90deg, #DCD4C4 0%, #F7F4EC 50%, #D4CCB9 100%)',
+        textColor: '#171A1F',
+        accentColor: '#263E54',
+        height: 312,
+        spineWidth: 56
+      },
+      'designing-data-intensive-apps': {
+        coverBg: 'linear-gradient(155deg, #6B2424 0%, #481616 100%)',
+        spineBg: 'linear-gradient(90deg, #431414 0%, #7C2B2B 48%, #471616 100%)',
+        textColor: '#F8F5EE',
+        accentColor: '#E2C08D',
+        height: 304,
+        spineWidth: 54
+      },
+      'linchpin': {
+        coverBg: 'linear-gradient(155deg, #21252C 0%, #13161A 100%)',
+        spineBg: 'linear-gradient(90deg, #111418 0%, #2B303A 50%, #14171C 100%)',
+        textColor: '#F8F8F6',
+        accentColor: '#A88B62',
+        height: 278,
+        spineWidth: 44
+      }
     };
 
     function escapeHTML(str) {
@@ -1150,6 +1682,263 @@
       });
     }
 
+    /* ======================================================================
+       INTERACTIVE 3D BOOKSHELF RENDERING & PHYSICS ENGINE
+       ====================================================================== */
+    function renderInteractiveShelf() {
+      const t = BOOKS_DATA.ui[state.lang];
+      const books = BOOKS_DATA.books[state.lang];
+      const track = document.getElementById('shelf-track');
+      if (!track || !books.length) return;
+
+      const headingEl = document.getElementById('shelf-section-heading');
+      const descEl = document.getElementById('shelf-section-desc');
+      const hintEl = document.getElementById('shelf-drag-hint');
+      const openBtnSpan = document.querySelector('#shelf-open-review-btn span');
+
+      if (headingEl) headingEl.textContent = localizeDigits(t.shelfHeading);
+      if (descEl) descEl.textContent = localizeDigits(t.shelfDesc);
+      if (hintEl) hintEl.textContent = localizeDigits(t.shelfDragHint);
+      if (openBtnSpan) openBtnSpan.textContent = localizeDigits(t.shelfOpenBtn);
+
+      if (state.shelfActiveIndex >= books.length) state.shelfActiveIndex = 0;
+
+      const isMobile = window.innerWidth < 640;
+      const coverW = isMobile ? 168 : 204;
+
+      track.innerHTML = books.map((book, idx) => {
+        const styleCfg = BOOK_PHYSICAL_STYLES[book.id] || {
+          coverBg: 'linear-gradient(155deg, #263E54 0%, #171A1F 100%)',
+          spineBg: 'linear-gradient(90deg, #171A1F 0%, #263E54 50%, #171A1F 100%)',
+          textColor: '#F8F8F6',
+          accentColor: '#A88B62',
+          height: 290,
+          spineWidth: 48
+        };
+
+        const bookH = isMobile ? Math.round(styleCfg.height * 0.86) : styleCfg.height;
+        const spineW = isMobile ? Math.round(styleCfg.spineWidth * 0.88) : styleCfg.spineWidth;
+
+        return `
+          <div
+            class="shelf-book-item"
+            data-shelf-idx="${idx}"
+            data-book-id="${escapeHTML(book.id)}"
+            style="--cover-w: ${coverW}px; --book-h: ${bookH}px; --spine-w: ${spineW}px; width: ${coverW + spineW}px; height: ${bookH}px;"
+            role="button"
+            tabindex="0"
+            aria-label="${formatText(book.title)}"
+          >
+            <div class="book-3d-box">
+              <!-- Top, Bottom & Right Page Block Thickness -->
+              <div class="book-face-top"></div>
+              <div class="book-face-bottom"></div>
+              <div class="book-face-pages"></div>
+
+              <!-- Back Hardcover Board -->
+              <div class="book-face-back" style="background: ${styleCfg.coverBg};"></div>
+
+              <!-- Book Spine (Shown when standing in shelf row) -->
+              <div class="book-face-spine" style="background: ${styleCfg.spineBg}; color: ${styleCfg.textColor};">
+                <div class="book-spine-band" style="background-color: ${styleCfg.accentColor};"></div>
+                <span class="book-spine-title">${formatText(book.title)}</span>
+                <span class="font-mono-tech text-[10px] font-semibold" style="color: ${styleCfg.accentColor};">★ ${formatText(book.rating.split('/')[0].trim())}</span>
+              </div>
+
+              <!-- Front Cover (Shown when pulled out & rotated toward viewer) -->
+              <div class="book-face-front" style="background: ${styleCfg.coverBg}; color: ${styleCfg.textColor};">
+                <div class="ps-2">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider opacity-85 mb-2" style="color: ${styleCfg.accentColor};">
+                    ${formatText(book.tag)}
+                  </div>
+                  <div class="w-8 h-0.5 rounded-full mb-3" style="background-color: ${styleCfg.accentColor};"></div>
+                  <h4 class="font-bold text-sm sm:text-base leading-snug line-clamp-4">
+                    ${formatText(book.title)}
+                  </h4>
+                </div>
+
+                <div class="ps-2 pt-3 border-t" style="border-color: rgba(255,255,255,0.14);">
+                  <div class="text-[11px] opacity-80 truncate">${formatText(book.author)}</div>
+                  <div class="font-mono-tech text-[11px] font-semibold mt-1" style="color: ${styleCfg.accentColor};">
+                    ★ ${formatText(book.rating)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      track.querySelectorAll('.shelf-book-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (track.dataset.wasDragged === 'true') {
+            track.dataset.wasDragged = 'false';
+            return;
+          }
+          const clickedIdx = Number(el.getAttribute('data-shelf-idx'));
+          const bookId = el.getAttribute('data-book-id');
+          if (clickedIdx === state.shelfActiveIndex) {
+            openBookModal(bookId);
+          } else {
+            state.shelfActiveIndex = clickedIdx;
+            updateShelfTransforms(0);
+          }
+        });
+
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const clickedIdx = Number(el.getAttribute('data-shelf-idx'));
+            const bookId = el.getAttribute('data-book-id');
+            if (clickedIdx === state.shelfActiveIndex) {
+              openBookModal(bookId);
+            } else {
+              state.shelfActiveIndex = clickedIdx;
+              updateShelfTransforms(0);
+            }
+          }
+        });
+      });
+
+      updateShelfTransforms(0);
+    }
+
+    function updateShelfTransforms(dragOffsetPx = 0) {
+      const books = BOOKS_DATA.books[state.lang];
+      const track = document.getElementById('shelf-track');
+      if (!track || !books.length) return;
+
+      const isMobile = window.innerWidth < 640;
+      const spineSpacing = isMobile ? 76 : 96;
+      const focusPullGap = isMobile ? 128 : 162;
+      const activeIdx = state.shelfActiveIndex;
+      const dragIndexShift = dragOffsetPx / 150;
+
+      const items = track.querySelectorAll('.shelf-book-item');
+      items.forEach((el, idx) => {
+        const diff = idx - activeIdx + dragIndexShift;
+        const absDiff = Math.abs(diff);
+        const isFocused = idx === activeIdx && Math.abs(dragOffsetPx) < 25;
+
+        el.classList.toggle('is-focused', isFocused);
+
+        let translateX = 0;
+        let translateZ = 0;
+        let rotateX = 0;
+        let rotateY = 0;
+
+        if (absDiff < 0.45) {
+          // Pulled out forward & angled in 3D so front cover, spine, and thick page edges read as a solid 3D book
+          const t = absDiff / 0.45;
+          translateX = diff * 110 - (isMobile ? 96 : 118);
+          translateZ = 155 * (1 - t);
+          rotateX = 7 * (1 - t);
+          rotateY = -30 + diff * -26;
+        } else {
+          // Standing side-by-side in the shelf row with real 3D depth (spine + pages + top edge) visible
+          const sign = diff > 0 ? 1 : -1;
+          const extraSteps = absDiff - 1;
+          translateX = sign * (focusPullGap + extraSteps * spineSpacing) - (isMobile ? 36 : 46);
+          translateZ = -35 - Math.min(extraSteps * 14, 65);
+          rotateX = 6;
+          rotateY = sign > 0 ? 44 : 52;
+        }
+
+        el.style.zIndex = String(100 - Math.round(absDiff * 10));
+        el.style.opacity = absDiff > 4.5 ? '0.35' : '1';
+        el.style.transform = `translate3d(${translateX.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg)`;
+      });
+
+      // Sync top shelf caption & counter
+      const activeBook = books[activeIdx];
+      if (activeBook) {
+        const tagEl = document.getElementById('shelf-active-tag');
+        const titleEl = document.getElementById('shelf-active-title');
+        const authorEl = document.getElementById('shelf-active-author');
+        const counterEl = document.getElementById('shelf-counter-pill');
+
+        if (tagEl) tagEl.textContent = localizeDigits(`${activeBook.tag} · ★ ${activeBook.rating}`);
+        if (titleEl) titleEl.textContent = localizeDigits(activeBook.title);
+        if (authorEl) authorEl.textContent = localizeDigits(activeBook.author);
+        if (counterEl) counterEl.textContent = localizeDigits(`${activeIdx + 1} / ${books.length}`);
+      }
+    }
+
+    function initInteractiveShelfControls() {
+      const viewport = document.getElementById('shelf-viewport');
+      const track = document.getElementById('shelf-track');
+      const prevBtn = document.getElementById('shelf-prev-btn');
+      const nextBtn = document.getElementById('shelf-next-btn');
+      const openBtn = document.getElementById('shelf-open-review-btn');
+      if (!viewport || !track) return;
+
+      let isPointerDown = false;
+      let startX = 0;
+      let currentDeltaX = 0;
+
+      function stepBook(delta) {
+        const total = BOOKS_DATA.books[state.lang].length;
+        state.shelfActiveIndex = (state.shelfActiveIndex + delta + total) % total;
+        updateShelfTransforms(0);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => stepBook(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => stepBook(1));
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          const activeBook = BOOKS_DATA.books[state.lang][state.shelfActiveIndex];
+          if (activeBook) openBookModal(activeBook.id);
+        });
+      }
+
+      viewport.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        startX = e.clientX;
+        currentDeltaX = 0;
+        track.dataset.wasDragged = 'false';
+        viewport.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        currentDeltaX = e.clientX - startX;
+        if (Math.abs(currentDeltaX) > 6) {
+          track.dataset.wasDragged = 'true';
+        }
+        updateShelfTransforms(currentDeltaX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        viewport.classList.remove('is-dragging');
+
+        const total = BOOKS_DATA.books[state.lang].length;
+        if (Math.abs(currentDeltaX) > 42) {
+          const steps = Math.round(-currentDeltaX / 110) || (currentDeltaX < 0 ? 1 : -1);
+          state.shelfActiveIndex = Math.max(0, Math.min(total - 1, state.shelfActiveIndex + steps));
+        }
+        currentDeltaX = 0;
+        updateShelfTransforms(0);
+      });
+
+      // Horizontal trackpad / shift+wheel support on the shelf
+      let wheelCooldown = false;
+      viewport.addEventListener('wheel', (e) => {
+        const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (Math.abs(dominantDelta) < 12) return;
+        e.preventDefault();
+        if (wheelCooldown) return;
+        wheelCooldown = true;
+        stepBook(dominantDelta > 0 ? 1 : -1);
+        setTimeout(() => { wheelCooldown = false; }, 260);
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        renderInteractiveShelf();
+      });
+    }
+
     function openBookModal(bookId) {
       const book = BOOKS_DATA.books[state.lang].find(b => b.id === bookId);
       if (!book) return;
@@ -1188,6 +1977,7 @@
     function renderAll() {
       renderNavigation();
       renderHeroAndFilters();
+      renderInteractiveShelf();
       renderBooksGrid();
     }
 
@@ -1302,6 +2092,7 @@
 
       applyTheme(state.theme);
       applyLanguage(state.lang);
+      initInteractiveShelfControls();
 
       document.getElementById('theme-toggle').addEventListener('click', () => {
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
