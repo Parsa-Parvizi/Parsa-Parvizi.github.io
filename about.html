@@ -29,9 +29,12 @@
   <script>
     (function () {
       try {
-        const savedTheme = localStorage.getItem('parsa_theme') ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        const rawTheme = localStorage.getItem('parsa_theme');
+        const savedTheme = (rawTheme === 'dark' || rawTheme === 'light')
+                ? rawTheme
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const rawLang = localStorage.getItem('parsa_lang');
+        const savedLang = (rawLang === 'fa' || rawLang === 'en') ? rawLang : 'en';
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.documentElement.setAttribute('lang', savedLang);
         document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
@@ -390,13 +393,13 @@
       box-shadow: var(--shadow-subtle);
     }
 
-    /* .hairline-b {
+    .hairline-b {
       border-bottom: 1px solid var(--border-hairline);
-    } */
+    }
 
-    /* .hairline-t {
+    .hairline-t {
       border-top: 1px solid var(--border-hairline);
-    } */
+    }
 
     .btn-primary {
       background-color: var(--accent-primary);
@@ -419,6 +422,30 @@
 
     .btn-secondary:hover {
       background-color: var(--bg-surface);
+    }
+
+    .nav-link-item {
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link-item:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-secondary);
+      color: var(--text-primary);
+    }
+
+    .nav-link-item.is-active {
+      background-color: rgba(168, 139, 98, 0.12);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    .nav-link-item.is-active:hover {
+      background-color: rgba(168, 139, 98, 0.2);
+      border-color: var(--accent-secondary);
     }
 
     .tech-badge {
@@ -495,8 +522,8 @@
 
     .about-hero-grid {
       background-image:
-        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+              linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+              linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
       background-size: 44px 44px;
       mask-image: radial-gradient(ellipse at top, black 40%, transparent 85%);
       -webkit-mask-image: radial-gradient(ellipse at top, black 40%, transparent 85%);
@@ -569,905 +596,954 @@
 </head>
 <body class="selection:bg-[#A88B62]/25">
 
-  <!-- ========================================================================
-       STICKY HEADER & NAVIGATION
-       ======================================================================== -->
-  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      
-      <!-- Custom Brand Logo: PARSA. -->
-      <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
-        <!-- English Geometric Brand Mark -->
-        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
-          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
-        </svg>
-        <!-- Persian Brand Mark (Inspired by letter "پ") -->
-        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
-          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
-          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
-          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
-        </svg>
-        <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
+<!-- ========================================================================
+     STICKY HEADER & NAVIGATION
+     ======================================================================== -->
+<header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+    <!-- Custom Brand Logo: PARSA. -->
+    <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+      <!-- English Geometric Brand Mark -->
+      <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+        <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+        <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+        <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+      </svg>
+      <!-- Persian Brand Mark (Inspired by letter "پ") -->
+      <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+        <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+        <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+        <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+        <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+      </svg>
+      <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
           PARSA<span style="color: var(--accent-secondary);">.</span>
         </span>
-      </a>
+    </a>
 
-      <!-- Desktop Navigation -->
-      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
-        <!-- Populated dynamically via JS -->
-      </nav>
+    <!-- Desktop Navigation -->
+    <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+      <!-- Populated dynamically via JS -->
+    </nav>
 
-      <!-- Controls: Language Switcher, Theme Switcher, Mobile Menu Trigger -->
-      <div class="flex items-center gap-2">
-        <!-- Language Toggle -->
-        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span id="lang-label">FA</span>
-        </button>
+    <!-- Controls: Language Switcher, Theme Switcher, Mobile Menu Trigger -->
+    <div class="flex items-center gap-2">
+      <!-- Language Toggle -->
+      <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span id="lang-label">FA</span>
+      </button>
 
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-        </button>
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
-          <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="14" y2="17" />
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
+        <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="14" y2="17" />
+        </svg>
+        <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
+    <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2">
+      <!-- Populated dynamically via JS -->
+    </nav>
+  </div>
+</header>
+
+<!-- ========================================================================
+     MAIN CONTENT (ABOUT SECTION)
+     ======================================================================== -->
+<main id="app-main">
+  <!-- HERO HEADER -->
+  <section id="about-hero" class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+    <div class="absolute inset-0 about-hero-grid pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
+        <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
-          <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+          <span id="breadcrumb-home-text"></span>
+        </a>
+        <span id="breadcrumb-sep">/</span>
+        <span id="breadcrumb-current"></span>
+      </div>
+
+      <div class="max-w-3xl text-start rtl:text-right">
+        <span class="section-index mb-3 inline-block" data-typewriter="02 // ABOUT" data-typewriter-en="02 // ABOUT" data-typewriter-fa="۰۲ // درباره من">02 // ABOUT</span>
+        <h1 id="about-hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+        <p id="about-hero-stack-line" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+        <p id="about-hero-subtitle" class="text-base sm:text-lg mb-8 max-w-2xl leading-relaxed" style="color: var(--text-secondary);"></p>
+
+        <div id="about-hero-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
       </div>
     </div>
+  </section>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
-      <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2">
-        <!-- Populated dynamically via JS -->
-      </nav>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       MAIN CONTENT (ABOUT SECTION)
-       ======================================================================== -->
-  <main id="app-main">
-    <!-- HERO HEADER -->
-    <section id="about-hero" class="relative overflow-hidden py-14 sm:py-20 hairline-b">
-      <div class="absolute inset-0 about-hero-grid pointer-events-none" aria-hidden="true"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
-          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span id="breadcrumb-home-text"></span>
-          </a>
-          <span id="breadcrumb-sep">/</span>
-          <span id="breadcrumb-current"></span>
+  <!-- 02 · ABOUT -->
+  <section id="about" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-8">
+        <!-- CAR Snapshot Above Engineering Philosophy & Background -->
+        <div id="about-car-section" class="surface-card p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 hairline-b">
+            <div>
+              <span id="about-car-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--accent-secondary);">CAR SNAPSHOT // CHALLENGE · ACTION · RESULT</span>
+              <h2 id="about-car-heading" class="text-xl sm:text-2xl font-bold"></h2>
+            </div>
+            <span id="about-car-badge" class="font-mono-tech text-xs px-3 py-1 rounded-md self-start sm:self-auto" style="background-color: var(--bg-primary); border: 1px solid var(--border-hairline); color: var(--text-secondary);"></span>
+          </div>
+          <div id="about-car-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
         </div>
 
-        <div class="max-w-3xl text-start rtl:text-right">
-          <span class="section-index mb-3 inline-block" data-typewriter="02 // ABOUT" data-typewriter-en="02 // ABOUT" data-typewriter-fa="۰۲ // درباره من">02 // ABOUT</span>
-          <h1 id="about-hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
-          <p id="about-hero-stack-line" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
-          <p id="about-hero-subtitle" class="text-base sm:text-lg mb-8 max-w-2xl leading-relaxed" style="color: var(--text-secondary);"></p>
-
-          <div id="about-hero-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+        <div class="mb-12 pt-2">
+          <span class="section-index mb-3 inline-block" data-typewriter="CORE MINDSET AND HISTORY" data-typewriter-en="CORE MINDSET AND HISTORY" data-typewriter-fa="ذهنیت محوری و پیشینه">CORE MINDSET AND HISTORY</span>
+          <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold"></h2>
         </div>
-      </div>
-    </section>
 
-    <!-- 02 · ABOUT -->
-    <section id="about" class="py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Narrative Block -->
         <div class="space-y-8">
-          <!-- CAR Snapshot Above Engineering Philosophy & Background -->
-          <div id="about-car-section" class="surface-card p-6 sm:p-8">
+          <div id="about-paragraphs" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+
+          <!-- Full-Width Professional Philosophy Banner -->
+          <div id="about-philosophy-banner" class="surface-card p-6 sm:p-8 hairline-inline-start">
+            <span id="about-philosophy-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);"></span>
+            <blockquote id="about-philosophy-quote" class="text-base sm:text-xl font-semibold leading-relaxed" style="color: var(--text-primary);"></blockquote>
+          </div>
+
+          <!-- High-Priority Engineering & Leadership Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 surface-card p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h3 id="about-principles-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
+                <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h3 id="about-interests-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
+                <div id="about-interests-content" class="space-y-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How I Work With Teams Section -->
+        <div id="about-teamwork-section" class="pt-10 mt-6 hairline-t">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span id="about-teamwork-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">TEAM COLLABORATION // EXECUTION</span>
+              <h2 id="about-teamwork-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+            </div>
+            <span id="about-teamwork-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
+          </div>
+          <div id="about-teamwork-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+        </div>
+
+        <!-- Learning Path & Certifications Section -->
+        <div id="about-learning-section" class="pt-10 mt-6 hairline-t">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span id="about-learning-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">CONTINUOUS LEARNING // ROADMAP</span>
+              <h2 id="about-learning-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+            </div>
+            <span id="about-learning-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
+          </div>
+          <div id="about-learning-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+        </div>
+
+        <!-- Technical & Architectural Q&A Section -->
+        <div id="about-qa-section" class="pt-10 mt-6 hairline-t">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span id="about-qa-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">ENGINEERING Q&amp;A // DEEP DIVE</span>
+              <h2 id="about-qa-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+              <button id="about-qa-toggle-all" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium cursor-pointer" aria-pressed="false"></button>
+              <span id="about-qa-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card"></span>
+            </div>
+          </div>
+
+          <div id="about-qa-list" class="space-y-4"></div>
+
+          <!-- Interactive Ask a Question Box -->
+          <div id="about-ask-box" class="mt-8 surface-card p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 hairline-b">
               <div>
-                <span id="about-car-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--accent-secondary);">CAR SNAPSHOT // CHALLENGE · ACTION · RESULT</span>
-                <h2 id="about-car-heading" class="text-xl sm:text-2xl font-bold"></h2>
+                <span id="qa-ask-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--accent-secondary);">OPEN DISCUSSION // ASK A QUESTION</span>
+                <h3 id="qa-ask-heading" class="text-xl sm:text-2xl font-bold"></h3>
               </div>
-              <span id="about-car-badge" class="font-mono-tech text-xs px-3 py-1 rounded-md self-start sm:self-auto" style="background-color: var(--bg-primary); border: 1px solid var(--border-hairline); color: var(--text-secondary);"></span>
-            </div>
-            <div id="about-car-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
-          </div>
-
-          <div class="mb-12 pt-2">
-            <span class="section-index mb-3 inline-block" data-typewriter="CORE MINDSET AND HISTORY" data-typewriter-en="CORE MINDSET AND HISTORY" data-typewriter-fa="ذهنیت محوری و پیشینه">CORE MINDSET AND HISTORY</span>
-            <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-          </div>
-
-          <!-- Narrative Block -->
-          <div class="space-y-8">
-            <div id="about-paragraphs" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
-
-            <!-- Full-Width Professional Philosophy Banner -->
-            <div id="about-philosophy-banner" class="surface-card p-6 sm:p-8 hairline-inline-start">
-              <span id="about-philosophy-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);"></span>
-              <blockquote id="about-philosophy-quote" class="text-base sm:text-xl font-semibold leading-relaxed" style="color: var(--text-primary);"></blockquote>
+              <span id="qa-ask-badge" class="font-mono-tech text-xs px-3 py-1 rounded-md self-start sm:self-auto" style="background-color: var(--bg-primary); border: 1px solid var(--border-hairline); color: var(--text-secondary);"></span>
             </div>
 
-            <!-- High-Priority Engineering & Leadership Row -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div class="lg:col-span-7 surface-card p-6 sm:p-8 flex flex-col justify-between">
+            <form id="qa-ask-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h3 id="about-principles-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
-                  <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></ul>
+                  <label for="qa-ask-name" id="qa-ask-name-label" class="block text-xs font-medium mb-1.5"></label>
+                  <input type="text" id="qa-ask-name" name="asker_name" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label for="qa-ask-topic" id="qa-ask-topic-label" class="block text-xs font-medium mb-1.5"></label>
+                  <input type="text" id="qa-ask-topic" name="topic" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
                 </div>
               </div>
 
-              <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <h3 id="about-interests-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
-                  <div id="about-interests-content" class="space-y-3"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- How I Work With Teams Section -->
-          <div id="about-teamwork-section" class="pt-10 mt-6 hairline-t">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
               <div>
-                <span id="about-teamwork-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">TEAM COLLABORATION // EXECUTION</span>
-                <h2 id="about-teamwork-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-              </div>
-              <span id="about-teamwork-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
-            </div>
-            <div id="about-teamwork-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
-          </div>
-
-          <!-- Learning Path & Certifications Section -->
-          <div id="about-learning-section" class="pt-10 mt-6 hairline-t">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-              <div>
-                <span id="about-learning-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">CONTINUOUS LEARNING // ROADMAP</span>
-                <h2 id="about-learning-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-              </div>
-              <span id="about-learning-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
-            </div>
-            <div id="about-learning-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
-          </div>
-
-          <!-- Technical & Architectural Q&A Section -->
-          <div id="about-qa-section" class="pt-10 mt-6 hairline-t">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-              <div>
-                <span id="about-qa-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">ENGINEERING Q&amp;A // DEEP DIVE</span>
-                <h2 id="about-qa-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-              </div>
-              <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-                <button id="about-qa-toggle-all" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium cursor-pointer" aria-pressed="false"></button>
-                <span id="about-qa-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card"></span>
-              </div>
-            </div>
-
-            <div id="about-qa-list" class="space-y-4"></div>
-
-            <!-- Interactive Ask a Question Box -->
-            <div id="about-ask-box" class="mt-8 surface-card p-6 sm:p-8">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 hairline-b">
-                <div>
-                  <span id="qa-ask-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--accent-secondary);">OPEN DISCUSSION // ASK A QUESTION</span>
-                  <h3 id="qa-ask-heading" class="text-xl sm:text-2xl font-bold"></h3>
-                </div>
-                <span id="qa-ask-badge" class="font-mono-tech text-xs px-3 py-1 rounded-md self-start sm:self-auto" style="background-color: var(--bg-primary); border: 1px solid var(--border-hairline); color: var(--text-secondary);"></span>
+                <label for="qa-ask-question" id="qa-ask-question-label" class="block text-xs font-medium mb-1.5"></label>
+                <textarea id="qa-ask-question" name="question" rows="3" required class="qa-ask-input w-full px-3.5 py-2.5 text-sm"></textarea>
               </div>
 
-              <form id="qa-ask-form" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="qa-ask-name" id="qa-ask-name-label" class="block text-xs font-medium mb-1.5"></label>
-                    <input type="text" id="qa-ask-name" name="asker_name" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
-                  </div>
-                  <div>
-                    <label for="qa-ask-topic" id="qa-ask-topic-label" class="block text-xs font-medium mb-1.5"></label>
-                    <input type="text" id="qa-ask-topic" name="topic" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
-                  </div>
-                </div>
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p id="qa-ask-hint" class="text-xs" style="color: var(--text-muted);"></p>
+                <button type="submit" id="qa-ask-submit" class="btn-primary px-6 py-2.5 text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                  <span id="qa-ask-submit-text"></span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
 
-                <div>
-                  <label for="qa-ask-question" id="qa-ask-question-label" class="block text-xs font-medium mb-1.5"></label>
-                  <textarea id="qa-ask-question" name="question" rows="3" required class="qa-ask-input w-full px-3.5 py-2.5 text-sm"></textarea>
-                </div>
-
-                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p id="qa-ask-hint" class="text-xs" style="color: var(--text-muted);"></p>
-                  <button type="submit" id="qa-ask-submit" class="btn-primary px-6 py-2.5 text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                    <span id="qa-ask-submit-text"></span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
-                      <line x1="22" y1="2" x2="11" y2="13" />
-                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                    </svg>
-                  </button>
-                </div>
-
-                <div id="qa-ask-feedback" class="hidden p-3.5 rounded-lg text-xs sm:text-sm border"></div>
-              </form>
-            </div>
+              <div id="qa-ask-feedback" class="hidden p-3.5 rounded-lg text-xs sm:text-sm border"></div>
+            </form>
           </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer id="site-footer" class="hairline-t py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
-      <div class="flex items-center gap-2">
-        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
-        <span id="footer-tagline"></span>
-      </div>
-      <div id="footer-copyright" class="footer-copy-line font-mono-tech">
-        &copy; <span id="current-year"></span> PARSA. All rights reserved.
-      </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- Floating Scroll-to-Top Action with Scroll Telemetry -->
-  <button
-    id="scroll-top-btn"
-    type="button"
-    aria-label="Scroll to top"
-    class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
-  >
-    <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="12" y1="19" x2="12" y2="5" />
-      <polyline points="5 12 12 5 19 12" />
-    </svg>
-  </button>
+<!-- ========================================================================
+     FOOTER
+     ======================================================================== -->
+<footer id="site-footer" class="hairline-t py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+    <div class="flex items-center gap-2">
+      <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+      <span id="footer-tagline"></span>
+    </div>
+    <div id="footer-copyright" class="footer-copy-line font-mono-tech">
+      &copy; <span id="current-year"></span> PARSA. All rights reserved.
+    </div>
+  </div>
+</footer>
 
-  <!-- ========================================================================
-       APPLICATION DATA & ENGINE (BILINGUAL CONTENT + RENDERER)
-       ======================================================================== -->
-  <script>
-    /**
-     * CENTRALIZED BILINGUAL PORTFOLIO DATA FOR ABOUT PAGE
-     */
-    const PORTFOLIO_DATA = {
-      nav: [
-        { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html#home' },
-        { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'about.html', active: true },
-        { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
-        { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html' },
-        { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
-        { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html' },
-        { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
-        { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
-        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
-      ],
+<!-- Floating Scroll-to-Top Action with Scroll Telemetry -->
+<button
+        id="scroll-top-btn"
+        type="button"
+        aria-label="Scroll to top"
+        class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
+>
+  <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="12" y1="19" x2="12" y2="5" />
+    <polyline points="5 12 12 5 19 12" />
+  </svg>
+</button>
 
-      ui: {
-        en: {
-          aboutBreadcrumbHome: 'Back to Portfolio',
-          aboutBreadcrumbCurrent: 'About',
-          aboutHeroTitle: 'Architecture, Backend & Secure Systems',
-          aboutHeroStackLine: 'PYTHON · DJANGO · POSTGRESQL · SYSTEM DESIGN · SECURITY',
-          aboutHeroSubtitle: 'Designing maintainable software architectures, high-reliability backend services, data-aware workflows, and security-conscious engineering with Python and Django.',
-          aboutHeroMetrics: [
-            { value: '2022–2026', label: 'Production Engineering' },
-            { value: 'PYTHON / DJANGO', label: 'Systems & API Architecture' },
-            { value: '80+ HRS', label: 'Django Mentorship & Teaching' },
-            { value: 'ACID / ZERO-TRUST', label: 'Data Integrity & Security' }
-          ],
-          aboutCarKicker: 'CAR SUMMARY // CHALLENGE · ACTION · RESULT',
-          aboutCarHeading: 'How I Deliver Under Real Constraints',
-          aboutCarBadge: 'C · A · R',
-          aboutCarItems: [
-            {
-              tag: 'CHALLENGE',
-              title: 'High-Concurrency Data, Legacy Systems & Security Risks',
-              text: 'Production systems face simultaneous writes, heavy queries, legacy migrations, and security boundaries where shortcuts cause data loss or downtime.'
-            },
-            {
-              tag: 'ACTION',
-              title: 'Structured Architecture, ACID & Security-by-Design',
-              text: 'I model clear domain boundaries, use ACID transactions, idempotency, async queues, and SQL/Redis tuning, and enforce OWASP security controls from day one.'
-            },
-            {
-              tag: 'RESULT',
-              title: 'Reliable, Fast & Maintainable Systems in Production',
-              text: 'Delivering zero-loss data capture, lower API latency, clean migrations, clear documentation, and long-term maintainability across teams.'
-            }
-          ],
-          aboutHeading: 'Engineering Philosophy & Background',
-          aboutParagraphs: [
-            {
-              kicker: '01 // OVERVIEW',
-              text: 'I’m a Software Engineer focused on software architecture, backend engineering, data, and secure systems. My primary stack is Python and Django, with a strong interest in designing maintainable, reliable, and well-structured software systems.'
-            },
-            {
-              kicker: '02 // SYSTEM ARCHITECTURE',
-              text: 'I approach backend engineering beyond individual features — from domain modeling and API design to database architecture, concurrency, reliability, testing, security, and performance. I work with concepts such as DDD, SOLID, design patterns, CQRS, distributed systems, event-driven architecture, and fault-tolerant design, applying them where they provide practical value.'
-            },
-            {
-              kicker: '03 // CORE BACKEND STACK',
-              text: 'Python and Django are at the core of my engineering work. I build RESTful APIs, work with Django ORM and raw SQL, design PostgreSQL and relational database schemas, and optimize data access through indexing, query analysis, and appropriate querying strategies. I also use technologies such as Redis, Celery, and NoSQL databases when system requirements justify them.'
-            },
-            {
-              kicker: '04 // DATA ENGINEERING & ANALYTICS',
-              text: 'Data is an important part of my engineering perspective. My interests include database architecture, data modeling, distributed data systems, and data analytics. I’m particularly interested in understanding how data is generated, structured, queried, interpreted, and transformed into information that supports technical and business decisions.'
-            },
-            {
-              kicker: '05 // SECURITY & INFRASTRUCTURE',
-              text: 'Security is integrated into how I design software. My interests include secure software engineering, application security, authentication and authorization, API security, Linux security, and incorporating security throughout the software development lifecycle. My background in networking and Linux also gives me a broader perspective on the environments in which software operates.'
-            },
-            {
-              kicker: '06 // COMMUNICATION & DELIVERY',
-              text: 'I also have experience across technical and business contexts, including requirements analysis, technical documentation, stakeholder communication, and project-oriented work. My background in English translation has strengthened my ability to communicate technical concepts clearly across different audiences.'
-            },
-            {
-              kicker: '07 // CONTINUOUS GROWTH',
-              text: 'I’m continuously developing toward deeper expertise in software architecture and engineering — writing clearer code, making better architectural trade-offs, and connecting technical decisions with reliability, security, data, and business requirements.'
-            },
-            {
-              kicker: '08 // ENGINEERING GOAL',
-              text: 'My goal is to build software systems that are well-designed, data-aware, secure, reliable, and maintainable — with depth of expertise rather than breadth of technologies.'
-            }
-          ],
-          aboutPhilosophyLabel: 'PROFESSIONAL PHILOSOPHY // NEVER STOP LEARNING',
-          aboutPhilosophyQuote: '“NEVER STOP LEARNING: Embracing a senior mindset from the past, a junior curiosity for the future, and remaining progressive throughout the journey — and enjoy it.”',
-          aboutPrinciplesTitle: 'Core Engineering & Leadership Principles',
-          aboutPrinciples: [
-            {
-              title: 'Zero-Loss Concurrency & ACID Integrity',
-              detail: 'Atomic transactions, idempotent mutations, and strict concurrency controls under concurrent load.'
-            },
-            {
-              title: 'Security-by-Design & Zero-Trust Boundaries',
-              detail: 'OWASP API/application controls, least-privilege access, and threat-aware SDLC practices.'
-            },
-            {
-              title: 'Explicit Domain & Event Boundaries (DDD / CQRS)',
-              detail: 'Clear bounded contexts, decoupled read/write paths, and pragmatic architectural trade-offs.'
-            },
-            {
-              title: 'Outcome-Driven Execution & Stakeholder Alignment',
-              detail: 'Risk-aware planning, realistic estimation, and clear technical communication across teams.'
-            },
-            {
-              title: 'Reliability Engineering & Observable Delivery',
-              detail: 'Automated testing, resilient async queues, structured telemetry, and measurable latency gains.'
-            },
-            {
-              title: 'Pragmatic Simplicity & Living Documentation',
-              detail: 'Clean, maintainable abstractions paired with explicit contracts and clear engineering specs.'
-            }
-          ],
-          aboutInterestsTitle: 'Engineering Focus',
-          aboutInterests: [
-            {
-              title: 'Software Architecture & System Design',
-              detail: 'Scalable service boundaries, data flow modeling, consistency trade-offs, and fault tolerance.'
-            },
-            {
-              title: 'Data Architecture & Analytical Systems',
-              detail: 'Relational schema design, query optimization, indexing strategies, and decision-grade telemetry.'
-            },
-            {
-              title: 'Application & Infrastructure Security',
-              detail: 'AuthN/AuthZ hardening, API resilience, Linux/network awareness, and defensive engineering.'
-            },
-            {
-              title: 'Technical Documentation & Root-Cause Analysis',
-              detail: 'Structured system specifications, post-mortem diagnostics, and cross-functional clarity.'
-            }
-          ],
-          aboutTeamworkKicker: 'TEAM COLLABORATION // EXECUTION',
-          aboutTeamworkHeading: 'How I Work With Teams',
-          aboutTeamworkBadge: 'AGILE & ARCHITECTURE',
-          aboutTeamworkItems: [
-            {
-              code: '01',
-              title: 'Clear Specs & Architectural Trade-Offs',
-              detail: 'Before writing complex code, I clarify domain edge cases, API contracts, database impacts, and trade-offs with product and engineering teammates.'
-            },
-            {
-              code: '02',
-              title: 'Constructive Code Reviews & Maintainability',
-              detail: 'I focus reviews on correctness, security boundaries, query efficiency, and readability—keeping changes incremental and easy to evolve.'
-            },
-            {
-              code: '03',
-              title: 'Bridging Engineering, Business & International Stakeholders',
-              detail: 'Combining technical depth, English translation, and project management experience to align technical decisions with timelines, risks, and business goals.'
-            },
-            {
-              code: '04',
-              title: 'Mentorship, Knowledge Sharing & Ownership',
-              detail: 'From teaching an 80-hour Django program to writing clear documentation, I help teams debug systematically and take shared ownership of production systems.'
-            }
-          ],
-          aboutLearningKicker: 'CONTINUOUS LEARNING // ROADMAP',
-          aboutLearningHeading: 'Learning Path & Growth',
-          aboutLearningBadge: 'DEPTH OVER HYPE',
-          aboutLearningTracks: [
-            {
-              phase: 'BACKEND & ARCHITECTURE',
-              title: 'Python, Django, Rust & Distributed Systems',
-              detail: 'Deepening high-concurrency API design, PostgreSQL internals, CQRS/DDD boundaries, and memory-safe systems programming in Rust.',
-              tags: ['Python', 'Django', 'Rust', 'PostgreSQL', 'DDD / CQRS']
-            },
-            {
-              phase: 'SECURITY & LINUX INFRASTRUCTURE',
-              title: 'Application Security, Networking & Linux',
-              detail: 'Applying offensive and defensive security mindset across APIs, authentication/authorization, and Linux server environments.',
-              tags: ['Application Security', 'API Security', 'Linux', 'Networking', 'Defensive Design']
-            },
-            {
-              phase: 'CLOUD & DELIVERY AUTOMATION',
-              title: 'Cloud Architecture, Containers & Observability',
-              detail: 'Structuring reliable deployments, asynchronous queues, metrics/logging, and reproducible environments.',
-              tags: ['Cloud', 'Containers', 'Redis', 'Celery', 'Observability']
-            },
-            {
-              phase: 'MANAGEMENT & COMMUNICATION',
-              title: 'Program Execution & Cross-Cultural Alignment',
-              detail: 'Connecting technical delivery with structured planning, stakeholder clarity, and bilingual technical documentation.',
-              tags: ['Program Execution', 'Domain Alignment', 'Technical Writing', 'Mentorship']
-            }
-          ],
-          aboutQaKicker: 'ENGINEERING Q&A // DEEP DIVE',
-          aboutQaHeading: 'Technical & Architectural Q&A',
-          aboutQaExpandAll: 'Expand All',
-          aboutQaCollapseAll: 'Collapse All',
-          aboutQaCount: (n) => `${n} QUESTIONS`,
-          aboutQaItems: [
-            {
-              num: '01',
-              question: 'How did you achieve zero data loss under concurrent load?',
-              answer: 'In the factory system, many sensors, AI vision modules, and operators wrote data at the same time. I used CQRS to separate writes from reads, so heavy reporting never blocked data capture. For writes, I used database transactions, row-level locking where needed, and idempotent operations so retries never created duplicates. Slow work like image processing went through task queues (Celery with a broker), so API requests stayed fast. I validated data at the boundary with strict form and serializer validation, and added centralized audit logging to trace every change. I tested this with concurrent load tests to verify there were no lost or duplicated records.'
-            },
-            {
-              num: '02',
-              question: 'How do you optimize a slow Django API?',
-              answer: 'I measure first, then optimize. I profile with tools like Django Debug Toolbar or APM metrics to find the actual bottleneck. Usually it\'s the database: I fix N+1 queries with select_related and prefetch_related, add proper indexes based on query plans (EXPLAIN ANALYZE), and fetch only needed fields. Next comes caching with Redis for expensive or repeated reads, with a clear invalidation strategy. Then I move heavy work to async tasks and add pagination. At Behin, this approach reduced response times for services handling thousands of multilingual requests daily. I always verify the improvement with before/after measurements.'
-            },
-            {
-              num: '03',
-              question: 'How do you secure a REST API?',
-              answer: 'I follow the OWASP API Security Top 10 as a checklist. That means strong authentication (JWT/OAuth2 with short-lived tokens), object-level and function-level authorization on every endpoint (to prevent BOLA/IDOR), strict input validation, rate limiting and throttling, and no sensitive data in responses or logs. I use parameterized queries via the ORM, proper CORS and HTTPS, secrets in environment variables or a secret manager, and dependency scanning in CI. I also document the API with OpenAPI so the contract is explicit. With my security and system hardening background, I also think like an attacker when reviewing designs.'
-            },
-            {
-              num: '04',
-              question: 'Monolith or microservices? How do you approach system design?',
-              answer: 'I start with requirements: scale, team size, consistency needs, and failure tolerance. I prefer a well-structured modular monolith first, with clear boundaries based on DDD, because microservices add real costs: network failures, distributed transactions, and operational complexity. I move to microservices when there\'s a clear reason, like independent scaling, separate team ownership, or different tech needs. When I do, I use message brokers like RabbitMQ for async communication, design for idempotency and retries, and invest in observability with Prometheus and the ELK stack. The goal isn\'t fashionable architecture. It\'s the simplest design that meets the requirements and can evolve.'
-            },
-            {
-              num: '05',
-              question: 'Why have you changed jobs frequently?',
-              answer: 'Most of my roles were project-based or had a defined scope: a legacy migration, a factory automation system, and a website rebuild. In each one, I delivered the core goals, such as the Laravel-to-Django migration, the complete automation platform, and the new API-driven website. That gave me exposure to very different domains in a short time: multilingual services, industrial systems, and business communication. Now I want a longer-term position where I can own a system over time, improve it continuously, and grow with a team.'
-            },
-            {
-              num: '06',
-              question: 'Your degree is in English Translation. How did you become an engineer?',
-              answer: 'I started programming and working professionally in 2022, before and during my degree, so my engineering skills come from real projects, hands-on Linux and security practice, and continuous self-study. My translation background is actually an advantage: I write clear documentation, communicate precisely with international clients, and bridge business and technical language. At Mehrsan, I handled both software engineering and international negotiation. My Rust library for Persian text normalization combines both worlds: language and engineering.'
-            },
-            {
-              num: '07',
-              question: 'Where do you see yourself in 5 years, and how do your PM and engineering skills fit together?',
-              answer: 'In five years, I see myself as a senior backend engineer or tech lead, owning architecture decisions and mentoring others. Structured planning, risk awareness, and stakeholder alignment help me estimate work realistically, manage risk, and communicate clearly, while my hands-on engineering keeps me credible and technically honest. I\'ve also taught an 80-hour Django course, so I enjoy growing other engineers. I want to keep deepening distributed systems and security, and use both skill sets to deliver reliable systems on time.'
-            }
-          ],
-          qaAskKicker: 'OPEN DISCUSSION // ASK A QUESTION',
-          qaAskHeading: 'Have a Technical or Architectural Question?',
-          qaAskBadge: 'DIRECT Q&A BOX',
-          qaAskNameLabel: 'Your Name (Optional)',
-          qaAskNamePlaceholder: 'e.g. Alex / Senior Developer',
-          qaAskTopicLabel: 'Topic / Domain',
-          qaAskTopicPlaceholder: 'e.g. Django Performance, System Design, Security',
-          qaAskQuestionLabel: 'Your Question',
-          qaAskQuestionPlaceholder: 'Write your question about backend architecture, databases, security, or engineering workflow...',
-          qaAskHint: 'Your question will be added to the Q&A thread below and prepared for response.',
-          qaAskSubmit: 'Submit Question',
-          qaAskSuccess: 'Your question has been added to the list above. Thank you for reaching out!',
-          qaAskPendingReply: (name, topic) => `Submitted by ${name}${topic ? ` · Topic: ${topic}` : ''} — Queued for Parsa’s detailed engineering response.`,
-          footerTagline: 'Software Engineer · Backend & Architecture'
-        },
-        fa: {
-          aboutBreadcrumbHome: 'بازگشت به پورتفولیو',
-          aboutBreadcrumbCurrent: 'درباره من',
-          aboutHeroTitle: 'معماری نرم‌افزار، مهندسی بک‌اند و سیستم‌های امن',
-          aboutHeroStackLine: 'پایتون · جنگو · پستگرس‌کیوال · معماری سیستم · امنیت',
-          aboutHeroSubtitle: 'طراحی ساختارهای نرم‌افزاری قابل نگهداری، سرویس‌های بک‌اند پایدار، مدل‌سازی اصولی داده و توسعه امن با محوریت Python و Django.',
-          aboutHeroMetrics: [
-            { value: '2022–2026', label: 'مهندسی در محیط تولید' },
-            { value: 'PYTHON / DJANGO', label: 'معماری سرویس و API' },
-            { value: '80+ HRS', label: 'تدریس و منتورینگ جنگو' },
-            { value: 'ACID / ZERO-TRUST', label: 'یکپارچگی داده و امنیت' }
-          ],
-          aboutCarKicker: 'خلاصه CAR // چالش · اقدام · نتیجه',
-          aboutCarHeading: 'رویکرد من در حل مسائل واقعی مهندسی',
-          aboutCarBadge: 'چالش · اقدام · نتیجه',
-          aboutCarItems: [
-            {
-              tag: 'CHALLENGE // چالش',
-              title: 'بار همزمان، سیستم‌های قدیمی و ریسک‌های امنیتی',
-              text: 'سیستم‌های عملیاتی با نوشتن همزمان، کوئری‌های سنگین، مهاجرت زیرساخت‌های قدیمی و مرزهای امنیتی روبه‌رو هستند که تصمیم‌های عجولانه می‌تواند باعث افت داده یا قطعی شود.'
-            },
-            {
-              tag: 'ACTION // اقدام',
-              title: 'معماری اصولی، تراکنش‌های ACID و امنیت از ابتدا',
-              text: 'مرزهای دامنه را شفاف مدل‌سازی می‌کنم، از تراکنش‌های اتمیک، idempotency، صف‌های غیرهمزمان و بهینه‌سازی SQL/Redis استفاده می‌کنم و کنترل‌های امنیتی OWASP را از پایه پیاده می‌کنم.'
-            },
-            {
-              tag: 'RESULT // نتیجه',
-              title: 'سیستم‌هایی پایدار، سریع و قابل نگهداری در تولید',
-              text: 'تحویل ثبت داده بدون افت، کاهش زمان پاسخ APIها، مهاجرت‌های کم‌ریسک، مستندسازی شفاف و نگهداری‌پذیری بلندمدت برای تیم‌ها.'
-            }
-          ],
-          aboutHeading: 'فلسفه مهندسی و سوابق حرفه‌ای',
-          aboutParagraphs: [
-            {
-              kicker: '۰۱ // معرفی کلی',
-              text: 'من یک مهندس نرم‌افزار با تمرکز بر معماری نرم‌افزار، مهندسی بک‌اند، داده و سیستم‌های امن هستم. پشته فناوری اصلی من Python و Django است و علاقه عمیقی به طراحی سیستم‌های نرم‌افزاری قابل نگهداری، پایدار و دارای ساختار مهندسی اصولی دارم.'
-            },
-            {
-              kicker: '۰۲ // معماری سیستم',
-              text: 'نگاه من به مهندسی بک‌اند فراتر از پیاده‌سازی قابلیت‌های پراکنده است — از مدل‌سازی دامنه و طراحی API گرفته تا معماری پایگاه داده، هم‌زمانی، پایداری، تست‌نویسی، امنیت و بهینه‌سازی عملکرد. با مفاهیمی همچون DDD، اصول SOLID، الگوهای طراحی، CQRS، سیستم‌های توزیع‌شده، معماری رویدادمحور و طراحی مقاوم در برابر خطا کار می‌کنم و آن‌ها را در جایی که ارزش عملی ایجاد کنند به کار می‌گیرم.'
-            },
-            {
-              kicker: '۰۳ // هسته مهندسی بک‌اند',
-              text: 'پایتون و جنگو هسته اصلی کار مهندسی من را تشکیل می‌دهند. در طراحی RESTful API، کار با Django ORM و کوئری‌های خام SQL، طراحی اسکیمای PostgreSQL و پایگاه‌های داده رابطه‌ای و بهینه‌سازی دسترسی به داده از طریق ایندکس‌گذاری، تحلیل کوئری‌ها و انتخاب استراتژی مناسب واکشی تجربه دارم و در صورت اقتضای نیازمندی‌های سیستم از فناوری‌هایی مانند Redis، Celery و پایگاه‌های داده NoSQL نیز استفاده می‌کنم.'
-            },
-            {
-              kicker: '۰۴ // مهندسی و تحلیل داده',
-              text: 'داده بخش مهمی از دیدگاه مهندسی من است. حوزه‌های مورد علاقه من شامل معماری پایگاه داده، مدل‌سازی داده، سیستم‌های داده توزیع‌شده و تحلیل داده می‌شود. به‌ویژه به درک چرخه تولید، ساختاردهی، کوئری‌گیری، تفسیر و تبدیل داده به اطلاعاتی که پشتیبان تصمیم‌های فنی و کسب‌وکار باشد علاقه‌مندم.'
-            },
-            {
-              kicker: '۰۵ // امنیت و زیرساخت',
-              text: 'امنیت با نحوه طراحی نرم‌افزار من عجین شده است. علایق من در این حوزه شامل مهندسی نرم‌افزار امن، امنیت اپلیکیشن، احراز هویت و کنترل دسترسی، امنیت API، امنیت لینوکس و گنجاندن امنیت در سراسر چرخه عمر توسعه نرم‌افزار (SDLC) است. همچنین پیشینه من در شبکه و لینوکس دیدگاه جامع‌تری نسبت به محیط عملیاتی اجرای نرم‌افزار به من می‌دهد.'
-            },
-            {
-              kicker: '۰۶ // ارتباطات و تحلیل نیازمندی‌ها',
-              text: 'همچنین در زمینه‌های مرتبط با فناوری و کسب‌وکار از جمله تحلیل نیازمندی‌ها، مستندسازی فنی، ارتباط با ذی‌نفعان و کارهای پروژه‌محور تجربه دارم. پیشینه تحصیلی من در مترجمی زبان انگلیسی توانایی انتقال شفاف مفاهیم فنی به مخاطبان مختلف را تقویت کرده است.'
-            },
-            {
-              kicker: '۰۷ // رشد و یادگیری مستمر',
-              text: 'به‌طور مستمر در مسیر دستیابی به تخصص عمیق‌تر در معماری و مهندسی نرم‌افزار حرکت می‌کنم — با نوشتن کدهای شفاف‌تر، اتخاذ تصمیم‌های معماری سنجیده‌تر و پیوند دادن انتخاب‌های فنی با پایداری، امنیت، داده و الزامات کسب‌وکار.'
-            },
-            {
-              kicker: '۰۸ // هدف مهندسی',
-              text: 'هدف من ساخت سیستم‌های نرم‌افزاری خوش‌ساخت، داده‌محور، امن، پایدار و قابل نگهداری است — با تکیه بر عمق تخصص به‌جای صرفاً تعدد فناوری‌ها.'
-            }
-          ],
-          aboutPhilosophyLabel: 'فلسفه حرفه‌ای // هرگز از یادگیری دست نکش',
-          aboutPhilosophyQuote: '«هرگز از یادگیری دست نکش: داشتن ذهنیت یک مهندس ارشد از تجربیات گذشته، کنجکاوی یک تازه‌کار برای آینده، و پیشرو ماندن در تمام طول مسیر — و لذت بردن از این سفر.»',
-          aboutPrinciplesTitle: 'اصول بنیادین مهندسی و راهبری فنی',
-          aboutPrinciples: [
-            {
-              title: 'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
-              detail: 'تراکنش‌های اتمیک، عملیات idempotent و کنترل دقیق هم‌زمانی تحت بار عملیاتی سنگین.'
-            },
-            {
-              title: 'امنیت از ابتدا و مرزبندی Zero-Trust',
-              detail: 'کنترل‌های OWASP، اصل حداقل دسترسی و یکپارچه‌سازی امنیت در چرخه عمر توسعه نرم‌افزار.'
-            },
-            {
-              title: 'مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)',
-              detail: 'تفکیک مرزهای دامنه، جداسازی مسیر خواندن و نوشتن و تصمیم‌گیری عمل‌گرایانه در معماری.'
-            },
-            {
-              title: 'اجرای نتیجه‌محور و هم‌راستایی ذی‌نفعان',
-              detail: 'برآورد واقع‌بینانه، مدیریت ریسک و هم‌گرایی شفاف میان الزامات فنی، تیم‌ها و کسب‌وکار.'
-            },
-            {
-              title: 'مهندسی پایداری و تحویل قابل رصد',
-              detail: 'تست خودکار، صف‌های مقاوم در برابر خطا، پایش مستمر و بهبود قابل سنجش زمان پاسخ.'
-            },
-            {
-              title: 'سادگی عمل‌گرایانه و مستندسازی زنده',
-              detail: 'انتزاع‌های شفاف و قابل نگهداری همراه با قراردادهای صریح و مستندات فنی دقیق.'
-            }
-          ],
-          aboutInterestsTitle: 'حوزه‌های تمرکز مهندسی',
-          aboutInterests: [
-            {
-              title: 'معماری نرم‌افزار و طراحی سیستم',
-              detail: 'مرزبندی سرویس‌ها، مدل‌سازی جریان داده، وازن‌دهی سازگاری و تحمل‌پذیری در برابر خطا.'
-            },
-            {
-              title: 'معماری داده و سامانه‌های تحلیلی',
-              detail: 'طراحی اسکیمای رابطه‌ای، بهینه‌سازی کوئری و ایندکس‌گذاری، و تبدیل داده به بینش تصمیم‌ساز.'
-            },
-            {
-              title: 'امنیت اپلیکیشن و زیرساخت',
-              detail: 'مقاوم‌سازی احراز هویت و دسترسی، امنیت API و درک عمیق از لایه‌های شبکه و لینوکس.'
-            },
-            {
-              title: 'مستندسازی فنی و عیب‌یابی ریشه‌ای',
-              detail: 'تدوین مشخصات فنی شفاف، تحلیل عمیق گلوگاه‌ها و انتقال دقیق مفاهیم به ذی‌نفعان.'
-            }
-          ],
-          aboutTeamworkKicker: 'همکاری تیمی // اجرای مهندسی',
-          aboutTeamworkHeading: 'نحوه همکاری من با تیم‌ها',
-          aboutTeamworkBadge: 'شفافیت و هم‌راستایی',
-          aboutTeamworkItems: [
-            {
-              code: '۰۱',
-              title: 'شفاف‌سازی نیازمندی‌ها و تصمیم‌های معماری',
-              detail: 'پیش از پیاده‌سازی بخش‌های پیچیده، مرزهای دامنه، قراردادهای API، اثر بر دیتابیس و trade-offها را با تیم محصول و فنی شفاف می‌کنم.'
-            },
-            {
-              code: '۰۲',
-              title: 'بازبینی کد سازنده و تمرکز بر نگهداری‌پذیری',
-              detail: 'در Code Review روی صحت منطق، امنیت، کارایی کوئری‌ها و خوانایی کد تمرکز می‌کنم تا تغییرات کوچک، امن و قابل توسعه باشند.'
-            },
-            {
-              code: '۰۳',
-              title: 'پل ارتباطی میان فنی، کسب‌وکار و طرف‌های بین‌المللی',
-              detail: 'با ترکیب دانش فنی، پس‌زمینه ترجمه انگلیسی و مدیریت پروژه، تصمیم‌های مهندسی را با زمان‌بندی، ریسک‌ها و نیاز کسب‌وکار هم‌راستا می‌کنم.'
-            },
-            {
-              code: '۰۴',
-              title: 'منتورینگ، انتقال دانش و مالکیت سیستم',
-              detail: 'از تدریس دوره ۸۰ ساعته Django تا نوشتن مستندات روشن، به رشد تیم، عیب‌یابی اصولی و پذیرش مسئولیت پایداری سیستم کمک می‌کنم.'
-            }
-          ],
-          aboutLearningKicker: 'مسیر یادگیری // توسعه مستمر',
-          aboutLearningHeading: 'مسیر یادگیری و رشد مهندسی',
-          aboutLearningBadge: 'عمق تخصصی مستمر',
-          aboutLearningTracks: [
-            {
-              phase: 'بک‌اند و معماری',
-              title: 'پایتون، جنگو، Rust و سیستم‌های توزیع‌شده',
-              detail: 'تعمق در طراحی APIهای هم‌زمان، مکانیزم‌های PostgreSQL، مرزهای DDD / CQRS و برنامه‌نویسی سیستمی ایمن در حافظه با Rust.',
-              tags: ['Python', 'Django', 'Rust', 'PostgreSQL', 'DDD / CQRS']
-            },
-            {
-              phase: 'امنیت و زیرساخت لینوکس',
-              title: 'امنیت اپلیکیشن، شبکه و لینوکس',
-              detail: 'به‌کارگیری نگاه تهاجمی و دفاعی در امنیت API، احراز هویت و کنترل دسترسی و محیط‌های لینوکس و شبکه.',
-              tags: ['امنیت API', 'امنیت اپلیکیشن', 'لینوکس', 'شبکه', 'طراحی دفاعی']
-            },
-            {
-              phase: 'زیرساخت و پایش',
-              title: 'سرویس‌های ابری، صف‌ها و Observability',
-              detail: 'طراحی استقرار پایدار، پردازش غیرهمزمان با صف‌ها، مانیتورینگ متریک‌ها و لاگینگ ساختاریافته.',
-              tags: ['زیرساخت ابری', 'کانتینرها', 'Redis', 'Celery', 'Observability']
-            },
-            {
-              phase: 'مدیریت و ارتباطات',
-              title: 'اجرای برنامه و مستندسازی دو‌زبانه',
-              detail: 'هم‌راستا کردن اجرای فنی با برنامه‌ریزی دقیق، مدیریت ریسک و مستندسازی شفاف فنی و ارتباط بین‌المللی.',
-              tags: ['مدیریت برنامه', 'هم‌راستایی دامنه', 'مستندسازی فنی', 'منتورینگ']
-            }
-          ],
-          aboutQaKicker: 'پرسش و پاسخ فنی // تحلیل عمیق',
-          aboutQaHeading: 'پرسش و پاسخ‌های فنی و معماری',
-          aboutQaExpandAll: 'باز کردن همه',
-          aboutQaCollapseAll: 'بستن همه',
-          aboutQaCount: (n) => `\u200F${n} پرسش و پاسخ`,
-          aboutQaItems: [
-            {
-              num: '۰۱',
-              question: 'چطور در بار همزمان به «صفر از دست رفتن داده» رسیدی؟',
-              answer: 'در سیستم کارخانه، سنسورها، ماژول‌های بینایی ماشین و اپراتورها همزمان داده می‌نوشتند. از CQRS استفاده کردم تا نوشتن و خواندن جدا باشند و گزارش‌گیری سنگین جلوی ثبت داده را نگیرد. برای نوشتن، از تراکنش‌های دیتابیس، قفل سطح ردیف در جاهای لازم و عملیات idempotent استفاده کردم تا retry باعث رکورد تکراری نشود. کارهای سنگین مثل پردازش تصویر از طریق صف تسک (Celery با broker) انجام می‌شد تا درخواست‌های API سریع بمانند. ورودی‌ها را در مرز سیستم با validation دقیق چک می‌کردم و لاگینگ متمرکز برای ردیابی هر تغییر گذاشتم. با تست بار همزمان هم بررسی کردم که هیچ رکوردی گم یا تکراری نشود.'
-            },
-            {
-              num: '۰۲',
-              question: 'یک API کند در Django را چطور بهینه می‌کنی؟',
-              answer: 'اول اندازه‌گیری می‌کنم، بعد بهینه‌سازی. با ابزارهایی مثل Django Debug Toolbar یا متریک‌های APM گلوگاه واقعی را پیدا می‌کنم. معمولاً مشکل از دیتابیس است: مشکل N+1 را با select_related و prefetch_related حل می‌کنم، بر اساس query plan (EXPLAIN ANALYZE) ایندکس مناسب می‌گذارم و فقط فیلدهای لازم را می‌خوانم. بعد کش با Redis برای خواندن‌های سنگین یا تکراری، با استراتژی مشخص invalidation. سپس کارهای سنگین را به تسک‌های async می‌برم و pagination اضافه می‌کنم. در Behin همین رویکرد زمان پاسخ سرویس‌هایی را که روزانه هزاران درخواست چندزبانه داشتند کاهش داد. همیشه بهبود را با اندازه‌گیری قبل و بعد تأیید می‌کنم.'
-            },
-            {
-              num: '۰۳',
-              question: 'چطور یک REST API را امن می‌کنی؟',
-              answer: 'من OWASP API Security Top 10 را به‌عنوان چک‌لیست دنبال می‌کنم: احراز هویت قوی (JWT/OAuth2 با توکن‌های کوتاه‌مدت)، کنترل دسترسی در سطح شیء و تابع برای هر endpoint (جلوگیری از BOLA/IDOR)، اعتبارسنجی سخت‌گیرانه ورودی، rate limiting و throttling، و عدم افشای داده حساس در پاسخ‌ها و لاگ‌ها. از کوئری‌های پارامتری از طریق ORM، CORS و HTTPS درست، نگهداری secretها در متغیر محیطی یا secret manager و اسکن وابستگی‌ها در CI استفاده می‌کنم. API را با OpenAPI مستند می‌کنم تا قرارداد مشخص باشد. با پیشینه‌ام در امنیت و مقاوم‌سازی، هنگام بازبینی طراحی از دید مهاجم هم فکر می‌کنم.'
-            },
-            {
-              num: '۰۴',
-              question: 'مونولیت یا میکروسرویس؟ رویکردت به طراحی سیستم چیست؟',
-              answer: 'از نیازمندی‌ها شروع می‌کنم: مقیاس، اندازه تیم، نیاز به consistency و تحمل خطا. ترجیحم این است که اول یک مونولیت ماژولار و خوش‌ساختار با مرزهای مشخص بر پایه DDD داشته باشم، چون میکروسرویس هزینه‌های واقعی دارد: خطاهای شبکه، تراکنش‌های توزیع‌شده و پیچیدگی عملیاتی. وقتی دلیل روشن باشد، مثل نیاز به مقیاس مستقل، مالکیت جداگانه تیم‌ها یا نیازهای فناوری متفاوت، به میکروسرویس می‌روم. در آن حالت از message broker مثل RabbitMQ برای ارتباط async استفاده می‌کنم، طراحی را برای idempotency و retry انجام می‌دهم و روی observability با Prometheus و ELK سرمایه‌گذاری می‌کنم. هدف معماری مدروز نیست؛ ساده‌ترین طراحی است که نیازها را برآورده کند و قابل تکامل باشد.'
-            },
-            {
-              num: '۰۵',
-              question: 'چرا مدت‌زمان کار در شرکت‌ها کوتاه بوده؟',
-              answer: 'بیشتر نقش‌هایم پروژه‌محور یا با دامنه مشخص بودند: مهاجرت یک سیستم قدیمی، یک سیستم اتوماسیون کارخانه و بازسازی یک وب‌سایت. در هر کدام اهداف اصلی را تحویل دادم، مثل مهاجرت Laravel به Django، پلتفرم کامل اتوماسیون و وب‌سایت جدید مبتنی بر API. این باعث شد در مدت کوتاه با دامنه‌های بسیار متفاوتی کار کنم: سرویس‌های چندزبانه، سیستم‌های صنعتی و ارتباطات کسب‌وکار. حالا دنبال یک جایگاه بلندمدت هستم که بتوانم مالک یک سیستم در طول زمان باشم، آن را مدام بهبود بدهم و همراه یک تیم رشد کنم.'
-            },
-            {
-              num: '۰۶',
-              question: 'مدرکت ترجمه انگلیسی است؛ چطور مهندس شدی؟',
-              answer: 'من از سال ۲۰۲۲ و هم‌زمان با تحصیل، برنامه‌نویسی و کار حرفه‌ای را شروع کردم؛ بنابراین مهارت‌های مهندسی‌ام از پروژه‌های واقعی، تمرین عملی در لینوکس و امنیت و یادگیری مداوم آمده است. پیشینه ترجمه در واقع مزیت من است: مستندات روشن می‌نویسم، با مشتریان بین‌المللی دقیق ارتباط می‌گیرم و بین زبان کسب‌وکار و زبان فنی پل می‌زنم. در Mehrsan هم مهندسی نرم‌افزار و هم مذاکره بین‌المللی را انجام دادم. کتابخانه Rust من برای نرمال‌سازی متن فارسی هم ترکیب هر دو دنیاست: زبان و مهندسی.'
-            },
-            {
-              num: '۰۷',
-              question: '۵ سال دیگر خودت را کجا می‌بینی و مهارت‌های PM و مهندسی چطور کنار هم قرار می‌گیرند؟',
-              answer: '۵ سال دیگر خودم را در نقش مهندس ارشد بک‌اند یا Tech Lead می‌بینم که تصمیم‌های معماری را مدیریت می‌کند و دیگران را منتورینگ می‌کند. برنامه‌ریزی دقیق، مدیریت ریسک و ارتباط با ذی‌نفعان به من کمک می‌کنند کار را واقع‌بینانه تخمین بزنم، ریسک را مدیریت کنم و با ذی‌نفعان ارتباط بگیرم، و تجربه عملی مهندسی‌ام مرا از نظر فنی معتبر و صادق نگه می‌دارد. یک دوره ۸۰ ساعته Django هم تدریس کرده‌ام، پس از رشد دادن مهندس‌های دیگر لذت می‌برم. می‌خواهم سیستم‌های توزیع‌شده و امنیت را عمیق‌تر کنم و از هر دو مجموعه مهارت برای تحویل سیستم‌های قابل‌اعتماد و به‌موقع استفاده کنم.'
-            }
-          ],
-          qaAskKicker: 'گفت‌وگوی آزاد // ثبت پرسش جدید',
-          qaAskHeading: 'سوال فنی یا معماری دارید؟ اینجا بپرسید',
-          qaAskBadge: 'قسمت پرسش و پاسخ',
-          qaAskNameLabel: 'نام شما (اختیاری)',
-          qaAskNamePlaceholder: 'مثلاً: علی / توسعه‌دهنده بک‌اند',
-          qaAskTopicLabel: 'موضوع یا حوزه سوال',
-          qaAskTopicPlaceholder: 'مثلاً: معماری سیستم، بهینه‌سازی Django، امنیت API',
-          qaAskQuestionLabel: 'متن پرسش شما',
-          qaAskQuestionPlaceholder: 'سوال خود را درباره معماری نرم‌افزار، پایگاه داده، امنیت یا مسیر مهندسی بنویسید...',
-          qaAskHint: 'پرسش شما بلافاصله در لیست پرسش و پاسخ بالا ثبت می‌شود.',
-          qaAskSubmit: 'ثبت پرسش',
-          qaAskSuccess: 'پرسش شما با موفقیت به لیست بالا اضافه شد. سپاس از مشارکت شما!',
-          qaAskPendingReply: (name, topic) => `ثبت‌شده توسط ${name}${topic ? ` · موضوع: ${topic}` : ''} — در صف پاسخ‌گویی فنی پارسا قرار گرفت.`,
-          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
-          footerBrand: 'پارسا',
-          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+<!-- ========================================================================
+     APPLICATION DATA & ENGINE (BILINGUAL CONTENT + RENDERER)
+     ======================================================================== -->
+<script>
+  /**
+   * CENTRALIZED BILINGUAL PORTFOLIO DATA FOR ABOUT PAGE
+   */
+  const PORTFOLIO_DATA = {
+    nav: [
+      { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html#home' },
+      { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'about.html', active: true },
+      { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
+      { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html' },
+      { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
+      { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html' },
+      { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
+      { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
+      { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+    ],
+
+    ui: {
+      en: {
+        aboutBreadcrumbHome: 'Back to Portfolio',
+        aboutBreadcrumbCurrent: 'About',
+        aboutHeroTitle: 'Architecture, Backend & Secure Systems',
+        aboutHeroStackLine: 'PYTHON · DJANGO · POSTGRESQL · SYSTEM DESIGN · SECURITY',
+        aboutHeroSubtitle: 'Designing maintainable software architectures, high-reliability backend services, data-aware workflows, and security-conscious engineering with Python and Django.',
+        aboutHeroMetrics: [
+          { value: '2022–2026', label: 'Production Engineering' },
+          { value: 'PYTHON / DJANGO', label: 'Systems & API Architecture' },
+          { value: '80+ HRS', label: 'Django Mentorship & Teaching' },
+          { value: 'ACID / ZERO-TRUST', label: 'Data Integrity & Security' }
+        ],
+        aboutCarKicker: 'CAR SUMMARY // CHALLENGE · ACTION · RESULT',
+        aboutCarHeading: 'How I Deliver Under Real Constraints',
+        aboutCarBadge: 'C · A · R',
+        aboutCarItems: [
+          {
+            tag: 'CHALLENGE',
+            title: 'High-Concurrency Data, Legacy Systems & Security Risks',
+            text: 'Production systems face simultaneous writes, heavy queries, legacy migrations, and security boundaries where shortcuts cause data loss or downtime.'
+          },
+          {
+            tag: 'ACTION',
+            title: 'Structured Architecture, ACID & Security-by-Design',
+            text: 'I model clear domain boundaries, use ACID transactions, idempotency, async queues, and SQL/Redis tuning, and enforce OWASP security controls from day one.'
+          },
+          {
+            tag: 'RESULT',
+            title: 'Reliable, Fast & Maintainable Systems in Production',
+            text: 'Delivering zero-loss data capture, lower API latency, clean migrations, clear documentation, and long-term maintainability across teams.'
+          }
+        ],
+        aboutHeading: 'Engineering Philosophy & Background',
+        aboutParagraphs: [
+          {
+            kicker: '01 // OVERVIEW',
+            text: 'I’m a Software Engineer focused on software architecture, backend engineering, data, and secure systems. My primary stack is Python and Django, with a strong interest in designing maintainable, reliable, and well-structured software systems.'
+          },
+          {
+            kicker: '02 // SYSTEM ARCHITECTURE',
+            text: 'I approach backend engineering beyond individual features — from domain modeling and API design to database architecture, concurrency, reliability, testing, security, and performance. I work with concepts such as DDD, SOLID, design patterns, CQRS, distributed systems, event-driven architecture, and fault-tolerant design, applying them where they provide practical value.'
+          },
+          {
+            kicker: '03 // CORE BACKEND STACK',
+            text: 'Python and Django are at the core of my engineering work. I build RESTful APIs, work with Django ORM and raw SQL, design PostgreSQL and relational database schemas, and optimize data access through indexing, query analysis, and appropriate querying strategies. I also use technologies such as Redis, Celery, and NoSQL databases when system requirements justify them.'
+          },
+          {
+            kicker: '04 // DATA ENGINEERING & ANALYTICS',
+            text: 'Data is an important part of my engineering perspective. My interests include database architecture, data modeling, distributed data systems, and data analytics. I’m particularly interested in understanding how data is generated, structured, queried, interpreted, and transformed into information that supports technical and business decisions.'
+          },
+          {
+            kicker: '05 // SECURITY & INFRASTRUCTURE',
+            text: 'Security is integrated into how I design software. My interests include secure software engineering, application security, authentication and authorization, API security, Linux security, and incorporating security throughout the software development lifecycle. My background in networking and Linux also gives me a broader perspective on the environments in which software operates.'
+          },
+          {
+            kicker: '06 // COMMUNICATION & DELIVERY',
+            text: 'I also have experience across technical and business contexts, including requirements analysis, technical documentation, stakeholder communication, and project-oriented work. My background in English translation has strengthened my ability to communicate technical concepts clearly across different audiences.'
+          },
+          {
+            kicker: '07 // CONTINUOUS GROWTH',
+            text: 'I’m continuously developing toward deeper expertise in software architecture and engineering — writing clearer code, making better architectural trade-offs, and connecting technical decisions with reliability, security, data, and business requirements.'
+          },
+          {
+            kicker: '08 // ENGINEERING GOAL',
+            text: 'My goal is to build software systems that are well-designed, data-aware, secure, reliable, and maintainable — with depth of expertise rather than breadth of technologies.'
+          }
+        ],
+        aboutPhilosophyLabel: 'PROFESSIONAL PHILOSOPHY // NEVER STOP LEARNING',
+        aboutPhilosophyQuote: '“NEVER STOP LEARNING: Embracing a senior mindset from the past, a junior curiosity for the future, and remaining progressive throughout the journey — and enjoy it.”',
+        aboutPrinciplesTitle: 'Core Engineering & Leadership Principles',
+        aboutPrinciples: [
+          {
+            title: 'Zero-Loss Concurrency & ACID Integrity',
+            detail: 'Atomic transactions, idempotent mutations, and strict concurrency controls under concurrent load.'
+          },
+          {
+            title: 'Security-by-Design & Zero-Trust Boundaries',
+            detail: 'OWASP API/application controls, least-privilege access, and threat-aware SDLC practices.'
+          },
+          {
+            title: 'Explicit Domain & Event Boundaries (DDD / CQRS)',
+            detail: 'Clear bounded contexts, decoupled read/write paths, and pragmatic architectural trade-offs.'
+          },
+          {
+            title: 'Outcome-Driven Execution & Stakeholder Alignment',
+            detail: 'Risk-aware planning, realistic estimation, and clear technical communication across teams.'
+          },
+          {
+            title: 'Reliability Engineering & Observable Delivery',
+            detail: 'Automated testing, resilient async queues, structured telemetry, and measurable latency gains.'
+          },
+          {
+            title: 'Pragmatic Simplicity & Living Documentation',
+            detail: 'Clean, maintainable abstractions paired with explicit contracts and clear engineering specs.'
+          }
+        ],
+        aboutInterestsTitle: 'Engineering Focus',
+        aboutInterests: [
+          {
+            title: 'Software Architecture & System Design',
+            detail: 'Scalable service boundaries, data flow modeling, consistency trade-offs, and fault tolerance.'
+          },
+          {
+            title: 'Data Architecture & Analytical Systems',
+            detail: 'Relational schema design, query optimization, indexing strategies, and decision-grade telemetry.'
+          },
+          {
+            title: 'Application & Infrastructure Security',
+            detail: 'AuthN/AuthZ hardening, API resilience, Linux/network awareness, and defensive engineering.'
+          },
+          {
+            title: 'Technical Documentation & Root-Cause Analysis',
+            detail: 'Structured system specifications, post-mortem diagnostics, and cross-functional clarity.'
+          }
+        ],
+        aboutTeamworkKicker: 'TEAM COLLABORATION // EXECUTION',
+        aboutTeamworkHeading: 'How I Work With Teams',
+        aboutTeamworkBadge: 'AGILE & ARCHITECTURE',
+        aboutTeamworkItems: [
+          {
+            code: '01',
+            title: 'Clear Specs & Architectural Trade-Offs',
+            detail: 'Before writing complex code, I clarify domain edge cases, API contracts, database impacts, and trade-offs with product and engineering teammates.'
+          },
+          {
+            code: '02',
+            title: 'Constructive Code Reviews & Maintainability',
+            detail: 'I focus reviews on correctness, security boundaries, query efficiency, and readability—keeping changes incremental and easy to evolve.'
+          },
+          {
+            code: '03',
+            title: 'Bridging Engineering, Business & International Stakeholders',
+            detail: 'Combining technical depth, English translation, and project management experience to align technical decisions with timelines, risks, and business goals.'
+          },
+          {
+            code: '04',
+            title: 'Mentorship, Knowledge Sharing & Ownership',
+            detail: 'From teaching an 80-hour Django program to writing clear documentation, I help teams debug systematically and take shared ownership of production systems.'
+          }
+        ],
+        aboutLearningKicker: 'CONTINUOUS LEARNING // ROADMAP',
+        aboutLearningHeading: 'Learning Path & Growth',
+        aboutLearningBadge: 'DEPTH OVER HYPE',
+        aboutLearningTracks: [
+          {
+            phase: 'BACKEND & ARCHITECTURE',
+            title: 'Python, Django, Rust & Distributed Systems',
+            detail: 'Deepening high-concurrency API design, PostgreSQL internals, CQRS/DDD boundaries, and memory-safe systems programming in Rust.',
+            tags: ['Python', 'Django', 'Rust', 'PostgreSQL', 'DDD / CQRS']
+          },
+          {
+            phase: 'SECURITY & LINUX INFRASTRUCTURE',
+            title: 'Application Security, Networking & Linux',
+            detail: 'Applying offensive and defensive security mindset across APIs, authentication/authorization, and Linux server environments.',
+            tags: ['Application Security', 'API Security', 'Linux', 'Networking', 'Defensive Design']
+          },
+          {
+            phase: 'CLOUD & DELIVERY AUTOMATION',
+            title: 'Cloud Architecture, Containers & Observability',
+            detail: 'Structuring reliable deployments, asynchronous queues, metrics/logging, and reproducible environments.',
+            tags: ['Cloud', 'Containers', 'Redis', 'Celery', 'Observability']
+          },
+          {
+            phase: 'MANAGEMENT & COMMUNICATION',
+            title: 'Program Execution & Cross-Cultural Alignment',
+            detail: 'Connecting technical delivery with structured planning, stakeholder clarity, and bilingual technical documentation.',
+            tags: ['Program Execution', 'Domain Alignment', 'Technical Writing', 'Mentorship']
+          }
+        ],
+        aboutQaKicker: 'ENGINEERING Q&A // DEEP DIVE',
+        aboutQaHeading: 'Technical & Architectural Q&A',
+        aboutQaExpandAll: 'Expand All',
+        aboutQaCollapseAll: 'Collapse All',
+        aboutQaCount: (n) => `${n} QUESTIONS`,
+        aboutQaItems: [
+          {
+            num: '01',
+            question: 'How did you achieve zero data loss under concurrent load?',
+            answer: 'In the factory system, many sensors, AI vision modules, and operators wrote data at the same time. I used CQRS to separate writes from reads, so heavy reporting never blocked data capture. For writes, I used database transactions, row-level locking where needed, and idempotent operations so retries never created duplicates. Slow work like image processing went through task queues (Celery with a broker), so API requests stayed fast. I validated data at the boundary with strict form and serializer validation, and added centralized audit logging to trace every change. I tested this with concurrent load tests to verify there were no lost or duplicated records.'
+          },
+          {
+            num: '02',
+            question: 'How do you optimize a slow Django API?',
+            answer: 'I measure first, then optimize. I profile with tools like Django Debug Toolbar or APM metrics to find the actual bottleneck. Usually it\'s the database: I fix N+1 queries with select_related and prefetch_related, add proper indexes based on query plans (EXPLAIN ANALYZE), and fetch only needed fields. Next comes caching with Redis for expensive or repeated reads, with a clear invalidation strategy. Then I move heavy work to async tasks and add pagination. At Behin, this approach reduced response times for services handling thousands of multilingual requests daily. I always verify the improvement with before/after measurements.'
+          },
+          {
+            num: '03',
+            question: 'How do you secure a REST API?',
+            answer: 'I follow the OWASP API Security Top 10 as a checklist. That means strong authentication (JWT/OAuth2 with short-lived tokens), object-level and function-level authorization on every endpoint (to prevent BOLA/IDOR), strict input validation, rate limiting and throttling, and no sensitive data in responses or logs. I use parameterized queries via the ORM, proper CORS and HTTPS, secrets in environment variables or a secret manager, and dependency scanning in CI. I also document the API with OpenAPI so the contract is explicit. With my security and system hardening background, I also think like an attacker when reviewing designs.'
+          },
+          {
+            num: '04',
+            question: 'Monolith or microservices? How do you approach system design?',
+            answer: 'I start with requirements: scale, team size, consistency needs, and failure tolerance. I prefer a well-structured modular monolith first, with clear boundaries based on DDD, because microservices add real costs: network failures, distributed transactions, and operational complexity. I move to microservices when there\'s a clear reason, like independent scaling, separate team ownership, or different tech needs. When I do, I use message brokers like RabbitMQ for async communication, design for idempotency and retries, and invest in observability with Prometheus and the ELK stack. The goal isn\'t fashionable architecture. It\'s the simplest design that meets the requirements and can evolve.'
+          },
+          {
+            num: '05',
+            question: 'Why have you changed jobs frequently?',
+            answer: 'Most of my roles were project-based or had a defined scope: a legacy migration, a factory automation system, and a website rebuild. In each one, I delivered the core goals, such as the Laravel-to-Django migration, the complete automation platform, and the new API-driven website. That gave me exposure to very different domains in a short time: multilingual services, industrial systems, and business communication. Now I want a longer-term position where I can own a system over time, improve it continuously, and grow with a team.'
+          },
+          {
+            num: '06',
+            question: 'Your degree is in English Translation. How did you become an engineer?',
+            answer: 'I started programming and working professionally in 2022, before and during my degree, so my engineering skills come from real projects, hands-on Linux and security practice, and continuous self-study. My translation background is actually an advantage: I write clear documentation, communicate precisely with international clients, and bridge business and technical language. At Mehrsan, I handled both software engineering and international negotiation. My Rust library for Persian text normalization combines both worlds: language and engineering.'
+          },
+          {
+            num: '07',
+            question: 'Where do you see yourself in 5 years, and how do your PM and engineering skills fit together?',
+            answer: 'In five years, I see myself as a senior backend engineer or tech lead, owning architecture decisions and mentoring others. Structured planning, risk awareness, and stakeholder alignment help me estimate work realistically, manage risk, and communicate clearly, while my hands-on engineering keeps me credible and technically honest. I\'ve also taught an 80-hour Django course, so I enjoy growing other engineers. I want to keep deepening distributed systems and security, and use both skill sets to deliver reliable systems on time.'
+          }
+        ],
+        qaAskKicker: 'OPEN DISCUSSION // ASK A QUESTION',
+        qaAskHeading: 'Have a Technical or Architectural Question?',
+        qaAskBadge: 'DIRECT Q&A BOX',
+        qaAskNameLabel: 'Your Name (Optional)',
+        qaAskNamePlaceholder: 'e.g. Alex / Senior Developer',
+        qaAskTopicLabel: 'Topic / Domain',
+        qaAskTopicPlaceholder: 'e.g. Django Performance, System Design, Security',
+        qaAskQuestionLabel: 'Your Question',
+        qaAskQuestionPlaceholder: 'Write your question about backend architecture, databases, security, or engineering workflow...',
+        qaAskHint: 'Your question will be added to the Q&A thread below and prepared for response.',
+        qaAskSubmit: 'Submit Question',
+        qaAskSuccess: 'Your question has been added to the list above. Thank you for reaching out!',
+        qaAskPendingReply: (name, topic) => `Submitted by ${name}${topic ? ` · Topic: ${topic}` : ''} — Queued for Parsa’s detailed engineering response.`,
+        footerTagline: 'Software Engineer · Backend & Architecture'
+      },
+      fa: {
+        aboutBreadcrumbHome: 'بازگشت به پورتفولیو',
+        aboutBreadcrumbCurrent: 'درباره من',
+        aboutHeroTitle: 'معماری نرم‌افزار، مهندسی بک‌اند و سیستم‌های امن',
+        aboutHeroStackLine: 'پایتون · جنگو · پستگرس‌کیوال · معماری سیستم · امنیت',
+        aboutHeroSubtitle: 'طراحی ساختارهای نرم‌افزاری قابل نگهداری، سرویس‌های بک‌اند پایدار، مدل‌سازی اصولی داده و توسعه امن با محوریت Python و Django.',
+        aboutHeroMetrics: [
+          { value: '2022–2026', label: 'مهندسی در محیط تولید' },
+          { value: 'PYTHON / DJANGO', label: 'معماری سرویس و API' },
+          { value: '80+ HRS', label: 'تدریس و منتورینگ جنگو' },
+          { value: 'ACID / ZERO-TRUST', label: 'یکپارچگی داده و امنیت' }
+        ],
+        aboutCarKicker: 'خلاصه CAR // چالش · اقدام · نتیجه',
+        aboutCarHeading: 'رویکرد من در حل مسائل واقعی مهندسی',
+        aboutCarBadge: 'چالش · اقدام · نتیجه',
+        aboutCarItems: [
+          {
+            tag: 'CHALLENGE // چالش',
+            title: 'بار همزمان، سیستم‌های قدیمی و ریسک‌های امنیتی',
+            text: 'سیستم‌های عملیاتی با نوشتن همزمان، کوئری‌های سنگین، مهاجرت زیرساخت‌های قدیمی و مرزهای امنیتی روبه‌رو هستند که تصمیم‌های عجولانه می‌تواند باعث افت داده یا قطعی شود.'
+          },
+          {
+            tag: 'ACTION // اقدام',
+            title: 'معماری اصولی، تراکنش‌های ACID و امنیت از ابتدا',
+            text: 'مرزهای دامنه را شفاف مدل‌سازی می‌کنم، از تراکنش‌های اتمیک، idempotency، صف‌های غیرهمزمان و بهینه‌سازی SQL/Redis استفاده می‌کنم و کنترل‌های امنیتی OWASP را از پایه پیاده می‌کنم.'
+          },
+          {
+            tag: 'RESULT // نتیجه',
+            title: 'سیستم‌هایی پایدار، سریع و قابل نگهداری در تولید',
+            text: 'تحویل ثبت داده بدون افت، کاهش زمان پاسخ APIها، مهاجرت‌های کم‌ریسک، مستندسازی شفاف و نگهداری‌پذیری بلندمدت برای تیم‌ها.'
+          }
+        ],
+        aboutHeading: 'فلسفه مهندسی و سوابق حرفه‌ای',
+        aboutParagraphs: [
+          {
+            kicker: '۰۱ // معرفی کلی',
+            text: 'من یک مهندس نرم‌افزار با تمرکز بر معماری نرم‌افزار، مهندسی بک‌اند، داده و سیستم‌های امن هستم. پشته فناوری اصلی من Python و Django است و علاقه عمیقی به طراحی سیستم‌های نرم‌افزاری قابل نگهداری، پایدار و دارای ساختار مهندسی اصولی دارم.'
+          },
+          {
+            kicker: '۰۲ // معماری سیستم',
+            text: 'نگاه من به مهندسی بک‌اند فراتر از پیاده‌سازی قابلیت‌های پراکنده است — از مدل‌سازی دامنه و طراحی API گرفته تا معماری پایگاه داده، هم‌زمانی، پایداری، تست‌نویسی، امنیت و بهینه‌سازی عملکرد. با مفاهیمی همچون DDD، اصول SOLID، الگوهای طراحی، CQRS، سیستم‌های توزیع‌شده، معماری رویدادمحور و طراحی مقاوم در برابر خطا کار می‌کنم و آن‌ها را در جایی که ارزش عملی ایجاد کنند به کار می‌گیرم.'
+          },
+          {
+            kicker: '۰۳ // هسته مهندسی بک‌اند',
+            text: 'پایتون و جنگو هسته اصلی کار مهندسی من را تشکیل می‌دهند. در طراحی RESTful API، کار با Django ORM و کوئری‌های خام SQL، طراحی اسکیمای PostgreSQL و پایگاه‌های داده رابطه‌ای و بهینه‌سازی دسترسی به داده از طریق ایندکس‌گذاری، تحلیل کوئری‌ها و انتخاب استراتژی مناسب واکشی تجربه دارم و در صورت اقتضای نیازمندی‌های سیستم از فناوری‌هایی مانند Redis، Celery و پایگاه‌های داده NoSQL نیز استفاده می‌کنم.'
+          },
+          {
+            kicker: '۰۴ // مهندسی و تحلیل داده',
+            text: 'داده بخش مهمی از دیدگاه مهندسی من است. حوزه‌های مورد علاقه من شامل معماری پایگاه داده، مدل‌سازی داده، سیستم‌های داده توزیع‌شده و تحلیل داده می‌شود. به‌ویژه به درک چرخه تولید، ساختاردهی، کوئری‌گیری، تفسیر و تبدیل داده به اطلاعاتی که پشتیبان تصمیم‌های فنی و کسب‌وکار باشد علاقه‌مندم.'
+          },
+          {
+            kicker: '۰۵ // امنیت و زیرساخت',
+            text: 'امنیت با نحوه طراحی نرم‌افزار من عجین شده است. علایق من در این حوزه شامل مهندسی نرم‌افزار امن، امنیت اپلیکیشن، احراز هویت و کنترل دسترسی، امنیت API، امنیت لینوکس و گنجاندن امنیت در سراسر چرخه عمر توسعه نرم‌افزار (SDLC) است. همچنین پیشینه من در شبکه و لینوکس دیدگاه جامع‌تری نسبت به محیط عملیاتی اجرای نرم‌افزار به من می‌دهد.'
+          },
+          {
+            kicker: '۰۶ // ارتباطات و تحلیل نیازمندی‌ها',
+            text: 'همچنین در زمینه‌های مرتبط با فناوری و کسب‌وکار از جمله تحلیل نیازمندی‌ها، مستندسازی فنی، ارتباط با ذی‌نفعان و کارهای پروژه‌محور تجربه دارم. پیشینه تحصیلی من در مترجمی زبان انگلیسی توانایی انتقال شفاف مفاهیم فنی به مخاطبان مختلف را تقویت کرده است.'
+          },
+          {
+            kicker: '۰۷ // رشد و یادگیری مستمر',
+            text: 'به‌طور مستمر در مسیر دستیابی به تخصص عمیق‌تر در معماری و مهندسی نرم‌افزار حرکت می‌کنم — با نوشتن کدهای شفاف‌تر، اتخاذ تصمیم‌های معماری سنجیده‌تر و پیوند دادن انتخاب‌های فنی با پایداری، امنیت، داده و الزامات کسب‌وکار.'
+          },
+          {
+            kicker: '۰۸ // هدف مهندسی',
+            text: 'هدف من ساخت سیستم‌های نرم‌افزاری خوش‌ساخت، داده‌محور، امن، پایدار و قابل نگهداری است — با تکیه بر عمق تخصص به‌جای صرفاً تعدد فناوری‌ها.'
+          }
+        ],
+        aboutPhilosophyLabel: 'فلسفه حرفه‌ای // هرگز از یادگیری دست نکش',
+        aboutPhilosophyQuote: '«هرگز از یادگیری دست نکش: داشتن ذهنیت یک مهندس ارشد از تجربیات گذشته، کنجکاوی یک تازه‌کار برای آینده، و پیشرو ماندن در تمام طول مسیر — و لذت بردن از این سفر.»',
+        aboutPrinciplesTitle: 'اصول بنیادین مهندسی و راهبری فنی',
+        aboutPrinciples: [
+          {
+            title: 'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
+            detail: 'تراکنش‌های اتمیک، عملیات idempotent و کنترل دقیق هم‌زمانی تحت بار عملیاتی سنگین.'
+          },
+          {
+            title: 'امنیت از ابتدا و مرزبندی Zero-Trust',
+            detail: 'کنترل‌های OWASP، اصل حداقل دسترسی و یکپارچه‌سازی امنیت در چرخه عمر توسعه نرم‌افزار.'
+          },
+          {
+            title: 'مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)',
+            detail: 'تفکیک مرزهای دامنه، جداسازی مسیر خواندن و نوشتن و تصمیم‌گیری عمل‌گرایانه در معماری.'
+          },
+          {
+            title: 'اجرای نتیجه‌محور و هم‌راستایی ذی‌نفعان',
+            detail: 'برآورد واقع‌بینانه، مدیریت ریسک و هم‌گرایی شفاف میان الزامات فنی، تیم‌ها و کسب‌وکار.'
+          },
+          {
+            title: 'مهندسی پایداری و تحویل قابل رصد',
+            detail: 'تست خودکار، صف‌های مقاوم در برابر خطا، پایش مستمر و بهبود قابل سنجش زمان پاسخ.'
+          },
+          {
+            title: 'سادگی عمل‌گرایانه و مستندسازی زنده',
+            detail: 'انتزاع‌های شفاف و قابل نگهداری همراه با قراردادهای صریح و مستندات فنی دقیق.'
+          }
+        ],
+        aboutInterestsTitle: 'حوزه‌های تمرکز مهندسی',
+        aboutInterests: [
+          {
+            title: 'معماری نرم‌افزار و طراحی سیستم',
+            detail: 'مرزبندی سرویس‌ها، مدل‌سازی جریان داده، وازن‌دهی سازگاری و تحمل‌پذیری در برابر خطا.'
+          },
+          {
+            title: 'معماری داده و سامانه‌های تحلیلی',
+            detail: 'طراحی اسکیمای رابطه‌ای، بهینه‌سازی کوئری و ایندکس‌گذاری، و تبدیل داده به بینش تصمیم‌ساز.'
+          },
+          {
+            title: 'امنیت اپلیکیشن و زیرساخت',
+            detail: 'مقاوم‌سازی احراز هویت و دسترسی، امنیت API و درک عمیق از لایه‌های شبکه و لینوکس.'
+          },
+          {
+            title: 'مستندسازی فنی و عیب‌یابی ریشه‌ای',
+            detail: 'تدوین مشخصات فنی شفاف، تحلیل عمیق گلوگاه‌ها و انتقال دقیق مفاهیم به ذی‌نفعان.'
+          }
+        ],
+        aboutTeamworkKicker: 'همکاری تیمی // اجرای مهندسی',
+        aboutTeamworkHeading: 'نحوه همکاری من با تیم‌ها',
+        aboutTeamworkBadge: 'شفافیت و هم‌راستایی',
+        aboutTeamworkItems: [
+          {
+            code: '۰۱',
+            title: 'شفاف‌سازی نیازمندی‌ها و تصمیم‌های معماری',
+            detail: 'پیش از پیاده‌سازی بخش‌های پیچیده، مرزهای دامنه، قراردادهای API، اثر بر دیتابیس و trade-offها را با تیم محصول و فنی شفاف می‌کنم.'
+          },
+          {
+            code: '۰۲',
+            title: 'بازبینی کد سازنده و تمرکز بر نگهداری‌پذیری',
+            detail: 'در Code Review روی صحت منطق، امنیت، کارایی کوئری‌ها و خوانایی کد تمرکز می‌کنم تا تغییرات کوچک، امن و قابل توسعه باشند.'
+          },
+          {
+            code: '۰۳',
+            title: 'پل ارتباطی میان فنی، کسب‌وکار و طرف‌های بین‌المللی',
+            detail: 'با ترکیب دانش فنی، پس‌زمینه ترجمه انگلیسی و مدیریت پروژه، تصمیم‌های مهندسی را با زمان‌بندی، ریسک‌ها و نیاز کسب‌وکار هم‌راستا می‌کنم.'
+          },
+          {
+            code: '۰۴',
+            title: 'منتورینگ، انتقال دانش و مالکیت سیستم',
+            detail: 'از تدریس دوره ۸۰ ساعته Django تا نوشتن مستندات روشن، به رشد تیم، عیب‌یابی اصولی و پذیرش مسئولیت پایداری سیستم کمک می‌کنم.'
+          }
+        ],
+        aboutLearningKicker: 'مسیر یادگیری // توسعه مستمر',
+        aboutLearningHeading: 'مسیر یادگیری و رشد مهندسی',
+        aboutLearningBadge: 'عمق تخصصی مستمر',
+        aboutLearningTracks: [
+          {
+            phase: 'بک‌اند و معماری',
+            title: 'پایتون، جنگو، Rust و سیستم‌های توزیع‌شده',
+            detail: 'تعمق در طراحی APIهای هم‌زمان، مکانیزم‌های PostgreSQL، مرزهای DDD / CQRS و برنامه‌نویسی سیستمی ایمن در حافظه با Rust.',
+            tags: ['Python', 'Django', 'Rust', 'PostgreSQL', 'DDD / CQRS']
+          },
+          {
+            phase: 'امنیت و زیرساخت لینوکس',
+            title: 'امنیت اپلیکیشن، شبکه و لینوکس',
+            detail: 'به‌کارگیری نگاه تهاجمی و دفاعی در امنیت API، احراز هویت و کنترل دسترسی و محیط‌های لینوکس و شبکه.',
+            tags: ['امنیت API', 'امنیت اپلیکیشن', 'لینوکس', 'شبکه', 'طراحی دفاعی']
+          },
+          {
+            phase: 'زیرساخت و پایش',
+            title: 'سرویس‌های ابری، صف‌ها و Observability',
+            detail: 'طراحی استقرار پایدار، پردازش غیرهمزمان با صف‌ها، مانیتورینگ متریک‌ها و لاگینگ ساختاریافته.',
+            tags: ['زیرساخت ابری', 'کانتینرها', 'Redis', 'Celery', 'Observability']
+          },
+          {
+            phase: 'مدیریت و ارتباطات',
+            title: 'اجرای برنامه و مستندسازی دو‌زبانه',
+            detail: 'هم‌راستا کردن اجرای فنی با برنامه‌ریزی دقیق، مدیریت ریسک و مستندسازی شفاف فنی و ارتباط بین‌المللی.',
+            tags: ['مدیریت برنامه', 'هم‌راستایی دامنه', 'مستندسازی فنی', 'منتورینگ']
+          }
+        ],
+        aboutQaKicker: 'پرسش و پاسخ فنی // تحلیل عمیق',
+        aboutQaHeading: 'پرسش و پاسخ‌های فنی و معماری',
+        aboutQaExpandAll: 'باز کردن همه',
+        aboutQaCollapseAll: 'بستن همه',
+        aboutQaCount: (n) => `\u200F${n} پرسش و پاسخ`,
+        aboutQaItems: [
+          {
+            num: '۰۱',
+            question: 'چطور در بار همزمان به «صفر از دست رفتن داده» رسیدی؟',
+            answer: 'در سیستم کارخانه، سنسورها، ماژول‌های بینایی ماشین و اپراتورها همزمان داده می‌نوشتند. از CQRS استفاده کردم تا نوشتن و خواندن جدا باشند و گزارش‌گیری سنگین جلوی ثبت داده را نگیرد. برای نوشتن، از تراکنش‌های دیتابیس، قفل سطح ردیف در جاهای لازم و عملیات idempotent استفاده کردم تا retry باعث رکورد تکراری نشود. کارهای سنگین مثل پردازش تصویر از طریق صف تسک (Celery با broker) انجام می‌شد تا درخواست‌های API سریع بمانند. ورودی‌ها را در مرز سیستم با validation دقیق چک می‌کردم و لاگینگ متمرکز برای ردیابی هر تغییر گذاشتم. با تست بار همزمان هم بررسی کردم که هیچ رکوردی گم یا تکراری نشود.'
+          },
+          {
+            num: '۰۲',
+            question: 'یک API کند در Django را چطور بهینه می‌کنی؟',
+            answer: 'اول اندازه‌گیری می‌کنم، بعد بهینه‌سازی. با ابزارهایی مثل Django Debug Toolbar یا متریک‌های APM گلوگاه واقعی را پیدا می‌کنم. معمولاً مشکل از دیتابیس است: مشکل N+1 را با select_related و prefetch_related حل می‌کنم، بر اساس query plan (EXPLAIN ANALYZE) ایندکس مناسب می‌گذارم و فقط فیلدهای لازم را می‌خوانم. بعد کش با Redis برای خواندن‌های سنگین یا تکراری، با استراتژی مشخص invalidation. سپس کارهای سنگین را به تسک‌های async می‌برم و pagination اضافه می‌کنم. در Behin همین رویکرد زمان پاسخ سرویس‌هایی را که روزانه هزاران درخواست چندزبانه داشتند کاهش داد. همیشه بهبود را با اندازه‌گیری قبل و بعد تأیید می‌کنم.'
+          },
+          {
+            num: '۰۳',
+            question: 'چطور یک REST API را امن می‌کنی؟',
+            answer: 'من OWASP API Security Top 10 را به‌عنوان چک‌لیست دنبال می‌کنم: احراز هویت قوی (JWT/OAuth2 با توکن‌های کوتاه‌مدت)، کنترل دسترسی در سطح شیء و تابع برای هر endpoint (جلوگیری از BOLA/IDOR)، اعتبارسنجی سخت‌گیرانه ورودی، rate limiting و throttling، و عدم افشای داده حساس در پاسخ‌ها و لاگ‌ها. از کوئری‌های پارامتری از طریق ORM، CORS و HTTPS درست، نگهداری secretها در متغیر محیطی یا secret manager و اسکن وابستگی‌ها در CI استفاده می‌کنم. API را با OpenAPI مستند می‌کنم تا قرارداد مشخص باشد. با پیشینه‌ام در امنیت و مقاوم‌سازی، هنگام بازبینی طراحی از دید مهاجم هم فکر می‌کنم.'
+          },
+          {
+            num: '۰۴',
+            question: 'مونولیت یا میکروسرویس؟ رویکردت به طراحی سیستم چیست؟',
+            answer: 'از نیازمندی‌ها شروع می‌کنم: مقیاس، اندازه تیم، نیاز به consistency و تحمل خطا. ترجیحم این است که اول یک مونولیت ماژولار و خوش‌ساختار با مرزهای مشخص بر پایه DDD داشته باشم، چون میکروسرویس هزینه‌های واقعی دارد: خطاهای شبکه، تراکنش‌های توزیع‌شده و پیچیدگی عملیاتی. وقتی دلیل روشن باشد، مثل نیاز به مقیاس مستقل، مالکیت جداگانه تیم‌ها یا نیازهای فناوری متفاوت، به میکروسرویس می‌روم. در آن حالت از message broker مثل RabbitMQ برای ارتباط async استفاده می‌کنم، طراحی را برای idempotency و retry انجام می‌دهم و روی observability با Prometheus و ELK سرمایه‌گذاری می‌کنم. هدف معماری مدروز نیست؛ ساده‌ترین طراحی است که نیازها را برآورده کند و قابل تکامل باشد.'
+          },
+          {
+            num: '۰۵',
+            question: 'چرا مدت‌زمان کار در شرکت‌ها کوتاه بوده؟',
+            answer: 'بیشتر نقش‌هایم پروژه‌محور یا با دامنه مشخص بودند: مهاجرت یک سیستم قدیمی، یک سیستم اتوماسیون کارخانه و بازسازی یک وب‌سایت. در هر کدام اهداف اصلی را تحویل دادم، مثل مهاجرت Laravel به Django، پلتفرم کامل اتوماسیون و وب‌سایت جدید مبتنی بر API. این باعث شد در مدت کوتاه با دامنه‌های بسیار متفاوتی کار کنم: سرویس‌های چندزبانه، سیستم‌های صنعتی و ارتباطات کسب‌وکار. حالا دنبال یک جایگاه بلندمدت هستم که بتوانم مالک یک سیستم در طول زمان باشم، آن را مدام بهبود بدهم و همراه یک تیم رشد کنم.'
+          },
+          {
+            num: '۰۶',
+            question: 'مدرکت ترجمه انگلیسی است؛ چطور مهندس شدی؟',
+            answer: 'من از سال ۲۰۲۲ و هم‌زمان با تحصیل، برنامه‌نویسی و کار حرفه‌ای را شروع کردم؛ بنابراین مهارت‌های مهندسی‌ام از پروژه‌های واقعی، تمرین عملی در لینوکس و امنیت و یادگیری مداوم آمده است. پیشینه ترجمه در واقع مزیت من است: مستندات روشن می‌نویسم، با مشتریان بین‌المللی دقیق ارتباط می‌گیرم و بین زبان کسب‌وکار و زبان فنی پل می‌زنم. در Mehrsan هم مهندسی نرم‌افزار و هم مذاکره بین‌المللی را انجام دادم. کتابخانه Rust من برای نرمال‌سازی متن فارسی هم ترکیب هر دو دنیاست: زبان و مهندسی.'
+          },
+          {
+            num: '۰۷',
+            question: '۵ سال دیگر خودت را کجا می‌بینی و مهارت‌های PM و مهندسی چطور کنار هم قرار می‌گیرند؟',
+            answer: '۵ سال دیگر خودم را در نقش مهندس ارشد بک‌اند یا Tech Lead می‌بینم که تصمیم‌های معماری را مدیریت می‌کند و دیگران را منتورینگ می‌کند. برنامه‌ریزی دقیق، مدیریت ریسک و ارتباط با ذی‌نفعان به من کمک می‌کنند کار را واقع‌بینانه تخمین بزنم، ریسک را مدیریت کنم و با ذی‌نفعان ارتباط بگیرم، و تجربه عملی مهندسی‌ام مرا از نظر فنی معتبر و صادق نگه می‌دارد. یک دوره ۸۰ ساعته Django هم تدریس کرده‌ام، پس از رشد دادن مهندس‌های دیگر لذت می‌برم. می‌خواهم سیستم‌های توزیع‌شده و امنیت را عمیق‌تر کنم و از هر دو مجموعه مهارت برای تحویل سیستم‌های قابل‌اعتماد و به‌موقع استفاده کنم.'
+          }
+        ],
+        qaAskKicker: 'گفت‌وگوی آزاد // ثبت پرسش جدید',
+        qaAskHeading: 'سوال فنی یا معماری دارید؟ اینجا بپرسید',
+        qaAskBadge: 'قسمت پرسش و پاسخ',
+        qaAskNameLabel: 'نام شما (اختیاری)',
+        qaAskNamePlaceholder: 'مثلاً: علی / توسعه‌دهنده بک‌اند',
+        qaAskTopicLabel: 'موضوع یا حوزه سوال',
+        qaAskTopicPlaceholder: 'مثلاً: معماری سیستم، بهینه‌سازی Django، امنیت API',
+        qaAskQuestionLabel: 'متن پرسش شما',
+        qaAskQuestionPlaceholder: 'سوال خود را درباره معماری نرم‌افزار، پایگاه داده، امنیت یا مسیر مهندسی بنویسید...',
+        qaAskHint: 'پرسش شما بلافاصله در لیست پرسش و پاسخ بالا ثبت می‌شود.',
+        qaAskSubmit: 'ثبت پرسش',
+        qaAskSuccess: 'پرسش شما با موفقیت به لیست بالا اضافه شد. سپاس از مشارکت شما!',
+        qaAskPendingReply: (name, topic) => `ثبت‌شده توسط ${name}${topic ? ` · موضوع: ${topic}` : ''} — در صف پاسخ‌گویی فنی پارسا قرار گرفت.`,
+        footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+        footerBrand: 'پارسا',
+        footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+      }
+    }
+  };
+
+  /* ==========================================================================
+     APPLICATION STATE & CORE CONTROLLER
+     ========================================================================== */
+  const state = {
+    lang: document.documentElement.getAttribute('lang') === 'fa' ? 'fa' : 'en',
+    theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+  };
+
+  // Utility: Escape HTML to prevent XSS when rendering dynamic strings
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Utility: Convert ASCII digits (0-9) to Persian digits (۰-۹) when in Persian mode
+  function localizeDigits(str, lang = state.lang) {
+    if (str === null || str === undefined) return '';
+    const text = String(str);
+    if (lang !== 'fa') return text;
+    return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  }
+
+  // Utility: Escape HTML and localize digits for the active language
+  function formatText(str, lang = state.lang) {
+    return escapeHTML(localizeDigits(str, lang));
+  }
+
+  // Utility: Safe classList helpers to prevent DOMTokenList SyntaxError on empty/whitespace tokens
+  function safeSetClass(el, classString) {
+    if (!el || !el.classList) return;
+    const tokens = String(classString || '')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+    try {
+      while (el.classList.length > 0) {
+        const item = el.classList.item(0);
+        if (!item) break;
+        el.classList.remove(item);
+      }
+    } catch (e) {}
+    tokens.forEach(token => {
+      try {
+        el.classList.add(token);
+      } catch (e) {}
+    });
+  }
+
+  function safeToggleClass(el, token, force) {
+    if (!el || !el.classList || !token || /\s/.test(token)) return;
+    try {
+      if (typeof force === 'boolean') {
+        if (force) {
+          el.classList.add(token);
+        } else {
+          el.classList.remove(token);
         }
-      }
-    };
-
-    /* ==========================================================================
-       APPLICATION STATE & CORE CONTROLLER
-       ========================================================================== */
-    const state = {
-      lang: document.documentElement.getAttribute('lang') || 'en',
-      theme: document.documentElement.getAttribute('data-theme') || 'light'
-    };
-
-    // Utility: Escape HTML to prevent XSS when rendering dynamic strings
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // Utility: Convert ASCII digits (0-9) to Persian digits (۰-۹) when in Persian mode
-    function localizeDigits(str, lang = state.lang) {
-      if (str === null || str === undefined) return '';
-      const text = String(str);
-      if (lang !== 'fa') return text;
-      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    }
-
-    // Utility: Escape HTML and localize digits for the active language
-    function formatText(str, lang = state.lang) {
-      return escapeHTML(localizeDigits(str, lang));
-    }
-
-    // Theme Management
-    function applyTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('parsa_theme', theme);
-
-      const sunIcon = document.getElementById('icon-sun');
-      const moonIcon = document.getElementById('icon-moon');
-      if (theme === 'dark') {
-        sunIcon.classList.remove('hidden');
-        moonIcon.classList.add('hidden');
       } else {
-        sunIcon.classList.add('hidden');
-        moonIcon.classList.remove('hidden');
+        el.classList.toggle(token);
       }
-    }
+    } catch (e) {}
+  }
 
-    // Language Management
-    function applyLanguage(lang) {
-      state.lang = lang;
-      const dir = lang === 'fa' ? 'rtl' : 'ltr';
-      document.documentElement.setAttribute('lang', lang);
+  // Theme Management
+  function applyTheme(theme) {
+    const safeTheme = theme === 'dark' ? 'dark' : 'light';
+    state.theme = safeTheme;
+    try {
+      document.documentElement.setAttribute('data-theme', safeTheme);
+    } catch (e) {}
+    try {
+      localStorage.setItem('parsa_theme', safeTheme);
+    } catch (e) {}
+
+    const sunIcon = document.getElementById('icon-sun');
+    const moonIcon = document.getElementById('icon-moon');
+    if (sunIcon && moonIcon) {
+      safeToggleClass(sunIcon, 'hidden', safeTheme !== 'dark');
+      safeToggleClass(moonIcon, 'hidden', safeTheme === 'dark');
+    }
+  }
+
+  // Language Management
+  function applyLanguage(lang) {
+    const safeLang = lang === 'fa' ? 'fa' : 'en';
+    state.lang = safeLang;
+    const dir = safeLang === 'fa' ? 'rtl' : 'ltr';
+    try {
+      document.documentElement.setAttribute('lang', safeLang);
       document.documentElement.setAttribute('dir', dir);
-      localStorage.setItem('parsa_lang', lang);
+    } catch (e) {}
+    try {
+      localStorage.setItem('parsa_lang', safeLang);
+    } catch (e) {}
 
-      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
-      syncSectionTypewritersLanguage();
-      renderAll();
+    const langLabelEl = document.getElementById('lang-label');
+    if (langLabelEl) {
+      langLabelEl.textContent = safeLang === 'en' ? 'FA' : 'EN';
+    }
+    syncSectionTypewritersLanguage();
+    renderAll();
+  }
+
+  /* ==========================================================================
+     RENDER FUNCTIONS
+     ========================================================================== */
+  function renderNavigation() {
+    const desktopNav = document.getElementById('desktop-nav');
+    const mobileNavLinks = document.getElementById('mobile-nav-links');
+    const isEn = state.lang === 'en';
+    const logoEn = document.getElementById('brand-logo-en');
+    const logoFa = document.getElementById('brand-logo-fa');
+    if (logoEn && logoFa) {
+      safeToggleClass(logoEn, 'hidden', !isEn);
+      safeToggleClass(logoFa, 'hidden', isEn);
+    }
+    const navbarBrandEl = document.getElementById('navbar-brand-name');
+    if (navbarBrandEl) {
+      const brandText = isEn ? 'PARSA' : 'پارسا';
+      safeSetClass(navbarBrandEl, isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight');
+      navbarBrandEl.innerHTML = `${escapeHTML(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
     }
 
-    /* ==========================================================================
-       RENDER FUNCTIONS
-       ========================================================================== */
-    function renderNavigation() {
-      const desktopNav = document.getElementById('desktop-nav');
-      const mobileNavLinks = document.getElementById('mobile-nav-links');
-      const isEn = state.lang === 'en';
-      const logoEn = document.getElementById('brand-logo-en');
-      const logoFa = document.getElementById('brand-logo-fa');
-      if (logoEn && logoFa) {
-        logoEn.classList.toggle('hidden', !isEn);
-        logoFa.classList.toggle('hidden', isEn);
-      }
-      const navbarBrandEl = document.getElementById('navbar-brand-name');
-      if (navbarBrandEl) {
-        const brandText = isEn ? 'PARSA' : 'پارسا';
-        navbarBrandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
-        navbarBrandEl.innerHTML = `${escapeHTML(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
-      }
+    if (desktopNav) {
+      desktopNav.innerHTML = PORTFOLIO_DATA.nav.map(item => `
+          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="nav-link-item${item.active ? ' is-active' : ''} px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium flex items-center gap-1.5">
+            <span>${isEn ? item.en : item.fa}</span>
+          </a>
+        `).join('');
+    }
 
-      const navHTML = PORTFOLIO_DATA.nav.map(item => `
-        <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-1.5 ${item.active ? 'font-semibold' : ''}" style="${item.active ? 'color: var(--accent-secondary);' : ''}">
-          <span>${isEn ? item.en : item.fa}</span>
-        </a>
-      `).join('');
-
-      desktopNav.innerHTML = navHTML;
+    if (mobileNavLinks) {
       mobileNavLinks.innerHTML = PORTFOLIO_DATA.nav.map(item => `
-        <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5" style="${item.active ? 'border-color: var(--accent-secondary);' : ''}">
-          <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${localizeDigits(item.num)}</span>
-          <span>${isEn ? item.en : item.fa}</span>
-        </a>
-      `).join('');
+          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 hover:border-[#A88B62]" style="${item.active ? 'border-color: var(--accent-secondary); background-color: rgba(168, 139, 98, 0.12); color: var(--accent-secondary);' : ''}">
+            <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${localizeDigits(item.num)}</span>
+            <span>${isEn ? item.en : item.fa}</span>
+          </a>
+        `).join('');
+    }
 
-      // Auto-close mobile drawer on click
-      document.querySelectorAll('.mobile-nav-item').forEach(link => {
-        link.addEventListener('click', () => {
-          setMobileMenuState(false);
-        });
+    // Auto-close mobile drawer on click
+    document.querySelectorAll('.mobile-nav-item').forEach(link => {
+      link.addEventListener('click', () => {
+        setMobileMenuState(false);
       });
-    }
+    });
+  }
 
-    function setMobileMenuState(isOpen) {
-      const nav = document.getElementById('mobile-nav');
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const iconMenu = document.getElementById('icon-menu');
-      const iconClose = document.getElementById('icon-close');
+  function setMobileMenuState(isOpen) {
+    const nav = document.getElementById('mobile-nav');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
 
-      nav.classList.toggle('hidden', !isOpen);
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      iconMenu.classList.toggle('hidden', isOpen);
-      iconClose.classList.toggle('hidden', !isOpen);
-    }
+    nav.classList.toggle('hidden', !isOpen);
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    iconMenu.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  }
 
-    function renderAbout() {
-      const t = PORTFOLIO_DATA.ui[state.lang];
-      const setTextIfExists = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = localizeDigits(value ?? '');
-      };
+  function renderAbout() {
+    const t = PORTFOLIO_DATA.ui[state.lang];
+    const setTextIfExists = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = localizeDigits(value ?? '');
+    };
 
-      setTextIfExists('breadcrumb-home-text', t.aboutBreadcrumbHome);
-      setTextIfExists('breadcrumb-current', t.aboutBreadcrumbCurrent);
-      setTextIfExists('about-hero-title', t.aboutHeroTitle);
-      setTextIfExists('about-hero-stack-line', t.aboutHeroStackLine);
-      setTextIfExists('about-hero-subtitle', t.aboutHeroSubtitle);
+    setTextIfExists('breadcrumb-home-text', t.aboutBreadcrumbHome);
+    setTextIfExists('breadcrumb-current', t.aboutBreadcrumbCurrent);
+    setTextIfExists('about-hero-title', t.aboutHeroTitle);
+    setTextIfExists('about-hero-stack-line', t.aboutHeroStackLine);
+    setTextIfExists('about-hero-subtitle', t.aboutHeroSubtitle);
 
-      const heroMetricsEl = document.getElementById('about-hero-metrics');
-      if (heroMetricsEl && Array.isArray(t.aboutHeroMetrics)) {
-        heroMetricsEl.innerHTML = t.aboutHeroMetrics
-          .map(metric => `
+    const heroMetricsEl = document.getElementById('about-hero-metrics');
+    if (heroMetricsEl && Array.isArray(t.aboutHeroMetrics)) {
+      heroMetricsEl.innerHTML = t.aboutHeroMetrics
+              .map(metric => `
             <div class="surface-card p-4">
               <div class="font-mono-tech text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-secondary);"><span dir="ltr" style="unicode-bidi: isolate;">${escapeHTML(String(metric.value ?? ''))}</span></div>
               <div class="text-xs" style="color: var(--text-secondary);">${formatText(metric.label)}</div>
             </div>
           `)
-          .join('');
-      }
+              .join('');
+    }
 
-      // Render CAR Summary above Engineering Philosophy & Background
-      setTextIfExists('about-car-kicker', t.aboutCarKicker);
-      setTextIfExists('about-car-heading', t.aboutCarHeading);
-      setTextIfExists('about-car-badge', t.aboutCarBadge);
+    // Render CAR Summary above Engineering Philosophy & Background
+    setTextIfExists('about-car-kicker', t.aboutCarKicker);
+    setTextIfExists('about-car-heading', t.aboutCarHeading);
+    setTextIfExists('about-car-badge', t.aboutCarBadge);
 
-      const carGridEl = document.getElementById('about-car-grid');
-      if (carGridEl && Array.isArray(t.aboutCarItems)) {
-        carGridEl.innerHTML = t.aboutCarItems
-          .map(item => `
+    const carGridEl = document.getElementById('about-car-grid');
+    if (carGridEl && Array.isArray(t.aboutCarItems)) {
+      carGridEl.innerHTML = t.aboutCarItems
+              .map(item => `
             <div class="principle-card flex flex-col justify-between">
               <div>
                 <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">${formatText(item.tag)}</span>
@@ -1476,20 +1552,20 @@
               </div>
             </div>
           `)
-          .join('');
-      }
+              .join('');
+    }
 
-      setTextIfExists('about-heading', t.aboutHeading);
-      const aboutParagraphsEl = document.getElementById('about-paragraphs');
-      if (aboutParagraphsEl) {
-        aboutParagraphsEl.innerHTML = t.aboutParagraphs
-          .map((item, idx) => {
-            const isFullWidth = idx === 0 || idx === t.aboutParagraphs.length - 1;
-            const spanClass = isFullWidth ? 'md:col-span-2' : '';
-            const cardHighlight = idx === t.aboutParagraphs.length - 1
-              ? 'border-color: var(--accent-secondary); background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));'
-              : '';
-            return `
+    setTextIfExists('about-heading', t.aboutHeading);
+    const aboutParagraphsEl = document.getElementById('about-paragraphs');
+    if (aboutParagraphsEl) {
+      aboutParagraphsEl.innerHTML = t.aboutParagraphs
+              .map((item, idx) => {
+                const isFullWidth = idx === 0 || idx === t.aboutParagraphs.length - 1;
+                const spanClass = isFullWidth ? 'md:col-span-2' : '';
+                const cardHighlight = idx === t.aboutParagraphs.length - 1
+                        ? 'border-color: var(--accent-secondary); background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));'
+                        : '';
+                return `
               <article class="surface-card p-6 sm:p-7 flex flex-col justify-between ${spanClass}" style="${cardHighlight}">
                 <div>
                   <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);">${formatText(item.kicker)}</span>
@@ -1497,18 +1573,18 @@
                 </div>
               </article>
             `;
-          })
-          .join('');
-      }
+              })
+              .join('');
+    }
 
-      setTextIfExists('about-philosophy-label', t.aboutPhilosophyLabel);
-      setTextIfExists('about-philosophy-quote', t.aboutPhilosophyQuote);
+    setTextIfExists('about-philosophy-label', t.aboutPhilosophyLabel);
+    setTextIfExists('about-philosophy-quote', t.aboutPhilosophyQuote);
 
-      setTextIfExists('about-principles-title', t.aboutPrinciplesTitle);
-      const aboutPrinciplesListEl = document.getElementById('about-principles-list');
-      if (aboutPrinciplesListEl && Array.isArray(t.aboutPrinciples)) {
-        aboutPrinciplesListEl.innerHTML = t.aboutPrinciples
-          .map(item => `
+    setTextIfExists('about-principles-title', t.aboutPrinciplesTitle);
+    const aboutPrinciplesListEl = document.getElementById('about-principles-list');
+    if (aboutPrinciplesListEl && Array.isArray(t.aboutPrinciples)) {
+      aboutPrinciplesListEl.innerHTML = t.aboutPrinciples
+              .map(item => `
             <li class="principle-card flex items-start gap-3">
               <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
               <div class="min-w-0">
@@ -1517,13 +1593,13 @@
               </div>
             </li>
           `).join('');
-      }
+    }
 
-      setTextIfExists('about-interests-title', t.aboutInterestsTitle);
-      const aboutInterestsContentEl = document.getElementById('about-interests-content');
-      if (aboutInterestsContentEl && Array.isArray(t.aboutInterests)) {
-        aboutInterestsContentEl.innerHTML = t.aboutInterests
-          .map(item => `
+    setTextIfExists('about-interests-title', t.aboutInterestsTitle);
+    const aboutInterestsContentEl = document.getElementById('about-interests-content');
+    if (aboutInterestsContentEl && Array.isArray(t.aboutInterests)) {
+      aboutInterestsContentEl.innerHTML = t.aboutInterests
+              .map(item => `
             <div class="focus-pillar-card flex items-start gap-3">
               <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
               <div class="min-w-0">
@@ -1532,17 +1608,17 @@
               </div>
             </div>
           `).join('');
-      }
+    }
 
-      // Render How I Work With Teams
-      setTextIfExists('about-teamwork-kicker', t.aboutTeamworkKicker);
-      setTextIfExists('about-teamwork-heading', t.aboutTeamworkHeading);
-      setTextIfExists('about-teamwork-badge', t.aboutTeamworkBadge);
+    // Render How I Work With Teams
+    setTextIfExists('about-teamwork-kicker', t.aboutTeamworkKicker);
+    setTextIfExists('about-teamwork-heading', t.aboutTeamworkHeading);
+    setTextIfExists('about-teamwork-badge', t.aboutTeamworkBadge);
 
-      const teamworkGridEl = document.getElementById('about-teamwork-grid');
-      if (teamworkGridEl && Array.isArray(t.aboutTeamworkItems)) {
-        teamworkGridEl.innerHTML = t.aboutTeamworkItems
-          .map((item) => `
+    const teamworkGridEl = document.getElementById('about-teamwork-grid');
+    if (teamworkGridEl && Array.isArray(t.aboutTeamworkItems)) {
+      teamworkGridEl.innerHTML = t.aboutTeamworkItems
+              .map((item) => `
             <article class="surface-card p-6 flex flex-col justify-between">
               <div class="flex items-start gap-3.5">
                 <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded shrink-0 mt-0.5" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(item.code)}</span>
@@ -1553,18 +1629,18 @@
               </div>
             </article>
           `)
-          .join('');
-      }
+              .join('');
+    }
 
-      // Render Learning Path
-      setTextIfExists('about-learning-kicker', t.aboutLearningKicker);
-      setTextIfExists('about-learning-heading', t.aboutLearningHeading);
-      setTextIfExists('about-learning-badge', t.aboutLearningBadge);
+    // Render Learning Path
+    setTextIfExists('about-learning-kicker', t.aboutLearningKicker);
+    setTextIfExists('about-learning-heading', t.aboutLearningHeading);
+    setTextIfExists('about-learning-badge', t.aboutLearningBadge);
 
-      const learningGridEl = document.getElementById('about-learning-grid');
-      if (learningGridEl && Array.isArray(t.aboutLearningTracks)) {
-        learningGridEl.innerHTML = t.aboutLearningTracks
-          .map((track) => `
+    const learningGridEl = document.getElementById('about-learning-grid');
+    if (learningGridEl && Array.isArray(t.aboutLearningTracks)) {
+      learningGridEl.innerHTML = t.aboutLearningTracks
+              .map((track) => `
             <article class="surface-card p-6 flex flex-col justify-between gap-4">
               <div>
                 <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">${formatText(track.phase)}</span>
@@ -1578,39 +1654,39 @@
               ` : ''}
             </article>
           `)
-          .join('');
-      }
+              .join('');
+    }
 
-      // Render Technical & Architectural Q&A
-      setTextIfExists('about-qa-kicker', t.aboutQaKicker);
-      setTextIfExists('about-qa-heading', t.aboutQaHeading);
-      setTextIfExists('qa-ask-kicker', t.qaAskKicker);
-      setTextIfExists('qa-ask-heading', t.qaAskHeading);
-      setTextIfExists('qa-ask-badge', t.qaAskBadge);
-      setTextIfExists('qa-ask-name-label', t.qaAskNameLabel);
-      setTextIfExists('qa-ask-topic-label', t.qaAskTopicLabel);
-      setTextIfExists('qa-ask-question-label', t.qaAskQuestionLabel);
-      setTextIfExists('qa-ask-hint', t.qaAskHint);
-      setTextIfExists('qa-ask-submit-text', t.qaAskSubmit);
+    // Render Technical & Architectural Q&A
+    setTextIfExists('about-qa-kicker', t.aboutQaKicker);
+    setTextIfExists('about-qa-heading', t.aboutQaHeading);
+    setTextIfExists('qa-ask-kicker', t.qaAskKicker);
+    setTextIfExists('qa-ask-heading', t.qaAskHeading);
+    setTextIfExists('qa-ask-badge', t.qaAskBadge);
+    setTextIfExists('qa-ask-name-label', t.qaAskNameLabel);
+    setTextIfExists('qa-ask-topic-label', t.qaAskTopicLabel);
+    setTextIfExists('qa-ask-question-label', t.qaAskQuestionLabel);
+    setTextIfExists('qa-ask-hint', t.qaAskHint);
+    setTextIfExists('qa-ask-submit-text', t.qaAskSubmit);
 
-      const nameInput = document.getElementById('qa-ask-name');
-      if (nameInput) nameInput.placeholder = t.qaAskNamePlaceholder || '';
+    const nameInput = document.getElementById('qa-ask-name');
+    if (nameInput) nameInput.placeholder = t.qaAskNamePlaceholder || '';
 
-      const topicInput = document.getElementById('qa-ask-topic');
-      if (topicInput) topicInput.placeholder = t.qaAskTopicPlaceholder || '';
+    const topicInput = document.getElementById('qa-ask-topic');
+    if (topicInput) topicInput.placeholder = t.qaAskTopicPlaceholder || '';
 
-      const questionInput = document.getElementById('qa-ask-question');
-      if (questionInput) questionInput.placeholder = t.qaAskQuestionPlaceholder || '';
+    const questionInput = document.getElementById('qa-ask-question');
+    if (questionInput) questionInput.placeholder = t.qaAskQuestionPlaceholder || '';
 
-      setTextIfExists(
-        'about-qa-count',
-        typeof t.aboutQaCount === 'function' ? t.aboutQaCount(t.aboutQaItems.length) : ''
-      );
+    setTextIfExists(
+            'about-qa-count',
+            typeof t.aboutQaCount === 'function' ? t.aboutQaCount(t.aboutQaItems.length) : ''
+    );
 
-      const qaListEl = document.getElementById('about-qa-list');
-      if (qaListEl && Array.isArray(t.aboutQaItems)) {
-        qaListEl.innerHTML = t.aboutQaItems
-          .map((qa, idx) => `
+    const qaListEl = document.getElementById('about-qa-list');
+    if (qaListEl && Array.isArray(t.aboutQaItems)) {
+      qaListEl.innerHTML = t.aboutQaItems
+              .map((qa, idx) => `
             <details class="qa-item surface-card overflow-hidden group" ${idx === 0 ? 'open' : ''}>
               <summary class="p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none">
                 <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
@@ -1628,329 +1704,333 @@
               </div>
             </details>
           `)
-          .join('');
-      }
-
-      syncQaToggleAllButton();
+              .join('');
     }
 
-    // Sync the "Expand All / Collapse All" button label and state with open <details> items
-    function syncQaToggleAllButton() {
-      const toggleBtn = document.getElementById('about-qa-toggle-all');
-      if (!toggleBtn) return;
+    syncQaToggleAllButton();
+  }
 
-      const t = PORTFOLIO_DATA.ui[state.lang];
-      const items = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'));
-      const allOpen = items.length > 0 && items.every(item => item.hasAttribute('open'));
+  // Sync the "Expand All / Collapse All" button label and state with open <details> items
+  function syncQaToggleAllButton() {
+    const toggleBtn = document.getElementById('about-qa-toggle-all');
+    if (!toggleBtn) return;
 
-      toggleBtn.textContent = allOpen ? t.aboutQaCollapseAll : t.aboutQaExpandAll;
-      toggleBtn.setAttribute('aria-pressed', String(allOpen));
-    }
+    const t = PORTFOLIO_DATA.ui[state.lang];
+    const items = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'));
+    const allOpen = items.length > 0 && items.every(item => item.hasAttribute('open'));
 
-    // Initialize click and toggle listeners for expanding/collapsing all Q&A items
-    function initQaToggleAll() {
-      const toggleBtn = document.getElementById('about-qa-toggle-all');
-      const qaListEl = document.getElementById('about-qa-list');
-      if (!toggleBtn || !qaListEl) return;
+    toggleBtn.textContent = allOpen ? t.aboutQaCollapseAll : t.aboutQaExpandAll;
+    toggleBtn.setAttribute('aria-pressed', String(allOpen));
+  }
 
-      toggleBtn.addEventListener('click', () => {
-        const items = Array.from(qaListEl.querySelectorAll('details.qa-item'));
-        if (items.length === 0) return;
+  // Initialize click and toggle listeners for expanding/collapsing all Q&A items
+  function initQaToggleAll() {
+    const toggleBtn = document.getElementById('about-qa-toggle-all');
+    const qaListEl = document.getElementById('about-qa-list');
+    if (!toggleBtn || !qaListEl) return;
 
-        const shouldOpenAll = !items.every(item => item.hasAttribute('open'));
-        items.forEach(item => {
-          if (shouldOpenAll) {
-            item.setAttribute('open', '');
-          } else {
-            item.removeAttribute('open');
-          }
-        });
-        syncQaToggleAllButton();
-      });
+    toggleBtn.addEventListener('click', () => {
+      const items = Array.from(qaListEl.querySelectorAll('details.qa-item'));
+      if (items.length === 0) return;
 
-      qaListEl.addEventListener('toggle', (e) => {
-        if (e.target && e.target.matches('details.qa-item')) {
-          syncQaToggleAllButton();
+      const shouldOpenAll = !items.every(item => item.hasAttribute('open'));
+      items.forEach(item => {
+        if (shouldOpenAll) {
+          item.setAttribute('open', '');
+        } else {
+          item.removeAttribute('open');
         }
-      }, true);
+      });
+      syncQaToggleAllButton();
+    });
+
+    qaListEl.addEventListener('toggle', (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains('qa-item')) {
+        syncQaToggleAllButton();
+      }
+    }, true);
+  }
+
+  function initQaAskForm() {
+    const form = document.getElementById('qa-ask-form');
+    const feedback = document.getElementById('qa-ask-feedback');
+    const questionInput = document.getElementById('qa-ask-question');
+    if (!form) return;
+
+    if (questionInput) {
+      questionInput.addEventListener('input', () => {
+        if (typeof questionInput.setCustomValidity === 'function') {
+          questionInput.setCustomValidity('');
+        }
+      });
     }
 
-    function initQaAskForm() {
-      const form = document.getElementById('qa-ask-form');
-      const feedback = document.getElementById('qa-ask-feedback');
-      const questionInput = document.getElementById('qa-ask-question');
-      if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = PORTFOLIO_DATA.ui[state.lang];
 
-      if (questionInput) {
-        questionInput.addEventListener('input', () => {
-          questionInput.setCustomValidity('');
-        });
-      }
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const t = PORTFOLIO_DATA.ui[state.lang];
-
-        const rawName = document.getElementById('qa-ask-name').value.trim();
-        const rawTopic = document.getElementById('qa-ask-topic').value.trim();
-        const rawQuestion = document.getElementById('qa-ask-question').value.trim();
-        if (!rawQuestion) {
-          if (questionInput) {
+      const rawName = document.getElementById('qa-ask-name').value.trim();
+      const rawTopic = document.getElementById('qa-ask-topic').value.trim();
+      const rawQuestion = document.getElementById('qa-ask-question').value.trim();
+      if (!rawQuestion) {
+        if (questionInput) {
+          if (typeof questionInput.setCustomValidity === 'function') {
             questionInput.setCustomValidity(state.lang === 'fa' ? 'لطفاً متن پرسش را وارد کنید.' : 'Please enter your question.');
             questionInput.reportValidity();
           }
-          return;
         }
+        return;
+      }
 
-        // Preserve existing open states before re-rendering the Q&A list
-        const prevOpenStates = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'))
-          .map(el => el.hasAttribute('open'));
+      // Preserve existing open states before re-rendering the Q&A list
+      const prevOpenStates = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'))
+              .map(el => el.hasAttribute('open'));
 
-        const nextIndex = PORTFOLIO_DATA.ui.en.aboutQaItems.length + 1;
-        const paddedEn = String(nextIndex).padStart(2, '0');
-        const paddedFa = localizeDigits(paddedEn, 'fa');
+      const nextIndex = PORTFOLIO_DATA.ui.en.aboutQaItems.length + 1;
+      const paddedEn = String(nextIndex).padStart(2, '0');
+      const paddedFa = localizeDigits(paddedEn, 'fa');
 
-        const displayNameEn = rawName || 'Visitor';
-        const displayNameFa = rawName || 'بازدیدکننده';
+      const displayNameEn = rawName || 'Visitor';
+      const displayNameFa = rawName || 'بازدیدکننده';
 
-        PORTFOLIO_DATA.ui.en.aboutQaItems.push({
-          num: paddedEn,
-          question: rawQuestion,
-          answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic)
-        });
-
-        PORTFOLIO_DATA.ui.fa.aboutQaItems.push({
-          num: paddedFa,
-          question: rawQuestion,
-          answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic)
-        });
-
-        renderAbout();
-
-        // Restore previous open states and open the newly added Q&A item at the bottom
-        const qaDetails = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'));
-        qaDetails.forEach((detailEl, idx) => {
-          if (idx < prevOpenStates.length) {
-            if (prevOpenStates[idx]) {
-              detailEl.setAttribute('open', '');
-            } else {
-              detailEl.removeAttribute('open');
-            }
-          } else if (idx === qaDetails.length - 1) {
-            detailEl.setAttribute('open', '');
-          }
-        });
-        syncQaToggleAllButton();
-
-        form.reset();
-        if (feedback) {
-          feedback.classList.remove('hidden');
-          feedback.style.borderColor = 'var(--accent-secondary)';
-          feedback.style.backgroundColor = 'var(--bg-primary)';
-          feedback.style.color = 'var(--text-primary)';
-          feedback.textContent = localizeDigits(t.qaAskSuccess);
-        }
+      PORTFOLIO_DATA.ui.en.aboutQaItems.push({
+        num: paddedEn,
+        question: rawQuestion,
+        answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic)
       });
-    }
 
-    function renderFooter() {
-      const t = PORTFOLIO_DATA.ui[state.lang];
-      const isEn = state.lang === 'en';
-      const year = document.getElementById('current-year')?.textContent || String(new Date().getFullYear());
+      PORTFOLIO_DATA.ui.fa.aboutQaItems.push({
+        num: paddedFa,
+        question: rawQuestion,
+        answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic)
+      });
 
-      document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
-
-      const footerBrandEl = document.getElementById('footer-brand-name');
-      if (footerBrandEl) {
-        const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
-        footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
-        footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
-      }
-
-      const footerCopyEl = document.getElementById('footer-copyright');
-      if (footerCopyEl) {
-        const faYear = localizeDigits(year, 'fa');
-        footerCopyEl.textContent = isEn
-          ? `© ${year} PARSA. All rights reserved.`
-          : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
-      }
-    }
-
-    /* ==========================================================================
-       INITIALIZATION & GLOBAL EVENT LISTENERS
-       ========================================================================== */
-    function renderAll() {
-      renderNavigation();
       renderAbout();
-      renderFooter();
-    }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-
-      // Apply initial theme & language
-      applyTheme(state.theme);
-      applyLanguage(state.lang);
-
-      // Theme & Language Toggle Listeners
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        applyTheme(state.theme === 'light' ? 'dark' : 'light');
-      });
-
-      document.getElementById('lang-toggle').addEventListener('click', () => {
-        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
-      });
-
-      // Mobile Navigation Toggle
-      const mobileNavEl = document.getElementById('mobile-nav');
-      setMobileMenuState(!mobileNavEl.classList.contains('hidden'));
-
-      document.getElementById('mobile-menu-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isCurrentlyOpen = !document.getElementById('mobile-nav').classList.contains('hidden');
-        setMobileMenuState(!isCurrentlyOpen);
-      });
-
-      // Close Mobile Navigation when clicking outside
-      document.addEventListener('click', (e) => {
-        const nav = document.getElementById('mobile-nav');
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        if (!nav.classList.contains('hidden') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
-          setMobileMenuState(false);
+      // Restore previous open states and open the newly added Q&A item at the bottom
+      const qaDetails = Array.from(document.querySelectorAll('#about-qa-list details.qa-item'));
+      qaDetails.forEach((detailEl, idx) => {
+        if (idx < prevOpenStates.length) {
+          if (prevOpenStates[idx]) {
+            detailEl.setAttribute('open', '');
+          } else {
+            detailEl.removeAttribute('open');
+          }
+        } else if (idx === qaDetails.length - 1) {
+          detailEl.setAttribute('open', '');
         }
       });
-      initQaToggleAll();
-      initQaAskForm();
-      initSectionTypewriters();
-      initCustomScrollController();
+      syncQaToggleAllButton();
+
+      form.reset();
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedback.style.borderColor = 'var(--accent-secondary)';
+        feedback.style.backgroundColor = 'var(--bg-primary)';
+        feedback.style.color = 'var(--text-primary)';
+        feedback.textContent = localizeDigits(t.qaAskSuccess);
+      }
+    });
+  }
+
+  function renderFooter() {
+    const t = PORTFOLIO_DATA.ui[state.lang];
+    const isEn = state.lang === 'en';
+    const year = document.getElementById('current-year')?.textContent || String(new Date().getFullYear());
+
+    document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
+
+    const footerBrandEl = document.getElementById('footer-brand-name');
+    if (footerBrandEl) {
+      const brandText = isEn ? 'PARSA' : (t.footerBrand || 'پارسا');
+      safeSetClass(footerBrandEl, isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm');
+      footerBrandEl.innerHTML = `${formatText(brandText)}<span style="color: var(--accent-secondary);">.</span>`;
+    }
+
+    const footerCopyEl = document.getElementById('footer-copyright');
+    if (footerCopyEl) {
+      const faYear = localizeDigits(year, 'fa');
+      footerCopyEl.textContent = isEn
+              ? `© ${year} PARSA. All rights reserved.`
+              : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
+    }
+  }
+
+  /* ==========================================================================
+     INITIALIZATION & GLOBAL EVENT LISTENERS
+     ========================================================================== */
+  function renderAll() {
+    renderNavigation();
+    renderAbout();
+    renderFooter();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Apply initial theme & language
+    applyTheme(state.theme);
+    applyLanguage(state.lang);
+
+    // Theme & Language Toggle Listeners
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'light' ? 'dark' : 'light');
     });
 
-    /* ==========================================================================
-       CUSTOM SCROLL TELEMETRY & PROGRESS CONTROLLER (rAF + PASSIVE LISTENER)
-       ========================================================================== */
-    function initCustomScrollController() {
-      const scrollTopBtn = document.getElementById('scroll-top-btn');
-      const percentLabel = document.getElementById('scroll-percent-label');
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+    });
 
-      if (!scrollTopBtn || !percentLabel) return;
+    // Mobile Navigation Toggle
+    const mobileNavEl = document.getElementById('mobile-nav');
+    setMobileMenuState(!mobileNavEl.classList.contains('hidden'));
 
-      let ticking = false;
+    document.getElementById('mobile-menu-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isCurrentlyOpen = !document.getElementById('mobile-nav').classList.contains('hidden');
+      setMobileMenuState(!isCurrentlyOpen);
+    });
 
-      function updateScrollMetrics() {
-        ticking = false;
-        const docEl = document.documentElement;
-        const scrollTop = window.scrollY || docEl.scrollTop || 0;
-        const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
-        const ratio = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollableHeight)) : 0;
-        const percentage = Math.round(ratio * 100);
+    // Close Mobile Navigation when clicking outside
+    document.addEventListener('click', (e) => {
+      const nav = document.getElementById('mobile-nav');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (!nav.classList.contains('hidden') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+        setMobileMenuState(false);
+      }
+    });
+    initQaToggleAll();
+    initQaAskForm();
+    initSectionTypewriters();
+    initCustomScrollController();
+  });
 
-        percentLabel.textContent = localizeDigits(`${percentage}%`);
+  /* ==========================================================================
+     CUSTOM SCROLL TELEMETRY & PROGRESS CONTROLLER (rAF + PASSIVE LISTENER)
+     ========================================================================== */
+  function initCustomScrollController() {
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    const percentLabel = document.getElementById('scroll-percent-label');
 
-        if (scrollTop > 320) {
-          scrollTopBtn.classList.add('is-visible');
+    if (!scrollTopBtn || !percentLabel) return;
+
+    let ticking = false;
+
+    function updateScrollMetrics() {
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      const ratio = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollableHeight)) : 0;
+      const percentage = Math.round(ratio * 100);
+
+      percentLabel.textContent = localizeDigits(`${percentage}%`);
+
+      if (scrollTop > 320) {
+        scrollTopBtn.classList.add('is-visible');
+      } else {
+        scrollTopBtn.classList.remove('is-visible');
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollMetrics);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
+    });
+
+    // Initialize metrics on load
+    updateScrollMetrics();
+  }
+
+  /* ==========================================================================
+     CONTINUOUS TYPEWRITER EFFECT FOR SECTION HEADERS
+     ========================================================================== */
+  const typewriterControllers = [];
+
+  function getTypewriterTargetText(el) {
+    const lang = state.lang || document.documentElement.getAttribute('lang') || 'en';
+    if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) {
+      return el.getAttribute('data-typewriter-fa');
+    }
+    if (lang === 'en' && el.hasAttribute('data-typewriter-en')) {
+      return el.getAttribute('data-typewriter-en');
+    }
+    return el.getAttribute('data-typewriter') || '';
+  }
+
+  function syncSectionTypewritersLanguage() {
+    typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
+  }
+
+  function initSectionTypewriters() {
+    const elements = document.querySelectorAll('[data-typewriter]');
+    elements.forEach((el, index) => {
+      el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
+      const textSpan = el.querySelector('.tw-text');
+
+      let fullText = getTypewriterTargetText(el);
+      let charIndex = 0;
+      let isDeleting = false;
+      let timerId = null;
+
+      function scheduleNext(fn, delay) {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+        }
+        timerId = setTimeout(fn, delay);
+      }
+
+      function tick() {
+        if (!isDeleting) {
+          charIndex = Math.min(charIndex + 1, fullText.length);
+          textSpan.textContent = fullText.slice(0, charIndex);
+
+          if (charIndex === fullText.length) {
+            isDeleting = true;
+            scheduleNext(tick, 3500);
+            return;
+          }
+          scheduleNext(tick, 75);
         } else {
-          scrollTopBtn.classList.remove('is-visible');
-        }
-      }
+          charIndex = Math.max(charIndex - 1, 0);
+          textSpan.textContent = fullText.slice(0, charIndex);
 
-      function onScroll() {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateScrollMetrics);
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-
-      scrollTopBtn.addEventListener('click', () => {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReduced ? 'auto' : 'smooth'
-        });
-      });
-
-      // Initialize metrics on load
-      updateScrollMetrics();
-    }
-
-    /* ==========================================================================
-       CONTINUOUS TYPEWRITER EFFECT FOR SECTION HEADERS
-       ========================================================================== */
-    const typewriterControllers = [];
-
-    function getTypewriterTargetText(el) {
-      const lang = state.lang || document.documentElement.getAttribute('lang') || 'en';
-      if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) {
-        return el.getAttribute('data-typewriter-fa');
-      }
-      if (lang === 'en' && el.hasAttribute('data-typewriter-en')) {
-        return el.getAttribute('data-typewriter-en');
-      }
-      return el.getAttribute('data-typewriter') || '';
-    }
-
-    function syncSectionTypewritersLanguage() {
-      typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
-    }
-
-    function initSectionTypewriters() {
-      const elements = document.querySelectorAll('[data-typewriter]');
-      elements.forEach((el, index) => {
-        el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
-        const textSpan = el.querySelector('.tw-text');
-
-        let fullText = getTypewriterTargetText(el);
-        let charIndex = 0;
-        let isDeleting = false;
-        let timerId = null;
-
-        function scheduleNext(fn, delay) {
-          if (timerId !== null) {
-            clearTimeout(timerId);
+          if (charIndex === 0) {
+            isDeleting = false;
+            scheduleNext(tick, 600);
+            return;
           }
-          timerId = setTimeout(fn, delay);
+          scheduleNext(tick, 40);
         }
+      }
 
-        function tick() {
-          if (!isDeleting) {
-            charIndex = Math.min(charIndex + 1, fullText.length);
-            textSpan.textContent = fullText.slice(0, charIndex);
+      function resetForCurrentLanguage() {
+        fullText = getTypewriterTargetText(el);
+        charIndex = 0;
+        isDeleting = false;
+        textSpan.textContent = '';
+        scheduleNext(tick, 120);
+      }
 
-            if (charIndex === fullText.length) {
-              isDeleting = true;
-              scheduleNext(tick, 3500);
-              return;
-            }
-            scheduleNext(tick, 75);
-          } else {
-            charIndex = Math.max(charIndex - 1, 0);
-            textSpan.textContent = fullText.slice(0, charIndex);
+      typewriterControllers.push({ resetForCurrentLanguage });
 
-            if (charIndex === 0) {
-              isDeleting = false;
-              scheduleNext(tick, 600);
-              return;
-            }
-            scheduleNext(tick, 40);
-          }
-        }
-
-        function resetForCurrentLanguage() {
-          fullText = getTypewriterTargetText(el);
-          charIndex = 0;
-          isDeleting = false;
-          textSpan.textContent = '';
-          scheduleNext(tick, 120);
-        }
-
-        typewriterControllers.push({ resetForCurrentLanguage });
-
-        const initialDelay = index * 220;
-        scheduleNext(tick, initialDelay);
-      });
-    }
-  </script>
+      const initialDelay = index * 220;
+      scheduleNext(tick, initialDelay);
+    });
+  }
+</script>
 </body>
 </html>
