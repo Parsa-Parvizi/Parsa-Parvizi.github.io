@@ -480,6 +480,26 @@
       box-shadow: 0 6px 18px -4px rgba(38, 62, 84, 0.35);
     }
 
+    /* Brand Mark & Wordmark: adaptive stroke for light/dark theme */
+    .brand-mark-stroke {
+      stroke: #0B0D10;
+    }
+    [data-theme="dark"] .brand-mark-stroke {
+      stroke: #F7F6F2;
+    }
+    .brand-mark-dot {
+      fill: #C29B61;
+    }
+    
+    /* EN: wordmark only · FA: P mark + Persian name */
+    html[lang="en"] #brand-logo,
+    html[lang="en"] #navbar-brand-name {
+      display: none;
+    }
+    html[lang="fa"] #brand-wordmark-en {
+      display: none;
+    }
+
     /* Brand-Specific Hover Styles for Network & Profile Cards */
     .social-card {
       position: relative;
@@ -1477,14 +1497,43 @@
           <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
         </svg> -->
         <!-- Brand Mark: P (shared for EN & FA, theme-adaptive) -->
-        <svg id="brand-logo" width="28" height="28" viewBox="-15.5 -14 114 114" fill="none"
+        <!-- English Wordmark: PARSA (theme-adaptive, EN only) -->
+        <svg id="brand-wordmark-en" viewBox="130 18 441 112" width="110" height="28"
              xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
-             class="shrink-0 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
-          <g class="brand-mark-stroke" fill="none" stroke-width="4" stroke-linejoin="miter">
-            <path d="M 7 0 L 22 0 L 22 96 L 4 96" stroke-linecap="square" />
-            <path d="M 30 0 C 67 0, 67 54, 30 54" stroke-linecap="round" />
+             class="h-7 sm:h-8 w-auto shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-[1.03]"
+             role="img" aria-label="PARSA">
+          <g class="brand-mark-stroke" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="miter">
+            <!-- P -->
+            <g transform="translate(130, 30)">
+              <path d="M 7 0 L 22 0 L 22 96 L 4 96" stroke-linecap="square" />
+              <path d="M 30 0 C 67 0, 67 54, 30 54" />
+            </g>
+            <!-- A -->
+            <g transform="translate(219, 30)" stroke-linecap="butt">
+              <path d="M 8 96 L 38 0" />
+              <path d="M 45 0 L 75 96" />
+              <path d="M 29.3 68 L 53.8 68" />
+            </g>
+            <!-- R -->
+            <g transform="translate(323, 30)">
+              <path d="M 8 96 L 8 0" stroke-linecap="square" />
+              <path d="M 20 0 C 57 0, 57 54, 20 54" />
+              <path d="M 38 54 L 62 96" stroke-linecap="butt" />
+            </g>
+            <!-- S -->
+            <g transform="translate(406, 30)">
+              <path transform="translate(44, 0) scale(-1, 1)" d="M 0 0 C 37 0, 37 54, 0 54" />
+              <path transform="translate(30, 42)" d="M 0 0 C 37 0, 37 54, 0 54" />
+            </g>
+            <!-- A -->
+            <g transform="translate(492, 30)" stroke-linecap="butt">
+              <path d="M 8 96 L 38 0" />
+              <path d="M 45 0 L 75 96" />
+              <path d="M 29.3 68 L 53.8 68" />
+            </g>
           </g>
-          <circle class="brand-mark-dot" cx="73" cy="-2" r="8" />
+          <!-- Signature Amber Dot -->
+          <circle class="brand-mark-dot" cx="203" cy="28" r="8" />
         </svg>
         <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
           PARSA<span style="color: var(--accent-secondary);">.</span>
