@@ -424,28 +424,10 @@
       background-color: var(--bg-surface);
     }
 
-    .nav-link-item {
-      border: 1px solid transparent;
-      color: var(--text-primary);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-link-item:hover {
-      background-color: var(--bg-surface);
-      border-color: var(--accent-secondary);
-      color: var(--text-primary);
-    }
-
-    .nav-link-item.is-active {
-      background-color: rgba(168, 139, 98, 0.12);
-      border-color: var(--accent-secondary);
+    .nav-active-pill {
+      background-color: rgba(168, 139, 98, 0.14);
       color: var(--accent-secondary);
-      font-weight: 600;
-    }
-
-    .nav-link-item.is-active:hover {
-      background-color: rgba(168, 139, 98, 0.2);
-      border-color: var(--accent-secondary);
+      border: 1px solid rgba(168, 139, 98, 0.32);
     }
 
     .tech-badge {
@@ -1505,7 +1487,7 @@
 
     if (desktopNav) {
       desktopNav.innerHTML = PORTFOLIO_DATA.nav.map(item => `
-          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="nav-link-item${item.active ? ' is-active' : ''} px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium flex items-center gap-1.5">
+          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 ${item.active ? 'nav-active-pill font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
             <span>${isEn ? item.en : item.fa}</span>
           </a>
         `).join('');
@@ -1513,7 +1495,7 @@
 
     if (mobileNavLinks) {
       mobileNavLinks.innerHTML = PORTFOLIO_DATA.nav.map(item => `
-          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 hover:border-[#A88B62]" style="${item.active ? 'border-color: var(--accent-secondary); background-color: rgba(168, 139, 98, 0.12); color: var(--accent-secondary);' : ''}">
+          <a href="${item.href}" ${item.active ? 'aria-current="page"' : ''} class="mobile-nav-item p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 ${item.active ? 'nav-active-pill' : ''}">
             <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${localizeDigits(item.num)}</span>
             <span>${isEn ? item.en : item.fa}</span>
           </a>
