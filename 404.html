@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#171A1F" />
 
   <!-- Icons -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15.5 -14 114 114'%3E%3Cstyle%3E.m%7Bstroke:%23171A1F%7D@media (prefers-color-scheme:dark)%7B.m%7Bstroke:%23F7F6F2%7D%7D%3C/style%3E%3Cg class='m' fill='none' stroke-width='4'%3E%3Cpath d='M7 0L22 0L22 96L4 96' stroke-linecap='square'/%3E%3Cpath d='M30 0C67 0,67 54,30 54' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='73' cy='-2' r='8' fill='%23C29B61'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
 
   <!-- Prevent Theme & Language FOUC (Synced with index.html localStorage keys) -->
@@ -319,6 +319,14 @@
         animation: none !important;
       }
     }
+
+    /* Brand Mark & Wordmark: theme-adaptive (EN: wordmark · FA: P mark + name) */
+    .brand-mark-stroke { stroke: #0B0D10; }
+    [data-theme="dark"] .brand-mark-stroke { stroke: #F7F6F2; }
+    .brand-mark-dot { fill: #C29B61; }
+    html[lang="en"] #brand-logo,
+    html[lang="en"] #navbar-brand-name { display: none !important; }
+    html[lang="fa"] #brand-wordmark-en { display: none !important; }
   </style>
 </head>
 <body class="selection:bg-[#A88B62]/25">
@@ -331,19 +339,47 @@
       
       <!-- Brand Logo: PARSA. -->
       <a href="/" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
-        <!-- English Geometric Brand Mark -->
-        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
-          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
-          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        <!-- Brand Mark: P (FA only, appears on the right in RTL) -->
+        <svg id="brand-logo" width="28" height="28" viewBox="-15.5 -14 114 114" fill="none"
+             xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
+             class="shrink-0 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+          <g class="brand-mark-stroke" fill="none" stroke-width="4" stroke-linejoin="miter">
+            <path d="M 7 0 L 22 0 L 22 96 L 4 96" stroke-linecap="square" />
+            <path d="M 30 0 C 67 0, 67 54, 30 54" stroke-linecap="round" />
+          </g>
+          <circle class="brand-mark-dot" cx="73" cy="-2" r="8" />
         </svg>
-        <!-- Persian Brand Mark -->
-        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
-          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
-          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
-          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        <!-- English Wordmark: PARSA (EN only) -->
+        <svg id="brand-wordmark-en" viewBox="130 18 441 112" width="110" height="28"
+             xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
+             class="h-7 sm:h-8 w-auto shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-[1.03]"
+             role="img" aria-label="PARSA">
+          <g class="brand-mark-stroke" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="miter">
+            <g transform="translate(130, 30)">
+              <path d="M 7 0 L 22 0 L 22 96 L 4 96" stroke-linecap="square" />
+              <path d="M 30 0 C 67 0, 67 54, 30 54" />
+            </g>
+            <g transform="translate(219, 30)" stroke-linecap="butt">
+              <path d="M 8 96 L 38 0" />
+              <path d="M 45 0 L 75 96" />
+              <path d="M 29.3 68 L 53.8 68" />
+            </g>
+            <g transform="translate(323, 30)">
+              <path d="M 8 96 L 8 0" stroke-linecap="square" />
+              <path d="M 20 0 C 57 0, 57 54, 20 54" />
+              <path d="M 38 54 L 62 96" stroke-linecap="butt" />
+            </g>
+            <g transform="translate(406, 30)">
+              <path transform="translate(44, 0) scale(-1, 1)" d="M 0 0 C 37 0, 37 54, 0 54" />
+              <path transform="translate(30, 42)" d="M 0 0 C 37 0, 37 54, 0 54" />
+            </g>
+            <g transform="translate(492, 30)" stroke-linecap="butt">
+              <path d="M 8 96 L 38 0" />
+              <path d="M 45 0 L 75 96" />
+              <path d="M 29.3 68 L 53.8 68" />
+            </g>
+          </g>
+          <circle class="brand-mark-dot" cx="203" cy="28" r="8" />
         </svg>
         <span id="navbar-brand-name" class="font-mono-tech font-bold text-xl tracking-tight">
           PARSA<span style="color: var(--accent-secondary);">.</span>
@@ -637,9 +673,6 @@
       const t = PAGE_404_DATA.ui[state.lang];
       const year = String(new Date().getFullYear());
 
-      // Brand Logos
-      document.getElementById('brand-logo-en').classList.toggle('hidden', !isEn);
-      document.getElementById('brand-logo-fa').classList.toggle('hidden', isEn);
 
       const navbarBrandEl = document.getElementById('navbar-brand-name');
       navbarBrandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
