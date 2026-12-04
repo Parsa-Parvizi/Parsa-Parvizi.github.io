@@ -554,6 +554,17 @@
       color: #FFFFFF !important;
     }
 
+    /* Brand Mark: adaptive stroke for light/dark theme */
+    .brand-mark-stroke {
+      stroke: #0F1115;
+    }
+    [data-theme="dark"] .brand-mark-stroke {
+      stroke: #F7F6F2;
+    }
+    .brand-mark-dot {
+      fill: #C29B61;
+    }
+
     /* Goodreads Brand Hover (#553B08 / Warm Amber-Brown) */
     .social-card--goodreads:hover {
       border-color: #7A5828 !important;
@@ -1452,18 +1463,28 @@
       <!-- Custom Brand Logo: PARSA. -->
       <a href="#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
         <!-- English Geometric Brand Mark -->
-        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+        <!-- <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
           <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
           <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
           <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
         </svg>
         <!-- Persian Brand Mark (Inspired by letter "پ") -->
-        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+        <!-- <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
           <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
           <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
           <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
           <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
           <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg> -->
+        <!-- Brand Mark: P (shared for EN & FA, theme-adaptive) -->
+        <svg id="brand-logo" width="28" height="28" viewBox="-15.5 -14 114 114" fill="none"
+             xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
+             class="shrink-0 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+          <g class="brand-mark-stroke" fill="none" stroke-width="4" stroke-linejoin="miter">
+            <path d="M 7 0 L 22 0 L 22 96 L 4 96" stroke-linecap="square" />
+            <path d="M 30 0 C 67 0, 67 54, 30 54" stroke-linecap="round" />
+          </g>
+          <circle class="brand-mark-dot" cx="73" cy="-2" r="8" />
         </svg>
         <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
           PARSA<span style="color: var(--accent-secondary);">.</span>
@@ -3186,12 +3207,12 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       const desktopNav = document.getElementById('desktop-nav');
       const mobileNavLinks = document.getElementById('mobile-nav-links');
       const isEn = state.lang === 'en';
-      const logoEn = document.getElementById('brand-logo-en');
-      const logoFa = document.getElementById('brand-logo-fa');
-      if (logoEn && logoFa) {
-        logoEn.classList.toggle('hidden', !isEn);
-        logoFa.classList.toggle('hidden', isEn);
-      }
+      // const logoEn = document.getElementById('brand-logo-en');
+      // const logoFa = document.getElementById('brand-logo-fa');
+      // if (logoEn && logoFa) {
+      //   logoEn.classList.toggle('hidden', !isEn);
+      //   logoFa.classList.toggle('hidden', isEn);
+      // }
       const navbarBrandEl = document.getElementById('navbar-brand-name');
       if (navbarBrandEl) {
         const brandText = isEn ? 'PARSA' : 'پارسا';
