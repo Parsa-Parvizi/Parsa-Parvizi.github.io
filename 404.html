@@ -327,6 +327,13 @@
     html[lang="en"] #brand-logo,
     html[lang="en"] #navbar-brand-name { display: none !important; }
     html[lang="fa"] #brand-wordmark-en { display: none !important; }
+  /* 404 code in Persian: Persian digits, RTL, right-aligned */
+    .font-fa-code {
+      font-family: var(--font-fa) !important;
+      direction: rtl;
+      text-align: right;
+      letter-spacing: 0;
+    }
   </style>
 </head>
 <body class="selection:bg-[#A88B62]/25">
@@ -461,7 +468,7 @@
             <span class="typewriter-cursor" aria-hidden="true"></span>
           </div>
 
-          <h1 class="font-mono-tech text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none mb-4">
+          <h1 id="err-code" class="font-mono-tech text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none mb-4">
             404<span style="color: var(--accent-secondary);">.</span>
           </h1>
 
@@ -686,6 +693,10 @@
       `).join('');
 
       // Main 404 Copy
+      const codeEl = document.getElementById('err-code');
+      codeEl.className = (isEn ? 'font-mono-tech' : 'font-fa-code') + ' text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none mb-4';
+      codeEl.innerHTML = `${isEn ? '404' : '۴۰۴'}<span style="color: var(--accent-secondary);">.</span>`;
+
       const kickerEl = document.getElementById('err-kicker');
       kickerEl.textContent = t.kicker;
       kickerEl.className = isEn ? 'font-mono-tech' : 'section-index-fa';
