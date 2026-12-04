@@ -284,6 +284,23 @@
       letter-spacing: 0;
     }
 
+    /* EN: wordmark only */
+    html[lang="en"] #brand-logo,
+    html[lang="en"] #navbar-brand-name {
+      display: none !important;
+    }
+    
+    /* FA: P mark only */
+    html[lang="fa"] #brand-wordmark-en {
+      display: none !important;
+    }
+    
+    /* Old logos (if still in HTML) */
+    #brand-logo-en,
+    #brand-logo-fa {
+      display: none !important;
+    }
+
     /* Modular Secondary Cards: Education, Languages & Personal Pursuits */
     .meta-bento-card {
       position: relative;
