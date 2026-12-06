@@ -217,6 +217,10 @@
 
     html[lang="fa"] #about-car-section,
     html[lang="fa"] #about-car-grid,
+    html[lang="fa"] #about-profile-section,
+    html[lang="fa"] #about-profile-section .meta-bento-card,
+    html[lang="fa"] #about-profile-section .meta-bento-header,
+    html[lang="fa"] #about-profile-section .meta-bento-label,
     html[lang="fa"] #about-teamwork-section,
     html[lang="fa"] #about-teamwork-grid,
     html[lang="fa"] #about-learning-section,
@@ -872,69 +876,69 @@
               </div>
             </div>
           </div>
+
+          <!-- Profile Snapshot: Education / Languages / Personal Pursuits -->
+          <div id="about-profile-section" class="pt-10 mt-6 hairline-t">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+              <div>
+                <span id="about-profile-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">BACKGROUND // PERSONAL</span>
+                <h2 id="about-profile-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+              </div>
+              <span id="about-profile-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- Education -->
+              <div class="lg:col-span-4 meta-bento-card">
+                <div>
+                  <div class="meta-bento-header">
+                    <h3 id="about-edu-title" class="meta-bento-label"></h3>
+                    <span class="meta-bento-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="about-edu-content" class="space-y-1.5 text-sm"></div>
+                </div>
+              </div>
+
+              <!-- Languages -->
+              <div class="lg:col-span-4 meta-bento-card">
+                <div>
+                  <div class="meta-bento-header">
+                    <h3 id="about-languages-title" class="meta-bento-label"></h3>
+                    <span class="meta-bento-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="about-languages-content" class="space-y-2 text-xs sm:text-sm"></div>
+                </div>
+              </div>
+
+              <!-- Personal Pursuits -->
+              <div class="md:col-span-2 lg:col-span-4 meta-bento-card">
+                <div>
+                  <div class="meta-bento-header">
+                    <h3 id="about-hobbies-title" class="meta-bento-label"></h3>
+                    <span class="meta-bento-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div id="about-hobbies-content" class="flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
-
-        <!-- Profile Snapshot: Education / Languages / Personal Pursuits -->
-        <div id="about-profile-section" class="pt-10 mt-6 hairline-t">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-            <div>
-              <span id="about-profile-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">BACKGROUND // PERSONAL</span>
-              <h2 id="about-profile-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-            </div>
-            <span id="about-profile-badge" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
-            <!-- Education -->
-            <div class="lg:col-span-4 meta-bento-card">
-              <div>
-                <div class="meta-bento-header">
-                  <h3 id="about-edu-title" class="meta-bento-label"></h3>
-                  <span class="meta-bento-icon" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div id="about-edu-content" class="space-y-1.5 text-sm"></div>
-              </div>
-            </div>
-
-            <!-- Languages -->
-            <div class="lg:col-span-4 meta-bento-card">
-              <div>
-                <div class="meta-bento-header">
-                  <h3 id="about-languages-title" class="meta-bento-label"></h3>
-                  <span class="meta-bento-icon" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <line x1="2" y1="12" x2="22" y2="12"></line>
-                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div id="about-languages-content" class="space-y-2 text-xs sm:text-sm"></div>
-              </div>
-            </div>
-
-            <!-- Personal Pursuits -->
-            <div class="md:col-span-2 lg:col-span-4 meta-bento-card">
-              <div>
-                <div class="meta-bento-header">
-                  <h3 id="about-hobbies-title" class="meta-bento-label"></h3>
-                  <span class="meta-bento-icon" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 20h9"></path>
-                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div id="about-hobbies-content" class="flex flex-wrap gap-2"></div>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- How I Work With Teams Section -->
         <div id="about-teamwork-section" class="pt-10 mt-6 hairline-t">
@@ -995,6 +999,11 @@
                   <label for="qa-ask-topic" id="qa-ask-topic-label" class="block text-xs font-medium mb-1.5"></label>
                   <input type="text" id="qa-ask-topic" name="topic" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
                 </div>
+              </div>
+
+              <div>
+                <label for="qa-ask-phone" id="qa-ask-phone-label" class="block text-xs font-medium mb-1.5"></label>
+                <input type="tel" id="qa-ask-phone" name="phone" class="qa-ask-input w-full px-3.5 py-2.5 text-sm" />
               </div>
 
               <div>
@@ -1283,12 +1292,14 @@
         qaAskNamePlaceholder: 'e.g. Alex / Senior Developer',
         qaAskTopicLabel: 'Topic / Domain',
         qaAskTopicPlaceholder: 'e.g. Django Performance, System Design, Security',
+        qaAskPhoneLabel: 'Phone Number (Optional)',
+        qaAskPhonePlaceholder: 'e.g. +98 912 000 0000',
         qaAskQuestionLabel: 'Your Question',
         qaAskQuestionPlaceholder: 'Write your question about backend architecture, databases, security, or engineering workflow...',
         qaAskHint: 'Your question will be added to the Q&A thread below and prepared for response.',
         qaAskSubmit: 'Submit Question',
         qaAskSuccess: 'Your question has been added to the list above. Thank you for reaching out!',
-        qaAskPendingReply: (name, topic) => `Submitted by ${name}${topic ? ` · Topic: ${topic}` : ''} — Queued for Parsa’s detailed engineering response.`,
+        qaAskPendingReply: (name, topic, phone) => `Submitted by ${name}${topic ? ` · Topic: ${topic}` : ''}${phone ? ` · Phone: ${phone}` : ''} — Queued for Parsa’s detailed engineering response.`,
         footerTagline: 'Software Engineer · Backend & Architecture'
       },
       fa: {
@@ -1502,12 +1513,14 @@
         qaAskNamePlaceholder: 'مثلاً: علی / توسعه‌دهنده بک‌اند',
         qaAskTopicLabel: 'موضوع یا حوزه سوال',
         qaAskTopicPlaceholder: 'مثلاً: معماری سیستم، بهینه‌سازی Django، امنیت API',
+        qaAskPhoneLabel: 'شماره تلفن (اختیاری)',
+        qaAskPhonePlaceholder: 'مثلاً: ۰۹۱۲۰۰۰۰۰۰۰',
         qaAskQuestionLabel: 'متن پرسش شما',
         qaAskQuestionPlaceholder: 'سوال خود را درباره معماری نرم‌افزار، پایگاه داده، امنیت یا مسیر مهندسی بنویسید...',
         qaAskHint: 'پرسش شما بلافاصله در لیست پرسش و پاسخ بالا ثبت می‌شود.',
         qaAskSubmit: 'ثبت پرسش',
         qaAskSuccess: 'پرسش شما با موفقیت به لیست بالا اضافه شد. سپاس از مشارکت شما!',
-        qaAskPendingReply: (name, topic) => `ثبت‌شده توسط ${name}${topic ? ` · موضوع: ${topic}` : ''} — در صف پاسخ‌گویی فنی پارسا قرار گرفت.`,
+        qaAskPendingReply: (name, topic, phone) => `ثبت‌شده توسط ${name}${topic ? ` · موضوع: ${topic}` : ''}${phone ? ` · تلفن: ${phone}` : ''} — در صف پاسخ‌گویی فنی پارسا قرار گرفت.`,
         footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
         footerBrand: 'پارسا',
         footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
@@ -1860,6 +1873,7 @@
     setTextIfExists('qa-ask-badge', t.qaAskBadge);
     setTextIfExists('qa-ask-name-label', t.qaAskNameLabel);
     setTextIfExists('qa-ask-topic-label', t.qaAskTopicLabel);
+    setTextIfExists('qa-ask-phone-label', t.qaAskPhoneLabel);
     setTextIfExists('qa-ask-question-label', t.qaAskQuestionLabel);
     setTextIfExists('qa-ask-hint', t.qaAskHint);
     setTextIfExists('qa-ask-submit-text', t.qaAskSubmit);
@@ -1869,6 +1883,9 @@
 
     const topicInput = document.getElementById('qa-ask-topic');
     if (topicInput) topicInput.placeholder = t.qaAskTopicPlaceholder || '';
+
+    const phoneInput = document.getElementById('qa-ask-phone');
+    if (phoneInput) phoneInput.placeholder = localizeDigits(t.qaAskPhonePlaceholder || '');
 
     const questionInput = document.getElementById('qa-ask-question');
     if (questionInput) questionInput.placeholder = t.qaAskQuestionPlaceholder || '';
@@ -1966,6 +1983,7 @@
 
       const rawName = document.getElementById('qa-ask-name').value.trim();
       const rawTopic = document.getElementById('qa-ask-topic').value.trim();
+      const rawPhone = document.getElementById('qa-ask-phone')?.value.trim() || '';
       const rawQuestion = document.getElementById('qa-ask-question').value.trim();
       if (!rawQuestion) {
         if (questionInput) {
@@ -1991,13 +2009,13 @@
       PORTFOLIO_DATA.ui.en.aboutQaItems.push({
         num: paddedEn,
         question: rawQuestion,
-        answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic)
+        answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic, rawPhone)
       });
 
       PORTFOLIO_DATA.ui.fa.aboutQaItems.push({
         num: paddedFa,
         question: rawQuestion,
-        answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic)
+        answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic, rawPhone)
       });
 
       renderAbout();
