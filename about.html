@@ -193,24 +193,7 @@
     }
 
     html[lang="fa"] #about-principles-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    html[lang="fa"] #about-principles-list li {
-      font-size: 0.975rem;
-      line-height: 1.85;
-    }
-
-    html[lang="fa"] #about-interests-title,
-    html[lang="fa"] #about-interests-content {
-      direction: rtl;
-      text-align: right;
-    }
-
-    html[lang="fa"] #about-interests-title {
-      font-size: 1.25rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -823,38 +806,73 @@
           <div id="about-car-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
         </div>
 
-        <div class="mb-12 pt-2">
-          <span class="section-index mb-3 inline-block" data-typewriter="CORE MINDSET AND HISTORY" data-typewriter-en="CORE MINDSET AND HISTORY" data-typewriter-fa="ذهنیت محوری و پیشینه">CORE MINDSET AND HISTORY</span>
-          <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-        </div>
-
-        <!-- Narrative Block -->
-        <div class="space-y-8">
-          <div id="about-paragraphs" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
-
-          <!-- Full-Width Professional Philosophy Banner -->
-          <div id="about-philosophy-banner" class="surface-card p-6 sm:p-8 hairline-inline-start">
-            <span id="about-philosophy-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);"></span>
-            <blockquote id="about-philosophy-quote" class="text-base sm:text-xl font-semibold leading-relaxed" style="color: var(--text-primary);"></blockquote>
+        <!-- Dedicated Section: Engineering Philosophy & Background -->
+        <section id="about-philosophy-section" aria-labelledby="about-heading" class="pt-6 space-y-8">
+          <div class="mb-8">
+            <span class="section-index mb-3 inline-block" data-typewriter="CORE MINDSET AND HISTORY" data-typewriter-en="CORE MINDSET AND HISTORY" data-typewriter-fa="ذهنیت محوری و پیشینه">CORE MINDSET AND HISTORY</span>
+            <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold"></h2>
           </div>
 
-          <!-- High-Priority Engineering & Leadership Row -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-7 surface-card p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <h3 id="about-principles-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
-                <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></ul>
-              </div>
+          <!-- Narrative Block -->
+          <div class="space-y-8">
+            <div id="about-paragraphs" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+
+            <!-- Full-Width Professional Philosophy Banner -->
+            <div id="about-philosophy-banner" class="surface-card p-6 sm:p-8 hairline-inline-start">
+              <span id="about-philosophy-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);"></span>
+              <blockquote id="about-philosophy-quote" class="text-base sm:text-xl font-semibold leading-relaxed" style="color: var(--text-primary);"></blockquote>
             </div>
 
-            <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <h3 id="about-interests-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);"></h3>
-                <div id="about-interests-content" class="space-y-3"></div>
+            <!-- High-Priority Engineering & Leadership Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div class="lg:col-span-7 surface-card p-6 sm:p-8">
+                <h3 id="about-principles-title" class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--text-muted);">Core Engineering &amp; Leadership Principles</h3>
+                <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>Zero-Loss Concurrency &amp; ACID Integrity</span>
+                  </li>
+
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>OWASP-First Security &amp; Zero-Trust Boundaries</span>
+                  </li>
+
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>Explicit Domain &amp; Event Boundaries (DDD / CQRS)</span>
+                  </li>
+
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>Outcome-Driven Program Execution (MBA / PMP)</span>
+                  </li>
+
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>Reliability Engineering &amp; Automated CI/CD</span>
+                  </li>
+
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+                    <span>Pragmatic Simplicity &amp; Living Documentation</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h3 id="about-interests-title" class="font-mono-tech text-xs sm:text-sm uppercase tracking-wider mb-4" style="color: var(--text-muted);">Engineering Focus</h3>
+                  <div id="about-interests-content" class="text-sm sm:text-base">
+                    <div class="flex flex-wrap gap-2.5">
+                      <span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Architecture &amp; System Design</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Management &amp; Optimization</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Documentation &amp; Research</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Deep Troubleshooting</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         <!-- Profile Snapshot: Education / Languages / Personal Pursuits -->
         <div id="about-profile-section" class="pt-10 mt-6 hairline-t">
@@ -1061,7 +1079,7 @@
         aboutHeroStackLine: 'PYTHON · DJANGO · POSTGRESQL · SYSTEM DESIGN · SECURITY',
         aboutHeroSubtitle: 'Designing maintainable software architectures, high-reliability backend services, data-aware workflows, and security-conscious engineering with Python and Django.',
         aboutHeroMetrics: [
-          { value: '2022–2026', label: 'Production Engineering' },
+          { value: '2022–Now', label: 'Production Engineering' },
           { value: 'PYTHON / DJANGO', label: 'Systems & API Architecture' },
           { value: '80+ HRS', label: 'Django Mentorship & Teaching' },
           { value: 'ACID / ZERO-TRUST', label: 'Data Integrity & Security' }
@@ -1125,49 +1143,19 @@
         aboutPhilosophyQuote: '“NEVER STOP LEARNING: Embracing a senior mindset from the past, a junior curiosity for the future, and remaining progressive throughout the journey — and enjoy it.”',
         aboutPrinciplesTitle: 'Core Engineering & Leadership Principles',
         aboutPrinciples: [
-          {
-            title: 'Zero-Loss Concurrency & ACID Integrity',
-            detail: 'Atomic transactions, idempotent mutations, and strict concurrency controls under concurrent load.'
-          },
-          {
-            title: 'Security-by-Design & Zero-Trust Boundaries',
-            detail: 'OWASP API/application controls, least-privilege access, and threat-aware SDLC practices.'
-          },
-          {
-            title: 'Explicit Domain & Event Boundaries (DDD / CQRS)',
-            detail: 'Clear bounded contexts, decoupled read/write paths, and pragmatic architectural trade-offs.'
-          },
-          {
-            title: 'Outcome-Driven Execution & Stakeholder Alignment',
-            detail: 'Risk-aware planning, realistic estimation, and clear technical communication across teams.'
-          },
-          {
-            title: 'Reliability Engineering & Observable Delivery',
-            detail: 'Automated testing, resilient async queues, structured telemetry, and measurable latency gains.'
-          },
-          {
-            title: 'Pragmatic Simplicity & Living Documentation',
-            detail: 'Clean, maintainable abstractions paired with explicit contracts and clear engineering specs.'
-          }
+          'Zero-Loss Concurrency & ACID Integrity',
+          'OWASP-First Security & Zero-Trust Boundaries',
+          'Explicit Domain & Event Boundaries (DDD / CQRS)',
+          'Outcome-Driven Program Execution (MBA / PMP)',
+          'Reliability Engineering & Automated CI/CD',
+          'Pragmatic Simplicity & Living Documentation'
         ],
         aboutInterestsTitle: 'Engineering Focus',
         aboutInterests: [
-          {
-            title: 'Software Architecture & System Design',
-            detail: 'Scalable service boundaries, data flow modeling, consistency trade-offs, and fault tolerance.'
-          },
-          {
-            title: 'Data Architecture & Analytical Systems',
-            detail: 'Relational schema design, query optimization, indexing strategies, and decision-grade telemetry.'
-          },
-          {
-            title: 'Application & Infrastructure Security',
-            detail: 'AuthN/AuthZ hardening, API resilience, Linux/network awareness, and defensive engineering.'
-          },
-          {
-            title: 'Technical Documentation & Root-Cause Analysis',
-            detail: 'Structured system specifications, post-mortem diagnostics, and cross-functional clarity.'
-          }
+          'Architecture & System Design',
+          'Management & Optimization',
+          'Documentation & Research',
+          'Deep Troubleshooting'
         ],
         aboutProfileKicker: 'BACKGROUND // PERSONAL',
         aboutProfileHeading: 'Education, Languages & Interests',
@@ -1205,6 +1193,16 @@
             code: '04',
             title: 'Mentorship, Knowledge Sharing & Ownership',
             detail: 'From teaching an 80-hour Django program to writing clear documentation, I help teams debug systematically and take shared ownership of production systems.'
+          },
+          {
+            code: '05',
+            title: 'Structured Planning & Milestone Execution',
+            detail: 'Breaking work into clear milestones, realistic estimates, dependency checks, and early risk identification so the team moves predictably without last-minute bottlenecks.'
+          },
+          {
+            code: '06',
+            title: 'Dedication & Stepping Up Under Pressure',
+            detail: 'Staying committed through critical releases, complex migrations, and urgent incidents—supporting teammates and seeing tough tasks through to completion.'
           }
         ],
         aboutLearningKicker: 'CONTINUOUS LEARNING // ROADMAP',
@@ -1300,9 +1298,9 @@
         aboutHeroStackLine: 'پایتون · جنگو · پستگرس‌کیوال · معماری سیستم · امنیت',
         aboutHeroSubtitle: 'طراحی ساختارهای نرم‌افزاری قابل نگهداری، سرویس‌های بک‌اند پایدار، مدل‌سازی اصولی داده و توسعه امن با محوریت Python و Django.',
         aboutHeroMetrics: [
-          { value: '2022–2026', label: 'مهندسی در محیط تولید' },
-          { value: 'PYTHON / DJANGO', label: 'معماری سرویس و API' },
-          { value: '80+ HRS', label: 'تدریس و منتورینگ جنگو' },
+          { value: 'از ۲۰۲۲ تا الان', label: 'مهندسی در محیط تولید' },
+          { value: 'پایتون / جنگو', label: 'معماری سرویس و API' },
+          { value: '\u202B۸۰+ ساعت\u202C', label: 'تدریس و منتورینگ جنگو' },
           { value: 'ACID / ZERO-TRUST', label: 'یکپارچگی داده و امنیت' }
         ],
         aboutCarKicker: 'خلاصه CAR // چالش · اقدام · نتیجه',
@@ -1364,49 +1362,19 @@
         aboutPhilosophyQuote: '«هرگز از یادگیری دست نکش: داشتن ذهنیت یک مهندس ارشد از تجربیات گذشته، کنجکاوی یک تازه‌کار برای آینده، و پیشرو ماندن در تمام طول مسیر — و لذت بردن از این سفر.»',
         aboutPrinciplesTitle: 'اصول بنیادین مهندسی و راهبری فنی',
         aboutPrinciples: [
-          {
-            title: 'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
-            detail: 'تراکنش‌های اتمیک، عملیات idempotent و کنترل دقیق هم‌زمانی تحت بار عملیاتی سنگین.'
-          },
-          {
-            title: 'امنیت از ابتدا و مرزبندی Zero-Trust',
-            detail: 'کنترل‌های OWASP، اصل حداقل دسترسی و یکپارچه‌سازی امنیت در چرخه عمر توسعه نرم‌افزار.'
-          },
-          {
-            title: 'مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)',
-            detail: 'تفکیک مرزهای دامنه، جداسازی مسیر خواندن و نوشتن و تصمیم‌گیری عمل‌گرایانه در معماری.'
-          },
-          {
-            title: 'اجرای نتیجه‌محور و هم‌راستایی ذی‌نفعان',
-            detail: 'برآورد واقع‌بینانه، مدیریت ریسک و هم‌گرایی شفاف میان الزامات فنی، تیم‌ها و کسب‌وکار.'
-          },
-          {
-            title: 'مهندسی پایداری و تحویل قابل رصد',
-            detail: 'تست خودکار، صف‌های مقاوم در برابر خطا، پایش مستمر و بهبود قابل سنجش زمان پاسخ.'
-          },
-          {
-            title: 'سادگی عمل‌گرایانه و مستندسازی زنده',
-            detail: 'انتزاع‌های شفاف و قابل نگهداری همراه با قراردادهای صریح و مستندات فنی دقیق.'
-          }
+          'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
+          'امنیت اولویت اول (OWASP) و مرزبندی Zero-Trust',
+          'مرزبندی صریح دامنه و رویدادها (DDD / CQRS)',
+          'اجرای نتیجه‌محور برنامه و پروژه (MBA / PMP)',
+          'مهندسی پایداری و استقرار خودکار (CI/CD)',
+          'سادگی عمل‌گرایانه و مستندسازی زنده'
         ],
         aboutInterestsTitle: 'حوزه‌های تمرکز مهندسی',
         aboutInterests: [
-          {
-            title: 'معماری نرم‌افزار و طراحی سیستم',
-            detail: 'مرزبندی سرویس‌ها، مدل‌سازی جریان داده، وازن‌دهی سازگاری و تحمل‌پذیری در برابر خطا.'
-          },
-          {
-            title: 'معماری داده و سامانه‌های تحلیلی',
-            detail: 'طراحی اسکیمای رابطه‌ای، بهینه‌سازی کوئری و ایندکس‌گذاری، و تبدیل داده به بینش تصمیم‌ساز.'
-          },
-          {
-            title: 'امنیت اپلیکیشن و زیرساخت',
-            detail: 'مقاوم‌سازی احراز هویت و دسترسی، امنیت API و درک عمیق از لایه‌های شبکه و لینوکس.'
-          },
-          {
-            title: 'مستندسازی فنی و عیب‌یابی ریشه‌ای',
-            detail: 'تدوین مشخصات فنی شفاف، تحلیل عمیق گلوگاه‌ها و انتقال دقیق مفاهیم به ذی‌نفعان.'
-          }
+          'معماری و طراحی سیستم',
+          'مدیریت و بهینه‌سازی',
+          'مستندسازی و پژوهش',
+          'عیب‌یابی عمیق و ریشه‌ای'
         ],
         aboutProfileKicker: 'پیشینه // شخصی',
         aboutProfileHeading: 'تحصیلات، زبان‌ها و علایق',
@@ -1444,6 +1412,16 @@
             code: '۰۴',
             title: 'منتورینگ، انتقال دانش و مالکیت سیستم',
             detail: 'از تدریس دوره ۸۰ ساعته Django تا نوشتن مستندات روشن، به رشد تیم، عیب‌یابی اصولی و پذیرش مسئولیت پایداری سیستم کمک می‌کنم.'
+          },
+          {
+            code: '۰۵',
+            title: 'برنامه‌ریزی دقیق و مدیریت مسیر تحویل',
+            detail: 'کارها را به گام‌های شفاف، برآورد واقع‌بینانه، بررسی وابستگی‌ها و شناسایی زودهنگام ریسک تقسیم می‌کنم تا تیم بدون گره‌های لحظه آخری پیش برود.'
+          },
+          {
+            code: '۰۶',
+            title: 'فداکاری و پای‌کار ایستادن در لحظه‌های حساس',
+            detail: 'در زمان انتشارهای حیاتی، مهاجرت‌های پیچیده و شرایط اضطراری کنار تیم می‌مانم، بار کاری را سهیم می‌شوم و کار را تا نتیجه نهایی دنبال می‌کنم.'
           }
         ],
         aboutLearningKicker: 'مسیر یادگیری // توسعه مستمر',
@@ -1767,12 +1745,9 @@
     if (aboutPrinciplesListEl && Array.isArray(t.aboutPrinciples)) {
       aboutPrinciplesListEl.innerHTML = t.aboutPrinciples
               .map(item => `
-            <li class="principle-card flex items-start gap-3">
-              <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
-              <div class="min-w-0">
-                <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">${formatText(item.title)}</p>
-                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.detail)}</p>
-              </div>
+            <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+              <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
+              <span>${formatText(item)}</span>
             </li>
           `).join('');
     }
@@ -1780,16 +1755,11 @@
     setTextIfExists('about-interests-title', t.aboutInterestsTitle);
     const aboutInterestsContentEl = document.getElementById('about-interests-content');
     if (aboutInterestsContentEl && Array.isArray(t.aboutInterests)) {
-      aboutInterestsContentEl.innerHTML = t.aboutInterests
-              .map(item => `
-            <div class="focus-pillar-card flex items-start gap-3">
-              <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
-              <div class="min-w-0">
-                <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">${formatText(item.title)}</p>
-                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.detail)}</p>
-              </div>
-            </div>
-          `).join('');
+      aboutInterestsContentEl.innerHTML = `
+          <div class="flex flex-wrap gap-2.5">
+            ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
+          </div>
+        `;
     }
 
     // Render Profile Snapshot (Education / Languages / Personal Pursuits)
