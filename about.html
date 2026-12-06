@@ -193,7 +193,7 @@
     }
 
     html[lang="fa"] #about-principles-title {
-      font-size: 0.95rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -210,13 +210,15 @@
     }
 
     html[lang="fa"] #about-interests-title {
-      font-size: 0.95rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0;
     }
 
     html[lang="fa"] #about-car-section,
     html[lang="fa"] #about-car-grid,
+    html[lang="fa"] #about-web-delivery-section,
+    html[lang="fa"] #about-web-delivery-grid,
     html[lang="fa"] #about-profile-section,
     html[lang="fa"] #about-profile-section .meta-bento-card,
     html[lang="fa"] #about-profile-section .meta-bento-header,
@@ -539,6 +541,59 @@
       transform: translateY(-1px);
     }
 
+    /* Featured End-to-End Web & Web-App Delivery Showcase */
+    .web-delivery-card {
+      position: relative;
+      border-radius: 0.875rem;
+      background: linear-gradient(155deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-subtle);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .web-delivery-card:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .web-stage-card {
+      padding: 1.1rem 1.2rem;
+      border-radius: 0.7rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .web-stage-card:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-1px);
+    }
+
+    .tech-lead-banner {
+      border-radius: 0.75rem;
+      background: linear-gradient(120deg, rgba(38, 62, 84, 0.11), rgba(168, 139, 98, 0.13));
+      border: 1px solid rgba(168, 139, 98, 0.35);
+    }
+
+    [data-theme="dark"] .tech-lead-banner {
+      background: linear-gradient(120deg, rgba(61, 100, 135, 0.22), rgba(194, 163, 118, 0.14));
+      border-color: rgba(194, 163, 118, 0.35);
+    }
+
+    .lead-pillar-card {
+      padding: 1rem 1.1rem;
+      border-radius: 0.65rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lead-pillar-card:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-subtle);
+    }
+
     .section-index {
       font-family: var(--font-mono);
       color: var(--accent-secondary);
@@ -651,6 +706,11 @@
     html[lang="en"] #brand-logo,
     html[lang="en"] #navbar-brand-name { display: none !important; }
     html[lang="fa"] #brand-wordmark-en { display: none !important; }
+
+    /* Flip submit arrow horizontally in Persian (RTL) while keeping the exact same icon shape */
+    html[lang="fa"] #qa-ask-submit-arrow {
+      transform: scaleX(-1);
+    }
   </style>
 </head>
 <body class="selection:bg-[#A88B62]/25">
@@ -829,53 +889,136 @@
 
             <!-- High-Priority Engineering & Leadership Row -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div class="lg:col-span-7 surface-card p-6 sm:p-8">
-                <h3 id="about-principles-title" class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--text-muted);">Core Engineering &amp; Leadership Principles</h3>
-                <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>Zero-Loss Concurrency &amp; ACID Integrity</span>
-                  </li>
+              <div class="lg:col-span-7 surface-card p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h3 id="about-principles-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);">اصول بنیادین مهندسی و راهبری فنی</h3>
+                  <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">تراکنش‌های اتمیک، عملیات idempotent و کنترل دقیق هم‌زمانی تحت بار عملیاتی سنگین.</p>
+                      </div>
+                    </li>
 
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>OWASP-First Security &amp; Zero-Trust Boundaries</span>
-                  </li>
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">امنیت از ابتدا و مرزبندی Zero-Trust</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">کنترل‌های OWASP، اصل حداقل دسترسی و یکپارچه‌سازی امنیت در چرخه عمر توسعه نرم‌افزار.</p>
+                      </div>
+                    </li>
 
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>Explicit Domain &amp; Event Boundaries (DDD / CQRS)</span>
-                  </li>
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">تفکیک مرزهای دامنه، جداسازی مسیر خواندن و نوشتن و تصمیم‌گیری عمل‌گرایانه در معماری.</p>
+                      </div>
+                    </li>
 
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>Outcome-Driven Program Execution (MBA / PMP)</span>
-                  </li>
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">اجرای نتیجه‌محور و هم‌راستایی ذی‌نفعان</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">برآورد واقع‌بینانه، مدیریت ریسک و هم‌گرایی شفاف میان الزامات فنی، تیم‌ها و کسب‌وکار.</p>
+                      </div>
+                    </li>
 
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>Reliability Engineering &amp; Automated CI/CD</span>
-                  </li>
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">مهندسی پایداری و تحویل قابل رصد</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">تست خودکار، صف‌های مقاوم در برابر خطا، پایش مستمر و بهبود قابل سنجش زمان پاسخ.</p>
+                      </div>
+                    </li>
 
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-                    <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-                    <span>Pragmatic Simplicity &amp; Living Documentation</span>
-                  </li>
-                </ul>
+                    <li class="principle-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">سادگی عمل‌گرایانه و مستندسازی زنده</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">انتزاع‌های شفاف و قابل نگهداری همراه با قراردادهای صریح و مستندات فنی دقیق.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
               </div>
 
               <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <h3 id="about-interests-title" class="font-mono-tech text-xs sm:text-sm uppercase tracking-wider mb-4" style="color: var(--text-muted);">Engineering Focus</h3>
-                  <div id="about-interests-content" class="text-sm sm:text-base">
-                    <div class="flex flex-wrap gap-2.5">
-                      <span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Architecture &amp; System Design</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Management &amp; Optimization</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Documentation &amp; Research</span><span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">Deep Troubleshooting</span>
+                  <h3 id="about-interests-title" class="font-mono-tech text-base sm:text-lg font-bold uppercase tracking-wider mb-5" style="color: var(--text-muted);">حوزه‌های تمرکز مهندسی</h3>
+                  <div id="about-interests-content" class="space-y-3">
+                    <div class="focus-pillar-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">معماری نرم‌افزار و طراحی سیستم</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">مرزبندی سرویس‌ها، مدل‌سازی جریان داده، وازن‌دهی سازگاری و تحمل‌پذیری در برابر خطا.</p>
+                      </div>
+                    </div>
+
+                    <div class="focus-pillar-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">معماری داده و سامانه‌های تحلیلی</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">طراحی اسکیمای رابطه‌ای، بهینه‌سازی کوئری و ایندکس‌گذاری، و تبدیل داده به بینش تصمیم‌ساز.</p>
+                      </div>
+                    </div>
+
+                    <div class="focus-pillar-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">امنیت اپلیکیشن و زیرساخت</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">مقاوم‌سازی احراز هویت و دسترسی، امنیت API و درک عمیق از لایه‌های شبکه و لینوکس.</p>
+                      </div>
+                    </div>
+
+                    <div class="focus-pillar-card flex items-start gap-3">
+                      <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">مستندسازی فنی و عیب‌یابی ریشه‌ای</p>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">تدوین مشخصات فنی شفاف، تحلیل عمیق گلوگاه‌ها و انتقال دقیق مفاهیم به ذی‌نفعان.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Dedicated Section: End-to-End Website & Web App Delivery + Technical Leadership -->
+          <section id="about-web-delivery-section" aria-labelledby="about-web-delivery-heading" class="pt-10 mt-6 hairline-t space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div>
+                <span id="about-web-delivery-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">END-TO-END WEB &amp; WEB APP DELIVERY // TECH LEAD</span>
+                <h2 id="about-web-delivery-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight"></h2>
+                <p id="about-web-delivery-subtitle" class="text-sm sm:text-base mt-2 max-w-3xl leading-relaxed" style="color: var(--text-secondary);"></p>
+              </div>
+              <span id="about-web-delivery-badge" class="font-mono-tech text-xs px-3.5 py-1.5 rounded-md surface-card self-start lg:self-auto font-semibold" style="color: var(--accent-secondary);"></span>
+            </div>
+
+            <div class="web-delivery-card p-6 sm:p-8 space-y-6">
+              <!-- Highlighted Technical Lead & Custom Team Assembly Banner -->
+              <div class="tech-lead-banner p-5 sm:p-7 space-y-6">
+                <div class="space-y-1.5 max-w-3xl">
+                  <span id="about-web-lead-tag" class="font-mono-tech text-xs font-bold uppercase tracking-wider inline-block" style="color: var(--accent-secondary);"></span>
+                  <h3 id="about-web-lead-title" class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);"></h3>
+                  <p id="about-web-lead-desc" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
+                </div>
+                <div id="about-web-lead-pills" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4"></div>
+              </div>
+
+              <!-- Websites vs. Web Applications Dual Pillars -->
+              <div id="about-web-delivery-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+              <!-- End-to-End Execution Pipeline (01 -> 04) -->
+              <div class="pt-2">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span id="about-web-pipeline-label" class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);"></span>
+                </div>
+                <div id="about-web-pipeline-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+              </div>
+            </div>
+          </section>
 
           <!-- Profile Snapshot: Education / Languages / Personal Pursuits -->
           <div id="about-profile-section" class="pt-10 mt-6 hairline-t">
@@ -1015,7 +1158,7 @@
                 <p id="qa-ask-hint" class="text-xs" style="color: var(--text-muted);"></p>
                 <button type="submit" id="qa-ask-submit" class="btn-primary px-6 py-2.5 text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
                   <span id="qa-ask-submit-text"></span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                  <svg id="qa-ask-submit-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="22" y1="2" x2="11" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />
                   </svg>
@@ -1152,19 +1295,120 @@
         aboutPhilosophyQuote: '“NEVER STOP LEARNING: Embracing a senior mindset from the past, a junior curiosity for the future, and remaining progressive throughout the journey — and enjoy it.”',
         aboutPrinciplesTitle: 'Core Engineering & Leadership Principles',
         aboutPrinciples: [
-          'Zero-Loss Concurrency & ACID Integrity',
-          'OWASP-First Security & Zero-Trust Boundaries',
-          'Explicit Domain & Event Boundaries (DDD / CQRS)',
-          'Outcome-Driven Program Execution (MBA / PMP)',
-          'Reliability Engineering & Automated CI/CD',
-          'Pragmatic Simplicity & Living Documentation'
+          {
+            title: 'Zero-Loss Concurrency & ACID Integrity',
+            detail: 'Atomic transactions, idempotent mutations, and strict concurrency controls under concurrent load.'
+          },
+          {
+            title: 'Security-by-Design & Zero-Trust Boundaries',
+            detail: 'OWASP API/application controls, least-privilege access, and threat-aware SDLC practices.'
+          },
+          {
+            title: 'Explicit Domain & Event Boundaries (DDD / CQRS)',
+            detail: 'Clear bounded contexts, decoupled read/write paths, and pragmatic architectural trade-offs.'
+          },
+          {
+            title: 'Outcome-Driven Execution & Stakeholder Alignment',
+            detail: 'Risk-aware planning, realistic estimation, and clear technical communication across teams.'
+          },
+          {
+            title: 'Reliability Engineering & Observable Delivery',
+            detail: 'Automated testing, resilient async queues, structured telemetry, and measurable latency gains.'
+          },
+          {
+            title: 'Pragmatic Simplicity & Living Documentation',
+            detail: 'Clean, maintainable abstractions paired with explicit contracts and clear engineering specs.'
+          }
         ],
         aboutInterestsTitle: 'Engineering Focus',
         aboutInterests: [
-          'Architecture & System Design',
-          'Management & Optimization',
-          'Documentation & Research',
-          'Deep Troubleshooting'
+          {
+            title: 'Software Architecture & System Design',
+            detail: 'Scalable service boundaries, data flow modeling, consistency trade-offs, and fault tolerance.'
+          },
+          {
+            title: 'Data Architecture & Analytical Systems',
+            detail: 'Relational schema design, query optimization, indexing strategies, and decision-grade telemetry.'
+          },
+          {
+            title: 'Application & Infrastructure Security',
+            detail: 'AuthN/AuthZ hardening, API resilience, Linux/network awareness, and defensive engineering.'
+          },
+          {
+            title: 'Technical Documentation & Root-Cause Analysis',
+            detail: 'Structured system specifications, post-mortem diagnostics, and cross-functional clarity.'
+          }
+        ],
+        aboutWebDeliveryKicker: 'END-TO-END WEB & WEB APP DELIVERY // TECH LEAD',
+        aboutWebDeliveryHeading: 'End-to-End Websites & Web Applications',
+        aboutWebDeliverySubtitle: 'From discovery and architecture to production launch and long-term scaling — delivering both high-impact websites and complex web applications end to end.',
+        aboutWebDeliveryBadge: '0 → 100 DELIVERY & TECH LEAD',
+        aboutWebLeadTag: 'CUSTOM TEAM ASSEMBLY // TECHNICAL LEADERSHIP',
+        aboutWebLeadTitle: 'I Assemble the Right Team for Your Business & Serve as Technical Lead',
+        aboutWebLeadDesc: 'Depending on your product goals, timeline, and business requirements, I can assemble a tailored specialist squad—such as frontend, UI/UX, QA, or DevOps contributors—and personally act as the Technical Lead overseeing architecture, quality, integration, and delivery.',
+        aboutWebLeadPills: [
+          {
+            code: '01',
+            title: 'Tailored Squad Assembly',
+            desc: 'Bringing together exact frontend, UI/UX, QA, and infrastructure specialists matched to your product scope.'
+          },
+          {
+            code: '02',
+            title: 'Architecture & Code Ownership',
+            desc: 'Driving system design, technical standards, code reviews, security boundaries, and clean integration.'
+          },
+          {
+            code: '03',
+            title: 'Business-Aligned Execution',
+            desc: 'Connecting technical decisions directly with timelines, risk trade-offs, and measurable business outcomes.'
+          }
+        ],
+        aboutWebDeliveryPillars: [
+          {
+            badge: 'WEBSITES // 0 → 100',
+            title: 'Websites Built for Speed, Clarity & Growth',
+            desc: 'End-to-end delivery of modern, responsive, SEO-ready, and maintainable websites tailored to brand positioning, conversion, and content workflows.',
+            points: [
+              'Information architecture, UX structure & clean responsive UI',
+              'Fast rendering, SEO foundations & structured content management',
+              'Hardened security, analytics & smooth production deployment'
+            ],
+            tags: ['Responsive Web', 'SEO & Performance', 'Security', 'Deployment']
+          },
+          {
+            badge: 'WEB APPLICATIONS // 0 → 100',
+            title: 'Scalable, Data-Driven Web Applications',
+            desc: 'Full lifecycle engineering for interactive platforms, dashboards, business workflows, and API-driven systems built to handle real operational load.',
+            points: [
+              'Domain modeling, relational/NoSQL schema & API architecture',
+              'Authentication, role permissions, async tasks & concurrency control',
+              'Automated testing, observability & long-term maintainability'
+            ],
+            tags: ['Web Apps & APIs', 'System Architecture', 'PostgreSQL & Redis', 'Reliability']
+          }
+        ],
+        aboutWebPipelineLabel: 'HOW I TAKE IT FROM ZERO TO PRODUCTION',
+        aboutWebPipelineSteps: [
+          {
+            step: '01',
+            title: 'Discovery & Scope',
+            desc: 'Aligning business goals, user journeys, technical constraints, and clear milestones.'
+          },
+          {
+            step: '02',
+            title: 'Team & Architecture',
+            desc: 'Designing system architecture and bringing in the exact specialists needed for the scope.'
+          },
+          {
+            step: '03',
+            title: 'Build & Technical Lead',
+            desc: 'Leading engineering execution, code quality, security boundaries, and seamless integration.'
+          },
+          {
+            step: '04',
+            title: 'Launch & Evolution',
+            desc: 'Shipping reliably to production with documentation, monitoring, and iterative growth.'
+          }
         ],
         aboutProfileKicker: 'BACKGROUND // PERSONAL',
         aboutProfileHeading: 'Education, Languages & Interests',
@@ -1298,6 +1542,7 @@
         qaAskQuestionPlaceholder: 'Write your question about backend architecture, databases, security, or engineering workflow...',
         qaAskHint: 'Your question will be added to the Q&A thread below and prepared for response.',
         qaAskSubmit: 'Submit Question',
+        qaAskItemLabel: 'Technical Question',
         qaAskSuccess: 'Your question has been added to the list above. Thank you for reaching out!',
         qaAskPendingReply: (name, topic, phone) => `Submitted by ${name}${topic ? ` · Topic: ${topic}` : ''}${phone ? ` · Phone: ${phone}` : ''} — Queued for Parsa’s detailed engineering response.`,
         footerTagline: 'Software Engineer · Backend & Architecture'
@@ -1373,19 +1618,120 @@
         aboutPhilosophyQuote: '«هرگز از یادگیری دست نکش: داشتن ذهنیت یک مهندس ارشد از تجربیات گذشته، کنجکاوی یک تازه‌کار برای آینده، و پیشرو ماندن در تمام طول مسیر — و لذت بردن از این سفر.»',
         aboutPrinciplesTitle: 'اصول بنیادین مهندسی و راهبری فنی',
         aboutPrinciples: [
-          'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
-          'امنیت اولویت اول (OWASP) و مرزبندی Zero-Trust',
-          'مرزبندی صریح دامنه و رویدادها (DDD / CQRS)',
-          'اجرای نتیجه‌محور برنامه و پروژه (MBA / PMP)',
-          'مهندسی پایداری و استقرار خودکار (CI/CD)',
-          'سادگی عمل‌گرایانه و مستندسازی زنده'
+          {
+            title: 'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
+            detail: 'تراکنش‌های اتمیک، عملیات idempotent و کنترل دقیق هم‌زمانی تحت بار عملیاتی سنگین.'
+          },
+          {
+            title: 'امنیت از ابتدا و مرزبندی Zero-Trust',
+            detail: 'کنترل‌های OWASP، اصل حداقل دسترسی و یکپارچه‌سازی امنیت در چرخه عمر توسعه نرم‌افزار.'
+          },
+          {
+            title: 'مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)',
+            detail: 'تفکیک مرزهای دامنه، جداسازی مسیر خواندن و نوشتن و تصمیم‌گیری عمل‌گرایانه در معماری.'
+          },
+          {
+            title: 'اجرای نتیجه‌محور و هم‌راستایی ذی‌نفعان',
+            detail: 'برآورد واقع‌بینانه، مدیریت ریسک و هم‌گرایی شفاف میان الزامات فنی، تیم‌ها و کسب‌وکار.'
+          },
+          {
+            title: 'مهندسی پایداری و تحویل قابل رصد',
+            detail: 'تست خودکار، صف‌های مقاوم در برابر خطا، پایش مستمر و بهبود قابل سنجش زمان پاسخ.'
+          },
+          {
+            title: 'سادگی عمل‌گرایانه و مستندسازی زنده',
+            detail: 'انتزاع‌های شفاف و قابل نگهداری همراه با قراردادهای صریح و مستندات فنی دقیق.'
+          }
         ],
         aboutInterestsTitle: 'حوزه‌های تمرکز مهندسی',
         aboutInterests: [
-          'معماری و طراحی سیستم',
-          'مدیریت و بهینه‌سازی',
-          'مستندسازی و پژوهش',
-          'عیب‌یابی عمیق و ریشه‌ای'
+          {
+            title: 'معماری نرم‌افزار و طراحی سیستم',
+            detail: 'مرزبندی سرویس‌ها، مدل‌سازی جریان داده، وازن‌دهی سازگاری و تحمل‌پذیری در برابر خطا.'
+          },
+          {
+            title: 'معماری داده و سامانه‌های تحلیلی',
+            detail: 'طراحی اسکیمای رابطه‌ای، بهینه‌سازی کوئری و ایندکس‌گذاری، و تبدیل داده به بینش تصمیم‌ساز.'
+          },
+          {
+            title: 'امنیت اپلیکیشن و زیرساخت',
+            detail: 'مقاوم‌سازی احراز هویت و دسترسی، امنیت API و درک عمیق از لایه‌های شبکه و لینوکس.'
+          },
+          {
+            title: 'مستندسازی فنی و عیب‌یابی ریشه‌ای',
+            detail: 'تدوین مشخصات فنی شفاف، تحلیل عمیق گلوگاه‌ها و انتقال دقیق مفاهیم به ذی‌نفعان.'
+          }
+        ],
+        aboutWebDeliveryKicker: 'طراحی و توسعه صفر تا صد // راهبری فنی',
+        aboutWebDeliveryHeading: 'طراحی و پیاده‌سازی صفر تا صد وب‌سایت و وب‌اپلیکیشن',
+        aboutWebDeliverySubtitle: 'از تحلیل نیاز و طراحی معماری تا استقرار پایدار و توسعه بلندمدت؛ هم وب‌سایت‌های حرفه‌ای و هم وب‌اپلیکیشن‌های کامل را صفر تا صد تحویل می‌دهم.',
+        aboutWebDeliveryBadge: 'صفر تا صد + مدیر فنی',
+        aboutWebLeadTag: 'تشکیل تیم متناسب با نیاز پروژه // مدیریت فنی',
+        aboutWebLeadTitle: 'متناسب با نیاز کارفرما و بیزینس تیم جمع‌آوری می‌کنم و مدیر فنی پروژه می‌شوم',
+        aboutWebLeadDesc: 'بر اساس ابعاد پروژه، زمان‌بندی و نیازمندی‌های واقعی کسب‌وکار، می‌توانم تیم تخصصی متناسب (از جمله فرانت‌اند، طراحی رابط کاربری، تست یا زیرساخت) را گرد هم بیاورم و شخصاً به‌عنوان مدیر فنی، مسئولیت معماری، کیفیت کد، یکپارچه‌سازی و تحویل اصولی پروژه را بر عهده بگیرم.',
+        aboutWebLeadPills: [
+          {
+            code: '۰۱',
+            title: 'تیم‌سازی متناسب با بیزینس',
+            desc: 'انتخاب و هماهنگی دقیق متخصصان فرانت‌اند، طراحی رابط کاربری، تست و زیرساخت متناسب با نیاز واقعی پروژه.'
+          },
+          {
+            code: '۰۲',
+            title: 'مدیریت فنی و مالکیت معماری',
+            desc: 'راهبری معماری سیستم، استانداردهای کدنویسی، بازبینی فنی، مرزهای امنیتی و یکپارچه‌سازی منسجم ماژول‌ها.'
+          },
+          {
+            code: '۰۳',
+            title: 'اجرای هم‌راستا با اهداف کسب‌وکار',
+            desc: 'پیوند دادن تصمیم‌های فنی با زمان‌بندی واقعی، مدیریت ریسک و دستاوردهای قابل اندازه‌گیری برای کارفرما.'
+          }
+        ],
+        aboutWebDeliveryPillars: [
+          {
+            badge: 'وب‌سایت // صفر تا صد',
+            title: 'وب‌سایت‌های سریع، خوش‌ساخت و قابل توسعه',
+            desc: 'پیاده‌سازی کامل وب‌سایت‌های مدرن، واکنش‌گرا، بهینه برای موتورهای جستجو و آماده رشد، متناسب با هویت برند و اهداف کسب‌وکار.',
+            points: [
+              'ساختار محتوا، تجربه کاربری شفاف و طراحی واکنش‌گرا',
+              'سرعت بارگذاری بالا، اصول سئو و مدیریت محتوای ساختاریافته',
+              'امنیت اصولی، رصد عملکرد و استقرار بی‌دردسر در سرور'
+            ],
+            tags: ['وب‌سایت حرفه‌ای', 'سرعت و سئو', 'امنیت', 'استقرار']
+          },
+          {
+            badge: 'وب‌اپلیکیشن // صفر تا صد',
+            title: 'وب‌اپلیکیشن‌های مقیاس‌پذیر و داده‌محور',
+            desc: 'مهندسی کامل سامانه‌های تحت وب، پنل‌ها و فرآیندهای تجاری با تمرکز بر معماری دقیق، امنیت بالا و پایداری در بار واقعی.',
+            points: [
+              'مدل‌سازی دامنه، طراحی پایگاه داده و معماری APIهای استاندارد',
+              'احراز هویت، سطح دسترسی دقیق، پردازش صف و کنترل هم‌زمانی',
+              'تست، پایش مداوم و نگهداری‌پذیری بلندمدت در محیط تولید'
+            ],
+            tags: ['وب‌اپلیکیشن و API', 'معماری سیستم', 'دیتابیس و صف', 'پایداری']
+          }
+        ],
+        aboutWebPipelineLabel: 'مسیر اجرای پروژه از صفر تا بهره‌برداری',
+        aboutWebPipelineSteps: [
+          {
+            step: '۰۱',
+            title: 'تحلیل نیاز و بیزینس',
+            desc: 'شفاف‌سازی اهداف کسب‌وکار، سناریوهای کاربری، محدودیت‌ها و نقشه راه دقیق.'
+          },
+          {
+            step: '۰۲',
+            title: 'معماری و تشکیل تیم',
+            desc: 'طراحی معماری سیستم و انتخاب نیروهای متخصص متناسب با نیاز واقعی کارفرما.'
+          },
+          {
+            step: '۰۳',
+            title: 'راهبری فنی و پیاده‌سازی',
+            desc: 'مدیریت فنی تیم، بازبینی کیفیت و امنیت، و یکپارچه‌سازی دقیق بخش‌ها.'
+          },
+          {
+            step: '۰۴',
+            title: 'تحویل و توسعه پایدار',
+            desc: 'راه‌اندازی ایمن در محیط تولید همراه با مستندسازی، پایش و قابلیت توسعه آینده.'
+          }
         ],
         aboutProfileKicker: 'پیشینه // شخصی',
         aboutProfileHeading: 'تحصیلات، زبان‌ها و علایق',
@@ -1519,6 +1865,7 @@
         qaAskQuestionPlaceholder: 'سوال خود را درباره معماری نرم‌افزار، پایگاه داده، امنیت یا مسیر مهندسی بنویسید...',
         qaAskHint: 'پرسش شما بلافاصله در لیست پرسش و پاسخ بالا ثبت می‌شود.',
         qaAskSubmit: 'ثبت پرسش',
+        qaAskItemLabel: 'سوالات فنی',
         qaAskSuccess: 'پرسش شما با موفقیت به لیست بالا اضافه شد. سپاس از مشارکت شما!',
         qaAskPendingReply: (name, topic, phone) => `ثبت‌شده توسط ${name}${topic ? ` · موضوع: ${topic}` : ''}${phone ? ` · تلفن: ${phone}` : ''} — در صف پاسخ‌گویی فنی پارسا قرار گرفت.`,
         footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
@@ -1758,9 +2105,12 @@
     if (aboutPrinciplesListEl && Array.isArray(t.aboutPrinciples)) {
       aboutPrinciplesListEl.innerHTML = t.aboutPrinciples
               .map(item => `
-            <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-              <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-              <span>${formatText(item)}</span>
+            <li class="principle-card flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm sm:text-base leading-snug mb-1" style="color: var(--text-primary);">${formatText(item.title)}</p>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.detail)}</p>
+              </div>
             </li>
           `).join('');
     }
@@ -1768,11 +2118,94 @@
     setTextIfExists('about-interests-title', t.aboutInterestsTitle);
     const aboutInterestsContentEl = document.getElementById('about-interests-content');
     if (aboutInterestsContentEl && Array.isArray(t.aboutInterests)) {
-      aboutInterestsContentEl.innerHTML = `
-          <div class="flex flex-wrap gap-2.5">
-            ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
-          </div>
-        `;
+      aboutInterestsContentEl.innerHTML = t.aboutInterests
+              .map(item => `
+            <div class="focus-pillar-card flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full shrink-0 mt-2" style="background-color: var(--accent-primary);" aria-hidden="true"></span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm sm:text-base leading-snug mb-0.5" style="color: var(--text-primary);">${formatText(item.title)}</p>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.detail)}</p>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    // Render End-to-End Website & Web Application Delivery + Tech Lead Section
+    setTextIfExists('about-web-delivery-kicker', t.aboutWebDeliveryKicker);
+    setTextIfExists('about-web-delivery-heading', t.aboutWebDeliveryHeading);
+    setTextIfExists('about-web-delivery-subtitle', t.aboutWebDeliverySubtitle);
+    setTextIfExists('about-web-delivery-badge', t.aboutWebDeliveryBadge);
+    setTextIfExists('about-web-lead-tag', t.aboutWebLeadTag);
+    setTextIfExists('about-web-lead-title', t.aboutWebLeadTitle);
+    setTextIfExists('about-web-lead-desc', t.aboutWebLeadDesc);
+    setTextIfExists('about-web-pipeline-label', t.aboutWebPipelineLabel);
+
+    const webLeadPillsEl = document.getElementById('about-web-lead-pills');
+    if (webLeadPillsEl && Array.isArray(t.aboutWebLeadPills)) {
+      webLeadPillsEl.innerHTML = t.aboutWebLeadPills
+              .map(pill => {
+                if (typeof pill === 'string') {
+                  return `<span class="pursuit-chip font-semibold text-xs"><span class="pursuit-dot" aria-hidden="true"></span>${formatText(pill)}</span>`;
+                }
+                return `
+                  <div class="lead-pillar-card flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="pursuit-dot" aria-hidden="true"></span>
+                        <span class="font-mono-tech text-[11px] font-bold px-2 py-0.5 rounded" style="background-color: var(--bg-surface); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(pill.code)}</span>
+                      </div>
+                      <h4 class="text-sm sm:text-base font-bold leading-snug mb-1" style="color: var(--text-primary);">${formatText(pill.title)}</h4>
+                      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${formatText(pill.desc)}</p>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+    }
+
+    const webDeliveryGridEl = document.getElementById('about-web-delivery-grid');
+    if (webDeliveryGridEl && Array.isArray(t.aboutWebDeliveryPillars)) {
+      webDeliveryGridEl.innerHTML = t.aboutWebDeliveryPillars
+              .map(pillar => `
+            <article class="principle-card p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <span class="font-mono-tech text-xs font-bold uppercase tracking-wider inline-block px-2.5 py-1 rounded" style="background-color: var(--bg-surface); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(pillar.badge)}</span>
+                <h3 class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);">${formatText(pillar.title)}</h3>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(pillar.desc)}</p>
+                ${Array.isArray(pillar.points) && pillar.points.length > 0 ? `
+                  <ul class="space-y-2 pt-2">
+                    ${pillar.points.map(pt => `
+                      <li class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0 mt-2" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+                        <span>${formatText(pt)}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                ` : ''}
+              </div>
+              ${Array.isArray(pillar.tags) && pillar.tags.length > 0 ? `
+                <div class="flex flex-wrap gap-1.5 pt-3 hairline-t">
+                  ${pillar.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </article>
+          `)
+              .join('');
+    }
+
+    const webPipelineGridEl = document.getElementById('about-web-pipeline-grid');
+    if (webPipelineGridEl && Array.isArray(t.aboutWebPipelineSteps)) {
+      webPipelineGridEl.innerHTML = t.aboutWebPipelineSteps
+              .map(item => `
+            <div class="web-stage-card flex flex-col justify-between gap-2">
+              <div>
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded inline-block mb-2.5" style="background-color: var(--bg-surface); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(item.step)}</span>
+                <h4 class="text-sm sm:text-base font-bold leading-snug mb-1.5" style="color: var(--text-primary);">${formatText(item.title)}</h4>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${formatText(item.desc)}</p>
+              </div>
+            </div>
+          `)
+              .join('');
     }
 
     // Render Profile Snapshot (Education / Languages / Personal Pursuits)
@@ -1903,7 +2336,10 @@
               <summary class="p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none">
                 <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                   <span class="font-mono-tech text-xs sm:text-sm font-bold px-2.5 py-1 rounded shrink-0" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(qa.num)}</span>
-                  <h3 class="text-base sm:text-lg font-bold leading-snug" style="color: var(--text-primary);">${formatText(qa.question)}</h3>
+                  <div class="min-w-0">
+                    ${qa.isTechnicalQuestion ? `<span class="inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded mb-1.5" style="background-color: rgba(168, 139, 98, 0.14); color: var(--accent-secondary); border: 1px solid rgba(168, 139, 98, 0.35);">${formatText(t.qaAskItemLabel)}</span>` : ''}
+                    <h3 class="text-base sm:text-lg font-bold leading-snug" style="color: var(--text-primary);">${formatText(qa.question)}</h3>
+                  </div>
                 </div>
                 <span class="qa-chevron w-8 h-8 rounded-md flex items-center justify-center shrink-0 border transition-transform duration-200" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2009,13 +2445,15 @@
       PORTFOLIO_DATA.ui.en.aboutQaItems.push({
         num: paddedEn,
         question: rawQuestion,
-        answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic, rawPhone)
+        answer: PORTFOLIO_DATA.ui.en.qaAskPendingReply(displayNameEn, rawTopic, rawPhone),
+        isTechnicalQuestion: true
       });
 
       PORTFOLIO_DATA.ui.fa.aboutQaItems.push({
         num: paddedFa,
         question: rawQuestion,
-        answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic, rawPhone)
+        answer: PORTFOLIO_DATA.ui.fa.qaAskPendingReply(displayNameFa, rawTopic, rawPhone),
+        isTechnicalQuestion: true
       });
 
       renderAbout();
