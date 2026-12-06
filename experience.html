@@ -416,6 +416,12 @@
     html[lang="en"] #brand-logo,
     html[lang="en"] #navbar-brand-name { display: none !important; }
     html[lang="fa"] #brand-wordmark-en { display: none !important; }
+
+    /* Role narrative highlight styling */
+    .role-prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body class="selection:bg-[#A88B62]/25">
@@ -520,32 +526,32 @@
        ======================================================================== -->
   <main id="experience-main">
     <!-- Hero Header -->
-<section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
-  <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
-      <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        <span></span>
-      </a>
-      <span id="breadcrumb-sep">/</span>
-      <span id="breadcrumb-current"></span>
-    </div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
+          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span></span>
+          </a>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current"></span>
+        </div>
 
-    <div class="max-w-3xl text-start rtl:text-right">
-      <span class="section-index mb-3 inline-block" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
-      <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
-      <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
-      <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+        <div class="max-w-3xl text-start rtl:text-right">
+          <span class="section-index mb-3 inline-block" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
+          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
 
-      <div id="experience-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
-    </div>
-  </div>
-</section>
+          <div id="experience-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Experience Timeline Grid -->
     <section id="timeline-section" class="py-16 sm:py-24 hairline-b">
@@ -558,7 +564,7 @@
           <span id="roles-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
         </div>
 
-        <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="experience-grid" class="grid grid-cols-1 gap-7"></div>
       </div>
     </section>
 
@@ -693,10 +699,10 @@
           breadcrumbHome: 'Back to Portfolio',
           breadcrumbCurrent: 'Work Experience',
           pageHeading: 'Work Experience & Career Milestones',
-          heroSubtitle: '2022 — 2026 · Backend Engineering · Industrial Automation · Legacy Migrations · Mentorship',
+          heroSubtitle: '2022 — Present · Backend Engineering · Industrial Automation · Legacy Migrations · Mentorship',
           pageSummary: 'Production engineering roles spanning industrial AI automation, zero-downtime framework migrations, OpenAPI platform rebuilds, network/Linux security, and 80-hour Django instruction.',
           metrics: [
-            { value: '2022–2026', label: 'Active Career Track' },
+            { value: '2022–PRESENT', label: 'Active Career Track' },
             { value: '7 ROLES', label: 'Engineering & Ops Roles' },
             { value: '80+ HRS', label: 'Django Bootcamp Teaching' },
             { value: '0% LOSS', label: 'Concurrent Data Integrity' }
@@ -722,7 +728,7 @@
           breadcrumbHome: 'بازگشت به صفحه اصلی',
           breadcrumbCurrent: 'سوابق کاری',
           pageHeading: 'سوابق کاری و دستاوردهای حرفه‌ای',
-          heroSubtitle: '۱۴۰۱ — ۱۴۰۵ · مهندسی بک‌اند · اتوماسیون صنعتی · مهاجرت سیستم‌ها · منتورینگ',
+          heroSubtitle: 'از ۱۴۰۱ تا الان · مهندسی بک‌اند · اتوماسیون صنعتی · مهاجرت سیستم‌ها · منتورینگ',
           pageSummary: 'تجربه‌های عملیاتی در اتوماسیون صنعتی مبتنی بر هوش مصنوعی، مهاجرت بدون وقفه سیستم‌های قدیمی، بازطراحی قراردادهای OpenAPI، امنیت شبکه و لینوکس و تدریس جامع جنگو.',
           metrics: [
             { value: '۱۴۰۱ – تا اکنون', label: 'بازه فعالیت حرفه‌ای' },
@@ -757,50 +763,166 @@
             period: 'NOV 2025 — JUL 2026',
             role: 'Software Engineer & International Technical Liaison',
             org: 'Mehrsan Co. · Tehran',
-            desc: 'Spearheaded the full architectural rebuild of the legacy corporate platform using OpenAPI (Swagger), hardened API security, and normalized database design while leading international technical negotiations and cross-cultural stakeholder alignment.',
-            stack: ['OpenAPI (Swagger)', 'API Security', 'Normalized SQL', 'Technical Specs']
+            paragraphs: [
+              'Working at the intersection of <strong>software engineering, digital branding, and cross-market communication</strong>, I deliver end-to-end digital solutions for organizations operating across diverse environments. My role blends rigorous technical development with creative execution—designing and building websites, backend services, and digital platforms grounded in clean architecture while keeping content systems and communication workflows scalable and aligned with business objectives.',
+              'Beyond core engineering, I spearhead <strong>SEO initiatives and data-driven optimization</strong>—conducting market research, analyzing performance telemetry, and turning insights into measurable gains in reach and engagement. A vital pillar of my work is maintaining international relations with global partners and clients through high-stakes phone discussions and formal correspondence conducted with strong cultural intelligence.',
+              'I also represent and support organizations at <strong>international exhibitions and trade shows</strong>, managing on-site presentations, coordination, and specialized written and verbal technical interpretation between engineering teams and international stakeholders. Paired with strategic advisory on digital transformation and workflow optimization, this multidisciplinary approach guides digital ecosystems seamlessly from early concept through global delivery.'
+            ],
+            stack: [
+              'Software Architecture',
+              'Digital Platforms',
+              'Data-Driven SEO',
+              'Global Liaison',
+              'Technical Interpretation',
+              'Digital Strategy',
+              'Backend Services',
+              'Content Systems',
+              'Performance Telemetry',
+              'Exhibition Coordination',
+              'Digital Transformation',
+              'Cross-Cultural Comms'
+            ]
           },
           {
             period: 'APR 2025 — SEP 2025',
             role: 'Software Engineer (Industrial Automation)',
             org: 'Homayoun Co. · Karaj',
-            desc: 'Engineered a mission-critical factory automation platform (DRF, GraphQL, Vue.js) integrating AI computer vision, CQRS, async workers, and DDD/BDD pipelines—achieving zero data loss under heavy concurrent manufacturing loads alongside an audit-ready logging core.',
-            stack: ['Django REST', 'GraphQL', 'Vue.js', 'CQRS & DDD/BDD']
+            paragraphs: [
+              'At a large-scale paper manufacturing facility, I led the engineering of a custom <strong>industrial automation system powered by Django and Vue.js</strong>, integrating real-time AI computer vision and data-driven workflows to monitor and optimize shop-floor operations. Architected around <strong>Domain-Driven Design (DDD)</strong> principles, the backend orchestrated multi-component dataflows through resilient pipelines that guaranteed strict data consistency.',
+              'To modernize factory operations, I refactored a fragmented legacy codebase for long-term scalability while diving directly into <strong>hardware-level integrations</strong>—interfacing with industrial sensors, machine-vision cameras, and embedded systems across the production line. I paired <strong>Behavior-Driven Development (BDD)</strong> with disciplined <strong>DataOps</strong> practices so datasets were reliably collected, validated, versioned, and aligned with real-world operational scenarios.',
+              'On the infrastructure side, I automated hardened deployments across multiple <strong>Ubuntu Linux</strong> environments and navigated production <strong>MLOps workflows</strong> for deploying and monitoring live AI models. Working shoulder-to-shoulder with factory domain experts bridged physical manufacturing processes with clean software engineering—reinforcing how tight cross-functional collaboration turns raw operational data into dependable automation.'
+            ],
+            stack: [
+              'Django & Vue.js',
+              'Domain-Driven Design',
+              'Computer Vision',
+              'DataOps & MLOps',
+              'BDD',
+              'Ubuntu & Hardware I/O',
+              'Industrial Automation',
+              'Embedded Systems',
+              'Industrial Sensors',
+              'Legacy Refactoring',
+              'System Hardening',
+              'Real-Time Telemetry'
+            ]
           },
           {
             period: 'JAN 2025 — APR 2025',
             role: 'Django & Reliability Engineer',
             org: 'Behin Technology · Karaj',
-            desc: 'Led the zero-downtime migration from legacy Laravel to Django REST Framework serving thousands of daily multilingual requests; slashed API latency via query optimization and multi-layer caching while enforcing OWASP security controls.',
-            stack: ['Django REST', 'Legacy Migration', 'Caching & SQL', 'OWASP']
+            paragraphs: [
+              'I spearheaded the development of high-throughput <strong>Django applications powering AI-driven services</strong> across a multilingual ecosystem, engineered for high availability under real-time request loads. By redesigning core database models and streamlining API data-retrieval paths, I achieved a <strong>10% boost in query performance</strong> alongside a <strong>15% reduction in response times</strong> across high-traffic endpoints.',
+              'Security and operational resilience were central to the architecture: I enforced end-to-end data encryption, hardened authentication flows, and proactive vulnerability assessments to safeguard sensitive user data. Simultaneously, I diagnosed and eliminated deep backend bottlenecks, cutting system downtime by <strong>20%</strong> and keeping services uninterrupted during peak demand.',
+              'Working closely with cross-functional AI and product teams, I integrated machine-learning models smoothly into the platform and automated containerized server scaling via <strong>Docker</strong>. To safeguard long-term velocity, I authored comprehensive architectural workflows and engineering standards that empowered fellow developers to iterate confidently across every supported language.'
+            ],
+            stack: [
+              'Django REST',
+              'AI Model Integration',
+              'Docker',
+              'Query Optimization',
+              'Application Security',
+              'Multilingual Scale',
+              'Database Modeling',
+              'Data Encryption',
+              'Vulnerability Assessment',
+              'High Availability',
+              'Auto-Scaling',
+              'Technical Documentation'
+            ]
           },
           {
             period: 'MAY 2024 — JUN 2025',
             role: 'Python / Django Instructor & Mentor',
             org: 'NetCollege · Karaj',
-            desc: 'Designed and delivered an intensive 80-hour production-focused Django curriculum, mentoring developers through live debugging, clean architecture, and real-world API deployment.',
-            stack: ['Python', 'Django', '80h Bootcamp', 'Mentorship']
+            paragraphs: [
+              'I architected and delivered an intensive <strong>80-hour in-person Django bootcamp</strong> crafted to take aspiring developers from foundational concepts to production-grade backend engineering. The curriculum spanned relational database modeling, RESTful API architecture, authentication workflows, and real-world deployment pipelines.',
+              'Rejecting passive lectures in favor of <strong>hands-on, project-driven mastery</strong>, I guided cohorts as they built complete, fully functional web applications from the ground up—coaching them through live debugging, systematic troubleshooting, and performance tuning when confronting complex architectural edge cases.',
+              'To mirror real engineering teams, I cultivated an active, collaborative studio atmosphere with peer code reviews, group architecture discussions, and individualized 1-on-1 mentorship. Graduates emerged not only with strong technical fluency in Python and Django, but with the teamwork discipline and problem-solving confidence required to ship production software on day one.'
+            ],
+            stack: [
+              'Python',
+              'Django',
+              '80h Live Bootcamp',
+              'RESTful APIs',
+              'Debugging & Clean Code',
+              '1-on-1 Mentorship',
+              'Database Design',
+              'Auth Workflows',
+              'Production Deployment',
+              'Code Reviews',
+              'Curriculum Design',
+              'Troubleshooting'
+            ]
           },
           {
             period: 'JAN 2024 — OCT 2024',
-            role: 'Full-Stack Django & Infrastructure Developer',
+            role: 'Django & Infrastructure Developer',
             org: 'Independent Freelance Projects · Karaj',
-            desc: 'Delivered end-to-end Django & Vue.js platforms with real-time WebSocket channels, comprehensive unit test suites, Nginx reverse proxies, and custom DNS server orchestration.',
-            stack: ['Django', 'Vue.js', 'WebSockets', 'Nginx & DNS']
+            paragraphs: [
+              'I engineered dynamic web applications pairing <strong>Django</strong> backends with <strong>Vue.js</strong> interfaces to deliver responsive, interactive user experiences. By designing clean, well-documented RESTful APIs with real-time client-server synchronization, I ensured seamless data exchange between rich frontends and reliable backend services.',
+              'Collaborating closely with UI/UX designers and client teams, I translated product requirements into intuitive interfaces while establishing clear API contracts for smooth team integration. A major focus involved <strong>refactoring and modernizing legacy codebases</strong>—modularizing complex logic, eliminating technical debt, and achieving a <strong>15% improvement in application load times</strong>.',
+              'Guided by agile iteration cycles, I backed every release with thorough <strong>unit and integration testing</strong> alongside production server orchestration, ensuring high stability, rapid delivery, and extensible foundations ready for future growth.'
+            ],
+            stack: [
+              'Django',
+              'Vue.js',
+              'RESTful APIs',
+              'Legacy Refactoring',
+              'Unit & Integration Tests',
+              'Agile Delivery',
+              'Real-Time Sync',
+              'API Documentation',
+              'UI/UX Alignment',
+              'Code Modularization',
+              'Performance Tuning'
+            ]
           },
           {
             period: 'JUN 2023 — NOV 2023',
             role: 'Data Analyst & Automation Specialist',
             org: 'Fok Co. · Karaj',
-            desc: 'Built Python ETL and workflow automation pipelines that eliminated 15+ hours of manual weekly overhead, delivering executive operational dashboards in Power BI.',
-            stack: ['Python ETL', 'Workflow Automation', 'Power BI', 'Data Analysis']
+            paragraphs: [
+              'I led end-to-end analytical pipelines across manufacturing datasets, consolidating disparate records from <strong>MySQL databases, external APIs, and Excel workbooks</strong> into a single, validated source of truth that illuminated end-to-end operational performance.',
+              'Leveraging <strong>Python (Pandas, NumPy, Seaborn, and Matplotlib)</strong>, I systematically cleansed anomalies, missing values, and outliers before applying statistical modeling and visual diagnostics. The resulting trends and bottleneck discoveries directly drove a <strong>10% gain in production efficiency</strong>, enabling smarter resource allocation and measurable waste reduction.',
+              'To replace repetitive manual reporting, I built automated Python ETL and visualization scripts delivering real-time KPI dashboards—<strong>reclaiming 15+ hours every week</strong> while giving production managers timely, actionable intelligence through clear cross-functional communication.'
+            ],
+            stack: [
+              'Python (Pandas/NumPy)',
+              'MySQL & API ETL',
+              'Workflow Automation',
+              'Data Visualization',
+              'Statistical Analysis',
+              'KPI Reporting',
+              'Data Cleansing',
+              'Matplotlib & Seaborn',
+              'Production Analytics',
+              'Resource Optimization',
+              'Executive Insights'
+            ]
           },
           {
             period: 'JUN 2022 — JUN 2023',
-            role: 'Python Developer & Network Infrastructure Specialist',
-            org: 'Karaj Organization · Karaj',
-            desc: 'Developed internal Python automation modules, diagnosed network bottlenecks, and administered firewalls, switches, routers, and VPN infrastructure aligned with CompTIA A+, Network+, and Security+ standards.',
-            stack: ['Python', 'Firewalls & VPN', 'Network Ops', 'Security+']
+            role: 'Python Developer & Robotics Systems Optimization',
+            org: 'Karaj Cold-Storage Organization · Karaj',
+            paragraphs: [
+              'I engineered and fine-tuned <strong>Python-based robotic control and automation modules</strong>, streamlining core industrial workflows and boosting overall operational efficiency by <strong>5%</strong>. By optimizing algorithms governing sensor data ingestion, motion control, and real-time system feedback, I enhanced both execution speed and mechanical precision.',
+              'Complementing module development, I performed deep telemetry and log analysis across production lines to pinpoint latency bottlenecks—recalibrating motion-planning parameters and accelerating controller communication to cut operational delays and maximize line throughput.',
+              'Alongside technical delivery, I actively <strong>mentored junior developers</strong> in object-oriented architecture, modular design, and disciplined unit testing—fostering a high-reliability engineering culture tailored to the demanding constraints of physical robotic systems.'
+            ],
+            stack: [
+              'Python',
+              'Robotics Control',
+              'Log & Telemetry Analysis',
+              'Algorithm Optimization',
+              'OOP & Unit Testing',
+              'Team Mentorship',
+              'Sensor Processing',
+              'Motion Planning',
+              'Controller Comms',
+              'Bottleneck Diagnosis',
+              'Modular Architecture'
+            ]
           }
         ],
         fa: [
@@ -808,50 +930,166 @@
             period: 'آبان ۱۴۰۴ — تیر ۱۴۰۵',
             role: 'مهندس نرم‌افزار و راهبر ارتباطات فنی بین‌الملل',
             org: 'شرکت مهرسان · تهران',
-            desc: 'بازطراحی کامل پلتفرم قدیمی شرکت در نقشی چندوجهی با ترکیب توسعه نرم‌افزار، طراحی API مبتنی بر OpenAPI (Swagger)، امنیت API، معماری پایگاه داده و مدیریت ارتباطات و مذاکرات فنی بین‌المللی.',
-            stack: ['OpenAPI (Swagger)', 'API Security', 'Normalized SQL', 'Technical Specs']
+            paragraphs: [
+              'در نقطه تلاقی <strong>مهندسی نرم‌افزار، برندینگ دیجیتال و ارتباطات بین‌بازاری</strong> فعالیت می‌کنم و راهکارهای جامع دیجیتال را برای سازمان‌های فعال در محیط‌های متنوع طراحی و پیاده‌سازی می‌کنم. نقش من ترکیبی از توسعه فنی دقیق و اجرای خلاقانه است تا وب‌سایت‌ها، سرویس‌های بک‌اند و پلتفرم‌های دیجیتال بر پایه معماری تمیز بنا شوند و در عین حال جریان‌های محتوایی و ارتباطی مقیاس‌پذیر و هم‌راستا با اهداف کسب‌وکار باقی بمانند.',
+              'فراتر از توسعه هسته نرم‌افزار، راهبری پروژه‌های <strong>سئو (SEO) و بهینه‌سازی داده‌محور</strong> را بر عهده دارم؛ از پژوهش و گردآوری داده‌های عملکرد گرفته تا تحلیل شاخص‌ها و تبدیل آن‌ها به رشد ملموس در دیده شدن و تعامل کاربران. یکی از ارکان کلیدی مسئولیت من، حفظ و هدایت ارتباطات بین‌المللی با شرکا و مشتریان خارجی از طریق مذاکرات تلفنی حرفه‌ای و مکاتبات رسمی با درک عمیق فرهنگی است.',
+              'همچنین تجربه حضور و پشتیبانی فعال در <strong>نمایشگاه‌ها و رویدادهای تجاری بین‌المللی</strong> را دارم و در کنار ارائه خدمات تخصصی <strong>ترجمه کتبی و شفاهی فنی</strong> برای ایجاد ارتباط شفاف میان تیم‌های مهندسی، مدیران کسب‌وکار و شرکای بین‌المللی، مشاوره راهبردی در زمینه تحول دیجیتال و بهینه‌سازی جریان‌های کاری ارائه می‌دهم تا اکوسیستم‌های دیجیتال از ایده تا اجرا با انسجام و نتایج قابل‌سنجش پیش بروند.'
+            ],
+            stack: [
+              'معماری نرم‌افزار',
+              'پلتفرم‌های دیجیتال',
+              'سئو داده‌محور',
+              'ارتباطات بین‌الملل',
+              'ترجمه تخصصی فنی',
+              'استراتژی دیجیتال',
+              'سرویس‌های بک‌اند',
+              'سیستم‌های محتوایی',
+              'تحلیل داده عملکرد',
+              'نمایشگاه‌های بین‌المللی',
+              'تحول دیجیتال',
+              'مذاکرات بین‌فرهنگی'
+            ]
           },
           {
             period: 'فروردین ۱۴۰۴ — شهریور ۱۴۰۴',
             role: 'مهندس نرم‌افزار (اتوماسیون صنعتی و هوش مصنوعی)',
             org: 'شرکت همایون · کرج',
-            desc: 'طراحی و توسعه سامانه اختصاصی اتوماسیون صنعتی کارخانه تولید کاغذ با DRF، GraphQL و Vue.js همراه با پردازش تصویر مبتنی بر هوش مصنوعی، الگوی CQRS، صف‌های غیرهمزمان و پایپ‌لاین‌های DDD/BDD با تضمین صفر درصد اتلاف داده زیر بار هم‌زمان و فریم‌ورک لاگینگ آماده ممیزی.',
-            stack: ['Django REST', 'GraphQL', 'Vue.js', 'CQRS & DDD/BDD']
+            paragraphs: [
+              'به‌عنوان توسعه‌دهنده بک‌اند در یک کارخانه تولید کاغذ، هدایت توسعه یک <strong>سامانه اختصاصی اتوماسیون صنعتی با Django و Vue.js</strong> را بر عهده داشتم که با بهره‌گیری از بینایی ماشین مبتنی بر هوش مصنوعی و جریان‌های کاری داده‌محور، فعالیت‌های عملیاتی خط تولید را به‌صورت بلادرنگ پایش و بهینه می‌کرد. معماری بک‌اند بر پایه اصول <strong>Domain-Driven Design (DDD)</strong> طراحی شد تا جریان داده میان ماژول‌های مختلف با پایپ‌لاین‌های منسجم و بدون تناقض مدیریت شود.',
+              'در مسیر نوسازی سامانه، کدبیس قدیمی و ناکارآمد سیستم را برای افزایش کارایی و نگهداری‌پذیری بلندمدت بازآرایی (Refactor) کردم و هم‌زمان تجربه عملی عمیقی در <strong>یکپارچه‌سازی سطح سخت‌افزار</strong>—شامل سنسورها، دوربین‌های صنعتی و سیستم‌های نهفته (Embedded)—به دست آوردم. همچنین با به‌کارگیری <strong>Behavior-Driven Development (BDD)</strong> و اصول <strong>DataOps</strong>، فرآیند جمع‌آوری، اعتبارسنجی و نسخه‌بندی مجموعه‌داده‌ها را با سناریوهای واقعی تولید همگام ساختم.',
+              'در لایه زیرساخت، استقرار امن سامانه روی چندین سرور <strong>لینوکس (Ubuntu)</strong> را خودکارسازی و مقاوم‌سازی کردم و در جریان چرخه‌های <strong>MLOps</strong> برای استقرار و پایش مدل‌های هوش مصنوعی در محیط عملیاتی مشارکت داشتم. همکاری نزدیک با متخصصان فنی کارخانه، پیوند میان فرآیندهای فیزیکی تولید و مهندسی نرم‌افزار را برایم عمیق‌تر کرد و نشان داد هم‌افزایی تیم مهندسی و عملیات چگونه داده‌های باکیفیت را به اتوماسیون قابل اتکا تبدیل می‌کند.'
+            ],
+            stack: [
+              'Django & Vue.js',
+              'معماری DDD',
+              'بینایی ماشین (AI)',
+              'DataOps & MLOps',
+              'روش‌شناسی BDD',
+              'Ubuntu و سخت‌افزار',
+              'اتوماسیون صنعتی',
+              'سیستم‌های نهفته',
+              'سنسور و دوربین صنعتی',
+              'بازآرایی کدبیس قدیمی',
+              'مقاوم‌سازی سرور',
+              'پایش بلادرنگ'
+            ]
           },
           {
             period: 'دی ۱۴۰۳ — فروردین ۱۴۰۴',
             role: 'توسعه‌دهنده ارشد Django و مهندس پایداری',
             org: 'فناوری بهین · کرج',
-            desc: 'هدایت مهاجرت بی‌وقفه از سیستم قدیمی Laravel به Django REST Framework برای پردازش هزاران درخواست چندزبانه روزانه؛ کاهش چشمگیر زمان پاسخ API با بهینه‌سازی کوئری‌ها، کشینگ چندلایه، TDD و پیاده‌سازی استانداردهای امنیتی OWASP.',
-            stack: ['Django REST', 'Legacy Migration', 'Caching & SQL', 'OWASP']
+            paragraphs: [
+              'هدایت توسعه اپلیکیشن‌های مبتنی بر <strong>Django برای سرویس‌های هوش مصنوعی</strong> در یک محیط چندزبانه و پرترافیک را با تمرکز بر مقیاس‌پذیری و پایداری بر عهده داشتم. با بازطراحی مدل‌های پایگاه داده و بهینه‌سازی مسیرهای بازیابی داده در APIها، موفق شدم <strong>کارایی کوئری‌ها را ۱۰٪ بهبود</strong> داده و <strong>زمان پاسخ‌گویی اندپوینت‌های پرترافیک را ۱۵٪ کاهش</strong> دهم.',
+              'امنیت و تاب‌آوری زیرساخت از اولویت‌های اصلی بود؛ با پیاده‌سازی رمزنگاری داده‌ها، مکانیزم‌های احراز هویت امن و ارزیابی مستمر آسیب‌پذیری‌ها از یکپارچگی داده‌های حساس کاربران محافظت کردم. علاوه بر این، با شناسایی و رفع گلوگاه‌های عملکردی در لایه بک‌اند، <strong>زمان از دسترس خارج شدن سیستم (Downtime) را ۲۰٪ کاهش</strong> دادم تا سرویس‌دهی در ساعات اوج مصرف بدون وقفه ادامه یابد.',
+              'در تعامل مستمر با تیم‌های بین‌تخصصی، مدل‌های هوش مصنوعی را به‌صورت یکپارچه وارد پلتفرم کردم و فرآیند مقیاس‌پذیری خودکار کانتینرها و سرورها را با <strong>Docker</strong> بهینه ساختم. همچنین با مستندسازی دقیق جریان‌های فنی و استانداردهای توسعه، مسیر یادگیری و توسعه آتی پلتفرم را برای سایر اعضای تیم هموار کردم.'
+            ],
+            stack: [
+              'Django REST',
+              'یکپارچه‌سازی مدل‌های AI',
+              'Docker',
+              'بهینه‌سازی کوئری',
+              'امنیت کاربردی',
+              'مقیاس‌پذیری چندزبانه',
+              'مدل‌سازی دیتابیس',
+              'رمزنگاری داده‌ها',
+              'ارزیابی آسیب‌پذیری',
+              'دسترس‌پذیری بالا',
+              'مقیاس‌پذیری خودکار',
+              'مستندسازی فنی'
+            ]
           },
           {
             period: 'اردیبهشت ۱۴۰۳ — خرداد ۱۴۰۴',
             role: 'مدرس و منتور تخصصی Python / Django',
             org: 'نت‌کالج (NetCollege) · کرج',
-            desc: 'طراحی و تدریس دوره جامع ۸۰ ساعته حضوری جنگو با تمرکز بر پروژه‌های واقعی، منتورینگ مستقیم، مهارت‌های عیب‌یابی (Debugging) و اصول معماری تمیز.',
-            stack: ['Python', 'Django', '80h Bootcamp', 'Mentorship']
+            paragraphs: [
+              'یک دوره آموزشی حضوری و جامع <strong>۸۰ ساعته Django</strong> را طراحی و تدریس کردم تا فراگیران را با مفاهیم عمیق و کاربردی توسعه بک‌اند آشنا کنم. سرفصل‌های این دوره تمامی ارکان کلیدی از جمله طراحی پایگاه داده، توسعه API، احراز هویت و استقرار (Deployment) را پوشش می‌داد تا دانشجویان برای ورود به پروژه‌های واقعی کاملاً آماده شوند.',
+              'در طول دوره تمرکز اصلی بر <strong>یادگیری عملی و پروژه‌محور</strong> بود؛ به‌طوری که فراگیران اپلیکیشن‌های وب کامل و عملیاتی را از صفر پیاده‌سازی کردند. در تمامی مراحل—از راه‌اندازی اولیه پروژه و پیکربندی دیتابیس تا پیاده‌سازی RESTful APIها و دیباگینگ مسائل پیچیده—در کنار آن‌ها بودم تا مهارت حل مسئله و عیب‌یابی حرفه‌ای را در آن‌ها تقویت کنم.',
+              'همچنین با ایجاد فضای تعاملی، بحث‌های گروهی، بازبینی زنده کدها و منتورینگ فردی، چالش‌های تخصصی هر فراگیر در زمینه معماری تمیز و بهینه‌سازی کد را برطرف کردم تا خروجی دوره توسعه‌دهندگانی باشد که هم از نظر فنی مسلط هستند و هم توانایی کار تیمی موثر در صنعت را دارند.'
+            ],
+            stack: [
+              'Python',
+              'Django',
+              'دوره حضوری ۸۰ ساعته',
+              'RESTful APIs',
+              'دیباگینگ و کد تمیز',
+              'منتورینگ تخصصی',
+              'طراحی پایگاه داده',
+              'احراز هویت کاربران',
+              'استقرار پروژه (Deploy)',
+              'بازبینی کد (Code Review)',
+              'تدوین سرفصل آموزشی',
+              'عیب‌یابی و حل مسئله'
+            ]
           },
           {
             period: 'دی ۱۴۰۲ — مهر ۱۴۰۳',
-            role: ' توسعه‌دهنده Django',
+            role: 'توسعه‌دهنده Django و زیرساخت',
             org: 'پروژه‌های فریلنسری · کرج',
-            desc: 'توسعه اپلیکیشن‌های پویا با Django و Vue.js، بازآرایی کدبیس‌ها، پیاده‌سازی قابلیت‌های بلادرنگ مبتنی بر WebSocket، نوشتن تست‌های واحد و پیکربندی Reverse Proxy و سرور DNS.',
-            stack: ['Django', 'Vue.js', 'WebSockets', 'Nginx & DNS']
+            paragraphs: [
+              'اپلیکیشن‌های وب پویا را با ترکیب <strong>Django</strong> در سمت سرور و <strong>Vue.js</strong> در سمت کاربر توسعه دادم تا رابط‌های کاربری واکنش‌گرا و تعاملی خلق شوند. با طراحی و پیاده‌سازی RESTful APIهای استاندارد و ارتباط بلادرنگ میان کلاینت و سرور، تبادل روان و مطمئن داده‌ها را تضمین کردم.',
+              'همکاری نزدیک با تیم‌های طراحی UI/UX و تدوین مستندات شفاف API باعث شد تجربه کاربری با الزامات فنی کاملاً هم‌راستا شود. بخش مهمی از فعالیت من شامل <strong>بازآرایی و بهینه‌سازی کدبیس‌های قدیمی</strong>، ماژولارسازی توابع پیچیده و کاهش بدهی فنی بود که مستقیماً به <strong>بهبود ۱۵ درصدی سرعت بارگذاری اپلیکیشن</strong> منجر شد.',
+              'با به‌کارگیری متدولوژی‌های چابک (Agile) و اجرای دقیق <strong>تست‌های واحد (Unit Testing) و یکپارچه‌سازی</strong>، پایداری بالای نرم‌افزار در هر چرخه انتشار تضمین شد تا سیستم‌ها با اطمینان کامل و قابلیت توسعه آسان در اختیار کسب‌وکارها قرار گیرند.'
+            ],
+            stack: [
+              'Django',
+              'Vue.js',
+              'RESTful APIs',
+              'بازآرایی کدبیس',
+              'تست واحد و یکپارچه',
+              'توسعه چابک',
+              'به‌روزرسانی بلادرنگ',
+              'مستندسازی API',
+              'هم‌راستایی UI/UX',
+              'ماژولارسازی کد',
+              'بهینه‌سازی سرعت لود'
+            ]
           },
           {
             period: 'خرداد ۱۴۰۲ — آبان ۱۴۰۲',
             role: 'تحلیل‌گر داده و متخصص اتوماسیون فرآیند',
             org: 'شرکت فوک · کرج',
-            desc: 'اجرای تحلیل‌های جامع داده با پایتون، خودکارسازی جریان‌های کاری که منجر به صرفه‌جویی ۱۵ ساعت کار دستی در هفته شد، و ارائه داشبوردهای تصمیم‌سازی مدیریتی با Power BI.',
-            stack: ['Python ETL', 'Workflow Automation', 'Power BI', 'Data Analysis']
+            paragraphs: [
+              'تحلیل‌های جامع و سرتاسری داده را روی مجموعه‌داده‌های تولید انجام دادم و اطلاعات پراکنده در <strong>پایگاه‌های داده MySQL، APIها و فایل‌های اکسل</strong> را یکپارچه کردم تا تصویری واحد، دقیق و قابل اتکا از عملکرد فرآیندهای تولید شکل بگیرد.',
+              'با استفاده از کتابخانه‌های پایتون از جمله <strong>Pandas، NumPy و Seaborn</strong>، داده‌ها را پاک‌سازی و پیش‌پردازش کردم و با بهره‌گیری از تکنیک‌های آماری و مصورسازی‌های تحلیلی، الگوها و همبستگی‌های کلیدی را استخراج کردم که مستقیماً به <strong>۱۰٪ افزایش بهره‌وری تولید</strong>، کاهش ضایعات و بهینه‌سازی تخصیص منابع منجر شد.',
+              'علاوه بر تحلیل داده‌های تاریخی، با نوشتن اسکریپت‌های اختصاصی پایتون و استفاده از Matplotlib و Seaborn، فرآیند تولید گزارش‌های مدیریتی را خودکارسازی کردم؛ اقدامی که <strong>۱۵ ساعت در هفته از زمان پردازش دستی داده‌ها صرفه‌جویی</strong> ایجاد کرد و تصمیم‌گیری مدیران تولید را بر پایه اطلاعات لحظه‌ای و دقیق تسریع بخشید.'
+            ],
+            stack: [
+              'Python (Pandas/NumPy)',
+              'یکپارچه‌سازی MySQL و API',
+              'اتوماسیون گزارش‌گیری',
+              'مصورسازی داده',
+              'تحلیل آماری',
+              'بهینه‌سازی تولید',
+              'پاک‌سازی داده',
+              'Matplotlib & Seaborn',
+              'تحلیل داده‌های صنعتی',
+              'بهینه‌سازی منابع',
+              'گزارش‌های مدیریتی'
+            ]
           },
           {
             period: 'خرداد ۱۴۰۱ — خرداد ۱۴۰۲',
-            role: 'توسعه‌دهنده Python و کارشناس زیرساخت شبکه',
+            role: 'توسعه‌دهنده Python و بهینه‌سازی سیستم‌های رباتیک',
             org: 'سازمان سردخانه کرج · کرج',
-            desc: 'توسعه و بهینه‌سازی ماژول‌های اتوماسیون اداری با پایتون، تحلیل گلوگاه‌های شبکه، پیکربندی و نگهداری سرورها، فایروال‌ها، سوئیچ‌ها، روترها و شبکه‌های VPN هم‌راستا با استانداردهای CompTIA A+، Network+ و Security+.',
-            stack: ['Python', 'Firewalls & VPN', 'Network Ops', 'Security+']
+            paragraphs: [
+              'ماژول‌های نرم‌افزاری سیستم‌های رباتیک را با استفاده از <strong>Python</strong> توسعه داده و بهینه‌سازی کردم تا کارایی فرآیندهای خودکار ارتقا یابد. با طراحی ماژول‌های مقیاس‌پذیر و بهبود الگوریتم‌های پردازش داده سنسورها، کنترل حرکت و بازخورد سیستم، <strong>بهره‌وری عملیاتی مجموعه ۵٪ افزایش</strong> یافت و عملکرد ربات‌ها روان‌تر و دقیق‌تر شد.',
+              'در راستای بهینه‌سازی مستمر، تحلیل عمیقی روی لاگ‌های خط تولید و شاخص‌های عملکرد انجام دادم تا گلوگاه‌های ایجادکننده تأخیر شناسایی شوند؛ با تنظیم دقیق پارامترهای برنامه‌ریزی حرکت و تسریع ارتباط میان ربات و کنترلرها، زمان توقف خط کاهش یافت و توان عملیاتی افزایش پیدا کرد.',
+              'در کنار توسعه فنی، نقش فعالی در <strong>منتورینگ توسعه‌دهندگان تازه‌کار</strong> ایفا کردم و با آموزش اصول طراحی شیءگرا (OOP)، کدنویسی ماژولار و اهمیت تست واحد (Unit Testing)، فرهنگ کیفیت و یادگیری مستمر را برای تضمین پایداری سیستم‌های رباتیک در تیم نهادینه ساختم.'
+            ],
+            stack: [
+              'Python',
+              'سیستم‌های رباتیک',
+              'تحلیل لاگ خط تولید',
+              'بهینه‌سازی الگوریتم',
+              'شیءگرایی و Unit Test',
+              'منتورینگ تیم',
+              'پردازش داده سنسور',
+              'برنامه‌ریزی حرکت ربات',
+              'ارتباط با کنترلرها',
+              'شناسایی گلوگاه‌ها',
+              'طراحی ماژولار'
+            ]
           }
         ]
       }
@@ -877,6 +1115,21 @@
 
     function formatText(str, lang = state.lang) {
       return escapeHTML(localizeDigits(str, lang));
+    }
+
+    function formatRichParagraph(htmlStr, lang = state.lang) {
+      const localized = localizeDigits(htmlStr, lang);
+      // Preserve intentional <strong> emphasis tags while escaping everything else
+      return localized
+        .split(/(<strong>.*?<\/strong>)/g)
+        .map(part => {
+          const match = part.match(/^<strong>(.*)<\/strong>$/);
+          if (match) {
+            return `<strong>${escapeHTML(match[1])}</strong>`;
+          }
+          return escapeHTML(part);
+        })
+        .join('');
     }
 
     function applyTheme(theme) {
@@ -964,14 +1217,16 @@
       document.getElementById('roles-count').textContent = localizeDigits(t.rolesCountLabel(roles.length));
 
       document.getElementById('experience-grid').innerHTML = roles.map(item => `
-        <article class="surface-card p-6 flex flex-col justify-between">
+        <article class="surface-card p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech mb-2.5" style="color: var(--accent-secondary);">
               <span>${formatText(item.period)}</span>
               <span style="color: var(--text-muted);">${formatText(item.org)}</span>
             </div>
-            <h3 class="text-lg sm:text-xl font-bold mb-2.5">${formatText(item.role)}</h3>
-            <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">${formatText(item.desc)}</p>
+            <h3 class="text-lg sm:text-2xl font-bold mb-4">${formatText(item.role)}</h3>
+            <div class="role-prose space-y-3.5 text-xs sm:text-sm ${isEn ? 'leading-relaxed' : 'leading-loose'} mb-6" style="color: var(--text-secondary);">
+              ${item.paragraphs.map(p => `<p>${formatRichParagraph(p)}</p>`).join('')}
+            </div>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-4 hairline-t">
             ${item.stack.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
