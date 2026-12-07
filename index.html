@@ -395,6 +395,51 @@
       flex-shrink: 0;
     }
 
+    /* Section "More / Dedicated Page" UI/UX Navigation Action */
+    .section-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.05rem;
+      border-radius: 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .section-more-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-secondary);
+      color: var(--accent-primary);
+      box-shadow: 0 8px 20px -6px rgba(168, 139, 98, 0.28);
+    }
+
+    [data-theme="dark"] .section-more-link:hover {
+      color: var(--palette-off-white);
+      border-color: var(--accent-secondary);
+    }
+
+    .section-more-link .more-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-secondary);
+      transition: transform 0.2s ease;
+    }
+
+    .section-more-link:hover .more-arrow {
+      transform: translateX(3px);
+    }
+
+    html[dir="rtl"] .section-more-link:hover .more-arrow {
+      transform: translateX(-3px);
+    }
+
     /* Hub Cards for Book Reviews (Goodreads) & Tutorials (YouTube) above Contact */
     .hub-portal-card {
       position: relative;
@@ -598,7 +643,6 @@
 
     html[lang="fa"] #contact-form-card #inquiry-tabs {
       gap: 0.625rem;
-      margin-bottom: 1.75rem;
     }
 
     html[lang="fa"] #contact-form-card .inquiry-tab-btn {
@@ -626,7 +670,6 @@
     }
 
     html[lang="fa"] #contact-form-card .contact-submit-row {
-      border-top: 1px solid var(--border-hairline);
       padding-top: 1.25rem;
       margin-top: 0.5rem;
     }
@@ -1833,9 +1876,20 @@
     <!-- 02 · ABOUT -->
     <section id="about" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12">
-          <span class="section-index mb-2" data-typewriter="02 // ABOUT" data-typewriter-en="02 // ABOUT" data-typewriter-fa="۰۲ // درباره من">02 // ABOUT</span>
-          <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold"></h2>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="section-index mb-2" data-typewriter="02 // ABOUT" data-typewriter-en="02 // ABOUT" data-typewriter-fa="۰۲ // درباره من">02 // ABOUT</span>
+            <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold"></h2>
+          </div>
+          <a href="about.html" id="about-more-btn" class="section-more-link self-start sm:self-auto">
+            <span></span>
+            <span class="more-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
         </div>
 
         <div class="space-y-8">
@@ -1852,13 +1906,24 @@
 
           <!-- Standalone Work Experience & Career Milestones Section (03 · EXPERIENCE) -->
           <div id="experience-block" class="pt-10 mt-6 hairline-t">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div class="text-start">
                 <span class="section-index mb-2" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
                 <span id="about-timeline-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">CAREER TRACK // 2022 — 2026</span>
                 <h3 id="about-timeline-title" class="text-2xl sm:text-3xl font-bold"></h3>
               </div>
-              <span id="about-timeline-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
+              <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+                <span id="about-timeline-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card"></span>
+                <a href="experience.html" id="experience-more-btn" class="section-more-link">
+                  <span></span>
+                  <span class="more-arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
             </div>
 
             <div id="about-timeline" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -1870,10 +1935,21 @@
     <!-- 04 · SKILLS -->
     <section id="skills" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <span class="section-index mb-2" data-typewriter="04 // SKILLS" data-typewriter-en="04 // SKILLS" data-typewriter-fa="۰۴ // مهارت‌ها">04 // SKILLS</span>
-          <h2 id="skills-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
-          <p id="skills-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div class="max-w-2xl">
+            <span class="section-index mb-2" data-typewriter="04 // SKILLS" data-typewriter-en="04 // SKILLS" data-typewriter-fa="۰۴ // مهارت‌ها">04 // SKILLS</span>
+            <h2 id="skills-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
+            <p id="skills-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <a href="skills.html" id="skills-more-btn" class="section-more-link self-start sm:self-auto">
+            <span></span>
+            <span class="more-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
         </div>
 
         <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1891,7 +1967,18 @@
             <h2 id="projects-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
             <p id="projects-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
           </div>
-          <span id="projects-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card self-start sm:self-auto"></span>
+          <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <span id="projects-count" class="font-mono-tech text-xs px-3 py-1.5 rounded-md surface-card"></span>
+            <a href="projects.html" id="projects-more-btn" class="section-more-link">
+              <span></span>
+              <span class="more-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
@@ -1903,10 +1990,21 @@
     <!-- 06 · ARTICLES -->
     <section id="articles" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <span class="section-index mb-2" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات">06 // ARTICLES</span>
-          <h2 id="articles-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
-          <p id="articles-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div class="max-w-2xl">
+            <span class="section-index mb-2" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات">06 // ARTICLES</span>
+            <h2 id="articles-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
+            <p id="articles-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          </div>
+          <a href="articles.html" id="articles-more-btn" class="section-more-link self-start sm:self-auto">
+            <span></span>
+            <span class="more-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
         </div>
 
         <div id="articles-list" class="divide-y" style="border-color: var(--border-hairline);">
@@ -2038,7 +2136,7 @@
             <div class="pt-5 hairline-t flex items-center justify-between gap-4">
               <span id="hub-web-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">web.html · APIs &amp; Web Apps</span>
               <a
-                href="#contact"
+                href="#contact-form-card"
                 data-preset-inquiry="project"
                 data-preset-context="Website & Web Application Engineering"
                 id="hub-web-cta"
@@ -2081,7 +2179,7 @@
             <div class="pt-5 hairline-t flex items-center justify-between gap-4">
               <span id="hub-interview-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">mock-interview.html · 1-on-1 Prep</span>
               <a
-                href="#contact"
+                href="#contact-form-card"
                 id="hub-interview-cta"
                 class="hub-portal-external-cta btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 shrink-0"
               >
@@ -2102,12 +2200,12 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Full-Row Section Header -->
         <div class="w-full pb-8 mb-8 hairline-b">
-          <span class="section-index mb-2" data-typewriter="09 // CONTACT" data-typewriter-en="09 // CONTACT" data-typewriter-fa="۰۹ // ارتباط">09 // CONTACT</span>
+          <span class="section-index mb-2" data-typewriter="07 // CONTACT" data-typewriter-en="07 // CONTACT" data-typewriter-fa="۰۷ // ارتباط">07 // CONTACT</span>
           <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold mb-2"></h2>
-          <p id="contact-desc" class="w-full text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          <span id="contact-desc" class="w-full text-sm sm:text-base" style="color: var(--text-secondary);"></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
 
           <!-- Left Info Column -->
           <div class="lg:col-span-5 flex flex-col justify-between space-y-6 h-full">
@@ -2280,11 +2378,11 @@
           </div>
 
           <!-- Right Interactive Formspree Form -->
-          <div class="lg:col-span-7 flex flex-col self-start lg:h-[90%]">
-            <div id="contact-form-card" class="surface-card p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div class="lg:col-span-7 flex flex-col h-full">
+            <div id="contact-form-card" class="surface-card p-6 sm:p-8 h-full flex flex-col justify-between">
               <!-- Request Type Segmented Tabs -->
               <label id="contact-type-label" class="block text-xs font-mono-tech uppercase tracking-wider mb-3" style="color: var(--text-secondary);"></label>
-              <div id="inquiry-tabs" class="grid grid-cols-2 gap-2" role="tablist">
+              <div id="inquiry-tabs" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" role="tablist">
                 <!-- Populated dynamically via JS -->
               </div>
               <form id="contact-form" action="https://formspree.io/f/xjyrbdkw" method="POST" class="space-y-4 flex-1 flex flex-col justify-between">
@@ -2451,6 +2549,7 @@
           heroCtaPrimary: 'Explore Case Studies',
           heroCtaSecondary: 'Start a Conversation',
           aboutHeading: 'Engineering Philosophy & Background',
+          aboutMoreCta: 'More About Me',
           aboutParagraphs: [
             'I am Parsa Parvizi, a Software Engineer specializing in backend engineering, system design, relational database architecture, and secure software development. Over multiple years across industrial automation, enterprise SaaS, and high-traffic platforms, I have led legacy migrations, engineered concurrent-safe pipelines, and hardened production infrastructures.',
             'Bridging low-level technical precision with strategic execution (MBA & PMP) and international business communication, I translate ambiguous operational bottlenecks into measurable, maintainable, and audit-ready engineering solutions.'
@@ -2483,6 +2582,7 @@
           aboutTimelineKicker: 'CAREER TRACK // 2022 — 2026',
           aboutTimelineTitle: 'Work Experience & Career Milestones',
           aboutTimelineCount: (n) => `${n} ROLES`,
+          experienceMoreCta: 'Full Experience',
           aboutTimeline: [
             {
               period: 'NOV 2025 — JUL 2026',
@@ -2529,12 +2629,15 @@
           ],
           skillsHeading: 'Technical Stack, Security & Management Domains',
           skillsDesc: 'A multidisciplinary matrix spanning backend engineering, systems programming, cybersecurity, cloud DevOps, and certified program management.',
+          skillsMoreCta: 'Explore All Skills',
           projectsHeading: 'Selected Engineering Case Studies',
           projectsDesc: 'Production architectures, system designs, database schemas, and engineering trade-offs across backend, distributed systems, and open-source tools.',
           projectsCountLabel: (n) => `${n} CASE STUDIES`,
+          projectsMoreCta: 'All Projects',
           viewCaseStudy: 'View Case Study',
           articlesHeading: 'Technical Articles & Architecture Notes',
           articlesDesc: 'Deep dives into distributed systems, industrial computer vision pipelines, database modeling, and production reliability.',
+          articlesMoreCta: 'All Articles',
           readArticle: 'Read Article',
           hubHeading: 'Book Reviews, Tutorials, Web Apps & Mock Interviews',
           hubDesc: 'Explore my book reviews, video tutorials, custom website & web application services, and 1-on-1 technical mock interview sessions.',
@@ -2581,6 +2684,11 @@
               dynamicLabel: 'Target Role & Interview Focus',
               dynamicPlaceholder: 'e.g. Backend / System Design / Rust / Database Mock Session'
             },
+            course_registration: {
+              label: 'Course Registration',
+              dynamicLabel: 'Course Title & Current Experience Level',
+              dynamicPlaceholder: 'e.g. Production Python & Django Architecture (80-Hour Track)'
+            },
             collaboration: {
               label: 'Collaboration / Hiring',
               dynamicLabel: 'Organization / Role Type',
@@ -2618,6 +2726,7 @@
           heroCtaPrimary: 'بررسی مطالعات موردی پروژه‌ها',
           heroCtaSecondary: 'درخواست همکاری یا منتورینگ',
           aboutHeading: 'فلسفه مهندسی و سوابق حرفه‌ای',
+          aboutMoreCta: 'اطلاعات بیشتر درباره من',
           aboutParagraphs: [
             'من پارسا پرویزی هستم؛ مهندس نرم‌افزار با تمرکز تخصصی بر مهندسی بک‌اند، طراحی سیستم، معماری پایگاه‌های داده رابطه‌ای و توسعه امن نرم‌افزار. در طول مسیر حرفه‌ای خود در حوزه‌های اتوماسیون صنعتی، پلتفرم‌های سازمانی و سیستم‌های پرترافیک، مهاجرت از سیستم‌های قدیمی (Legacy)، طراحی پایپ‌لاین‌های هم‌زمان بدون از دست رفتن داده و مقاوم‌سازی زیرساخت‌ها را هدایت کرده‌ام.',
             'با پیوند دادن دقت فنی در سطح کد و معماری با دیدگاه تحلیلی و ارتباطات بین‌المللی، چالش‌های پیچیده کسب‌وکار و عملیات را به راهکارهای فنی قابل نگهداری، سریع و آماده ممیزی تبدیل می‌کنم.'
@@ -2650,6 +2759,7 @@
           aboutTimelineKicker: 'مسیر حرفه‌ای // ۱۴۰۱ — ۱۴۰۵',
           aboutTimelineTitle: 'سوابق کاری و دستاوردهای حرفه‌ای',
           aboutTimelineCount: (n) => `${n} جایگاه شغلی`,
+          experienceMoreCta: 'مشاهده جزئیات سوابق',
           aboutTimeline: [
             {
               period: 'آبان ۱۴۰۴ — تیر ۱۴۰۵',
@@ -2696,12 +2806,15 @@
           ],
           skillsHeading: 'پشته فناوری، امنیت سایبری و مدیریت برنامه',
           skillsDesc: 'ترکیبی جامع از مهندسی بک‌اند، برنامه‌نویسی سیستمی با Rust، امنیت تهاجمی و دفاعی، دواپس ابری و مدیریت پروژه استاندارد.',
+          skillsMoreCta: 'مشاهده همه مهارت‌ها',
           projectsHeading: 'مطالعات موردی و پروژه‌های منتخب',
           projectsDesc: 'معماری‌های عملیاتی، طراحی سیستم، ساختار پایگاه داده و تصمیمات مهندسی در حوزه‌های بک‌اند، سیستم‌های توزیع‌شده و ابزارهای متن‌باز.',
           projectsCountLabel: (n) => `${n} مطالعه موردی`,
+          projectsMoreCta: 'همه پروژه‌ها',
           viewCaseStudy: 'مشاهده مطالعه موردی',
           articlesHeading: 'مقالات فنی و یادداشت‌های معماری',
           articlesDesc: 'بررسی عمیق سیستم‌های توزیع‌شده، پایپ‌لاین‌های بینایی ماشین صنعتی، مدل‌سازی داده و پایداری در محیط عملیاتی.',
+          articlesMoreCta: 'همه مقالات',
           readArticle: 'مطالعه مقاله',
           hubHeading: 'مرور کتاب، آموزش‌ها، وب‌سایت/وب‌اپلیکیشن و مصاحبه آزمایشی',
           hubDesc: 'دسترسی به مرور کتاب‌ها، آموزش‌های ویدیویی، بخش ویژه طراحی وب‌سایت و وب‌اپلیکیشن و جلسات مصاحبه فنی آزمایشی (Mock Interview).',
@@ -2747,6 +2860,11 @@
               label: 'مصاحبه آزمایشی',
               dynamicLabel: 'سمت هدف و محور مصاحبه آزمایشی',
               dynamicPlaceholder: 'مثلاً: مهندسی بک‌اند، طراحی سیستم، پایگاه داده یا امنیت'
+            },
+            course_registration: {
+              label: 'ثبت‌نام دوره',
+              dynamicLabel: 'نام دوره آموزشی و سطح فعلی شما',
+              dynamicPlaceholder: 'مثلاً: دوره جامع Python و Django (۸۰ ساعته) · سطح متوسط'
             },
             collaboration: {
               label: 'درخواست همکاری',
@@ -3524,6 +3642,9 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       };
 
       setTextIfExists('about-heading', t.aboutHeading);
+      const aboutMoreSpan = document.querySelector('#about-more-btn span:first-child');
+      if (aboutMoreSpan) aboutMoreSpan.textContent = localizeDigits(t.aboutMoreCta);
+
       const aboutParagraphsEl = document.getElementById('about-paragraphs');
       if (aboutParagraphsEl) {
         aboutParagraphsEl.innerHTML = t.aboutParagraphs
@@ -3540,6 +3661,8 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         'about-timeline-count',
         typeof t.aboutTimelineCount === 'function' ? t.aboutTimelineCount(t.aboutTimeline.length) : ''
       );
+      const expMoreSpan = document.querySelector('#experience-more-btn span:first-child');
+      if (expMoreSpan) expMoreSpan.textContent = localizeDigits(t.experienceMoreCta);
 
       const timelineEl = document.getElementById('about-timeline');
       if (timelineEl) {
@@ -3607,6 +3730,8 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
       document.getElementById('skills-heading').textContent = localizeDigits(t.skillsHeading);
       document.getElementById('skills-desc').textContent = localizeDigits(t.skillsDesc);
+      const skillsMoreSpan = document.querySelector('#skills-more-btn span:first-child');
+      if (skillsMoreSpan) skillsMoreSpan.textContent = localizeDigits(t.skillsMoreCta);
 
       document.getElementById('skills-grid').innerHTML = PORTFOLIO_DATA.skills.map(group => `
         <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
@@ -3632,6 +3757,8 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         ? t.projectsCountLabel(PORTFOLIO_DATA.projects.length)
         : `${PORTFOLIO_DATA.projects.length}`;
       document.getElementById('projects-count').textContent = localizeDigits(countText);
+      const projectsMoreSpan = document.querySelector('#projects-more-btn span:first-child');
+      if (projectsMoreSpan) projectsMoreSpan.textContent = localizeDigits(t.projectsMoreCta);
 
       document.getElementById('projects-grid').innerHTML = PORTFOLIO_DATA.projects.map(project => {
         const content = isEn ? project.en : project.fa;
@@ -3693,6 +3820,8 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
       document.getElementById('articles-heading').textContent = localizeDigits(t.articlesHeading);
       document.getElementById('articles-desc').textContent = localizeDigits(t.articlesDesc);
+      const articlesMoreSpan = document.querySelector('#articles-more-btn span:first-child');
+      if (articlesMoreSpan) articlesMoreSpan.textContent = localizeDigits(t.articlesMoreCta);
 
       document.getElementById('articles-list').innerHTML = PORTFOLIO_DATA.articles.map(article => {
         const content = isEn ? article.en : article.fa;
@@ -4091,7 +4220,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         setMobileMenuState(!isCurrentlyOpen);
       });
 
-      // Close Mobile Navigation when clicking outside
+      // Close mobile drawer when clicking outside header/drawer
       document.addEventListener('click', (e) => {
         const nav = document.getElementById('mobile-nav');
         const menuBtn = document.getElementById('mobile-menu-btn');
@@ -4100,6 +4229,13 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       });
 
+      // Modal Close Listeners
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectCaseStudy);
+      document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectCaseStudy);
+      document.getElementById('close-reader-modal').addEventListener('click', closeReaderModal);
+      document.getElementById('reader-modal-backdrop').addEventListener('click', closeReaderModal);
+
+      // Escape Key Handler for Modals & Mobile Drawer
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeProjectCaseStudy();
@@ -4108,177 +4244,236 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       });
 
-      // Copy Email Button
-      document.getElementById('copy-email-btn').addEventListener('click', function () {
-        copyTextFallback('parsacodingsoftware@gmail.com', this);
+      // Copy Email with Clipboard API + Fallback
+      document.getElementById('copy-email-btn').addEventListener('click', (e) => {
+        const email = 'parsacodingsoftware@gmail.com';
+        const btn = e.currentTarget;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+          }).catch(() => copyTextFallback(email, btn));
+        } else {
+          copyTextFallback(email, btn);
+        }
       });
 
-      // Preset Inquiry Type & Context from Hub Buttons
-      document.querySelectorAll('[data-preset-inquiry]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const inquiryKey = btn.getAttribute('data-preset-inquiry');
-          const presetContext = btn.getAttribute('data-preset-context') || '';
-          if (inquiryKey && PORTFOLIO_DATA.ui[state.lang]?.inquiryTypes[inquiryKey]) {
-            state.inquiryType = inquiryKey;
+      // Floating Scroll-to-Top & Scroll Depth Telemetry
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const scrollPercentLabel = document.getElementById('scroll-percent-label');
+
+      const updateScrollTelemetry = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        if (scrollPercentLabel) {
+          scrollPercentLabel.textContent = localizeDigits(`${pct}%`);
+        }
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle('is-visible', scrollTop > 320);
+        }
+      };
+
+      window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
+      window.addEventListener('resize', updateScrollTelemetry, { passive: true });
+      updateScrollTelemetry();
+
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+      }
+
+      // Initialize Formspree
+      initFormspreeHandler();
+
+      // Preset inquiry type & context from hub cards (e.g. Website & Web Application)
+      document.querySelectorAll('[data-preset-inquiry]').forEach(el => {
+        el.addEventListener('click', () => {
+          const targetType = el.getAttribute('data-preset-inquiry');
+          const contextValue = el.getAttribute('data-preset-context') || '';
+          if (targetType && PORTFOLIO_DATA.ui[state.lang].inquiryTypes[targetType]) {
+            state.inquiryType = targetType;
             renderContact();
           }
           const dynamicInput = document.getElementById('dynamic-input');
-          if (dynamicInput && presetContext) {
-            dynamicInput.value = presetContext;
+          if (dynamicInput && contextValue && !dynamicInput.value.trim()) {
+            dynamicInput.value = localizeDigits(contextValue);
           }
         });
       });
 
-      // Modal Close Listeners
-      document.getElementById('close-project-modal').addEventListener('click', closeProjectCaseStudy);
-      document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectCaseStudy);
-      document.getElementById('close-reader-modal').addEventListener('click', closeReaderModal);
-      document.getElementById('reader-modal-backdrop').addEventListener('click', closeReaderModal);
-      document.getElementById('reader-modal-wrapper').addEventListener('click', (e) => {
-        const readerBox = document.getElementById('reader-modal-box');
-        const closeBtn = document.getElementById('close-reader-modal');
-        if (closeBtn && closeBtn.contains(e.target)) return;
-        if (readerBox && !readerBox.contains(e.target)) {
-          closeReaderModal();
-        }
+      // Make entire hub-portal-card clickable unless clicking an interactive link/button inside it
+      document.querySelectorAll('.hub-portal-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          const primaryLink = card.querySelector('.hub-portal-overlay-link, a[href]');
+          if (!primaryLink) return;
+          const href = primaryLink.getAttribute('href');
+          if (!href) return;
+          if (href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          } else {
+            window.location.href = href;
+          }
+        });
       });
 
-      // Direct Hash Link Support for Projects
-      if (window.location.hash.startsWith('#project/')) {
-        const slug = window.location.hash.replace('#project/', '');
-        openProjectCaseStudy(slug);
-      }
-
-      initFormspreeHandler();
+      // Initialize Typewriter effect for section indexes
       initSectionTypewriters();
-      initCustomScrollController();
     });
 
     /* ==========================================================================
-       CUSTOM SCROLL TELEMETRY & PROGRESS CONTROLLER (rAF + PASSIVE LISTENER)
+       SECTION INDEX TYPEWRITER EFFECT
        ========================================================================== */
-    function initCustomScrollController() {
-      const scrollTopBtn = document.getElementById('scroll-top-btn');
-      const percentLabel = document.getElementById('scroll-percent-label');
+    const typewriterControllers = new Map();
 
-      if (!scrollTopBtn || !percentLabel) return;
-
-      let ticking = false;
-
-      function updateScrollMetrics() {
-        ticking = false;
-        const docEl = document.documentElement;
-        const scrollTop = window.scrollY || docEl.scrollTop || 0;
-        const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
-        const ratio = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollableHeight)) : 0;
-        const percentage = Math.round(ratio * 100);
-
-        percentLabel.textContent = `${percentage}%`;
-
-        if (scrollTop > 320) {
-          scrollTopBtn.classList.add('is-visible');
-        } else {
-          scrollTopBtn.classList.remove('is-visible');
-        }
-      }
-
-      function onScroll() {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateScrollMetrics);
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-
-      scrollTopBtn.addEventListener('click', () => {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReduced ? 'auto' : 'smooth'
-        });
-      });
-
-      // Initialize metrics on load
-      updateScrollMetrics();
+    function getTargetTypewriterString(el) {
+      const lang = document.documentElement.getAttribute('lang') || state.lang || 'en';
+      const attrName = lang === 'fa' ? 'data-typewriter-fa' : 'data-typewriter-en';
+      const raw = el.getAttribute(attrName)
+        || el.getAttribute('data-typewriter')
+        || el.textContent
+        || '';
+      return localizeDigits(raw.trim(), lang);
     }
 
-    /* ==========================================================================
-       CONTINUOUS TYPEWRITER EFFECT FOR SECTION HEADERS
-       ========================================================================== */
-    const typewriterControllers = [];
+    function ensureTypewriterStructure(el) {
+      let textSpan = el.querySelector('.tw-text');
+      let cursorSpan = el.querySelector('.typewriter-cursor');
 
-    function getTypewriterTargetText(el) {
-      const lang = state.lang || document.documentElement.getAttribute('lang') || 'en';
-      if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) {
-        return el.getAttribute('data-typewriter-fa');
+      if (!textSpan || !cursorSpan) {
+        const initialText = (el.textContent || '').trim();
+        el.textContent = '';
+
+        textSpan = document.createElement('span');
+        textSpan.className = 'tw-text';
+        textSpan.textContent = initialText;
+
+        cursorSpan = document.createElement('span');
+        cursorSpan.className = 'typewriter-cursor';
+        cursorSpan.setAttribute('aria-hidden', 'true');
+
+        el.appendChild(textSpan);
+        el.appendChild(cursorSpan);
       }
-      if (lang === 'en' && el.hasAttribute('data-typewriter-en')) {
-        return el.getAttribute('data-typewriter-en');
-      }
-      return el.getAttribute('data-typewriter') || '';
+
+      return { textSpan, cursorSpan };
     }
 
     function syncSectionTypewritersLanguage() {
-      typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
+      document.querySelectorAll('.section-index').forEach(el => {
+        const { textSpan } = ensureTypewriterStructure(el);
+        const ctrl = typewriterControllers.get(el);
+        const nextText = getTargetTypewriterString(el);
+
+        if (ctrl && ctrl.timer) {
+          clearTimeout(ctrl.timer);
+          ctrl.timer = null;
+        }
+
+        if (ctrl && ctrl.hasTyped) {
+          textSpan.textContent = nextText;
+          ctrl.currentIndex = nextText.length;
+        } else {
+          textSpan.textContent = nextText;
+          if (ctrl) ctrl.currentIndex = nextText.length;
+        }
+      });
+    }
+
+    function runTypewriterOnce(el, { typeSpeed = 55, startDelay = 120 } = {}) {
+      const { textSpan } = ensureTypewriterStructure(el);
+      const fullText = getTargetTypewriterString(el);
+
+      let ctrl = typewriterControllers.get(el);
+      if (!ctrl) {
+        ctrl = { timer: null, hasTyped: false, currentIndex: 0 };
+        typewriterControllers.set(el, ctrl);
+      }
+
+      if (ctrl.timer) {
+        clearTimeout(ctrl.timer);
+        ctrl.timer = null;
+      }
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !fullText) {
+        textSpan.textContent = fullText;
+        ctrl.hasTyped = true;
+        ctrl.currentIndex = fullText.length;
+        return;
+      }
+
+      textSpan.textContent = '';
+      ctrl.currentIndex = 0;
+
+      const step = () => {
+        if (ctrl.currentIndex < fullText.length) {
+          ctrl.currentIndex += 1;
+          textSpan.textContent = fullText.slice(0, ctrl.currentIndex);
+          ctrl.timer = setTimeout(step, typeSpeed);
+        } else {
+          ctrl.timer = null;
+          ctrl.hasTyped = true;
+        }
+      };
+
+      ctrl.timer = setTimeout(step, startDelay);
     }
 
     function initSectionTypewriters() {
-      const elements = document.querySelectorAll('[data-typewriter]');
-      elements.forEach((el, index) => {
-        el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
-        const textSpan = el.querySelector('.tw-text');
+      const elements = Array.from(document.querySelectorAll('.section-index'));
+      if (!elements.length) return;
 
-        let fullText = getTypewriterTargetText(el);
-        let charIndex = 0;
-        let isDeleting = false;
-        let timerId = null;
-
-        function scheduleNext(fn, delay) {
-          if (timerId !== null) {
-            clearTimeout(timerId);
-          }
-          timerId = setTimeout(fn, delay);
-        }
-
-        function tick() {
-          if (!isDeleting) {
-            charIndex = Math.min(charIndex + 1, fullText.length);
-            textSpan.textContent = fullText.slice(0, charIndex);
-
-            if (charIndex === fullText.length) {
-              isDeleting = true;
-              scheduleNext(tick, 3500);
-              return;
-            }
-            scheduleNext(tick, 75);
-          } else {
-            charIndex = Math.max(charIndex - 1, 0);
-            textSpan.textContent = fullText.slice(0, charIndex);
-
-            if (charIndex === 0) {
-              isDeleting = false;
-              scheduleNext(tick, 600);
-              return;
-            }
-            scheduleNext(tick, 40);
-          }
-        }
-
-        function resetForCurrentLanguage() {
-          fullText = getTypewriterTargetText(el);
-          charIndex = 0;
-          isDeleting = false;
-          textSpan.textContent = '';
-          scheduleNext(tick, 120);
-        }
-
-        typewriterControllers.push({ resetForCurrentLanguage });
-
-        const initialDelay = index * 220;
-        scheduleNext(tick, initialDelay);
+      elements.forEach(el => {
+        ensureTypewriterStructure(el);
+        typewriterControllers.set(el, { timer: null, hasTyped: false, currentIndex: 0 });
       });
+
+      const isInViewport = (el) => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < vh * 0.92 && rect.bottom > 0;
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const target = entry.target;
+                const ctrl = typewriterControllers.get(target);
+                if (!ctrl || !ctrl.hasTyped) {
+                  runTypewriterOnce(target, { typeSpeed: 50, startDelay: 100 });
+                }
+                observer.unobserve(target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        elements.forEach(el => {
+          if (isInViewport(el)) {
+            runTypewriterOnce(el, { typeSpeed: 50, startDelay: 120 });
+          } else {
+            observer.observe(el);
+          }
+        });
+      } else {
+        elements.forEach((el, idx) => {
+          runTypewriterOnce(el, { typeSpeed: 50, startDelay: 120 + idx * 120 });
+        });
+      }
     }
   </script>
 </body>
