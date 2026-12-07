@@ -176,6 +176,33 @@
       text-align: left;
     }
 
+    html[lang="fa"] #toc-label,
+    html[lang="fa"] #article-toc,
+    html[lang="fa"] #time-article,
+    html[lang="fa"] #takeaways-label,
+    html[lang="fa"] #article-takeaways {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #article-toc {
+      justify-content: flex-start;
+    }
+
+    html[lang="fa"] #article-meta {
+      direction: rtl;
+      text-align: right;
+      justify-content: flex-start;
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] #article-meta span {
+      font-family: var(--font-fa);
+    }
+
     /* ==========================================================================
        3. EDITORIAL & ENGINEERING COMPONENT STYLES
        ========================================================================== */
@@ -329,6 +356,54 @@
       transform: translateY(0);
     }
 
+    /* Related / More Dedicated Articles Card Styling */
+    .related-article-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.35rem 1.4rem;
+      border-radius: 0.875rem;
+      background: linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .related-article-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 12px 26px -8px rgba(168, 139, 98, 0.24);
+    }
+
+    [data-theme="dark"] .related-article-card:hover {
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    .related-article-card .rel-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.5rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-secondary);
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .related-article-card:hover .rel-arrow {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #F8F8F6;
+      transform: translateX(3px);
+    }
+
+    html[dir="rtl"] .related-article-card:hover .rel-arrow {
+      transform: translateX(-3px);
+    }
+
     /* Brand Mark & Wordmark: theme-adaptive (EN: wordmark · FA: P mark + name) */
     .brand-mark-stroke { stroke: #0B0D10; }
     [data-theme="dark"] .brand-mark-stroke { stroke: #F7F6F2; }
@@ -341,7 +416,7 @@
 <body class="selection:bg-[#A88B62]/25">
 
   <!-- Top Reading Progress Indicator -->
-  <div id="reading-progress-bar" aria-hidden="true"></div>
+  <!-- <div id="reading-progress-bar" aria-hidden="true"></div> -->
 
   <!-- ========================================================================
        STICKY HEADER & NAVIGATION (Synchronized with index.html)
@@ -443,10 +518,10 @@
        ======================================================================== -->
   <main id="article-detail-main">
     <!-- Article Header -->
-    <section class="relative overflow-hidden py-12 sm:py-16 hairline-b">
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
       <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
-      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb -->
         <div id="breadcrumb-bar" class="mb-6 flex flex-wrap items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
           <a href="index.html" id="breadcrumb-home" class="hover:underline" style="color: var(--accent-secondary);"></a>
@@ -457,6 +532,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 text-xs font-mono-tech mb-4" style="color: var(--accent-secondary);">
+          <span id="article-date"></span>
+          <span>·</span>
+          <span id="article-read-time"></span>
+        </div>
+
+        <div id="time-article" class="w-full flex flex-wrap items-center gap-3 text-xs font-mono-tech mb-4" style="color: var(--accent-secondary);">
           <span id="article-date"></span>
           <span>·</span>
           <span id="article-read-time"></span>
@@ -510,9 +591,20 @@
         </article>
 
         <!-- Bottom Row: Related Articles (From articles.html) -->
-        <div class="pt-8 hairline-t">
-          <span id="more-articles-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-4" style="color: var(--accent-secondary);"></span>
-          <div id="related-articles-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div class="pt-10 hairline-t">
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <span id="more-articles-label" class="font-mono-tech text-xs uppercase tracking-wider block" style="color: var(--accent-secondary); font-size: 18px;"></span>
+            </div>
+            <a href="articles.html" id="more-articles-archive-link" class="font-mono-tech text-xs hover:underline inline-flex items-center gap-1.5" style="color: var(--text-secondary);">
+              <span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="rtl:rotate-180" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+          <div id="related-articles-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
       </div>
     </section>
@@ -571,6 +663,8 @@
           takeawaysLabel: 'KEY ENGINEERING TAKEAWAYS',
           tocLabel: 'IN THIS ESSAY',
           moreArticlesLabel: 'MORE DEDICATED ARTICLES',
+          moreArticlesArchiveLink: 'View All Essays',
+          readEssayCta: 'Read Essay',
           backToArticles: 'All Articles',
           copyLink: 'Copy Article Link',
           copiedLink: 'Link Copied',
@@ -582,6 +676,8 @@
           takeawaysLabel: 'نکات کلیدی مهندسی این مقاله',
           tocLabel: 'سرفصل‌های این مقاله',
           moreArticlesLabel: 'سایر مقالات تخصصی',
+          moreArticlesArchiveLink: 'مشاهده همه مقالات',
+          readEssayCta: 'مطالعه مقاله',
           backToArticles: 'بازگشت به همه مقالات',
           copyLink: 'کپی لینک مقاله',
           copiedLink: 'لینک کپی شد',
@@ -657,6 +753,22 @@
       return escapeHTML(localizeDigits(str, lang));
     }
 
+    // Format reading time so Persian displays "<number> دقیقه مطالعه" cleanly
+    function formatReadTime(readTimeStr, lang = state.lang) {
+      const raw = String(readTimeStr || '').trim();
+      if (!raw) return '';
+      if (lang !== 'fa') return formatText(raw, lang);
+
+      const match = raw.match(/^([۰-۹0-9]+)\s*دقیقه\s*(.+)$/);
+      if (match) {
+        const num = localizeDigits(match[1], 'fa');
+        const suffix = match[2].trim();
+        return `${escapeHTML(num)} دقیقه ${formatText(suffix, 'fa')}`;
+      }
+
+      return formatText(raw, 'fa');
+    }
+
     function applyTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
@@ -719,6 +831,8 @@
       document.getElementById('takeaways-label').textContent = localizeDigits(t.takeawaysLabel);
       document.getElementById('toc-label').textContent = localizeDigits(t.tocLabel);
       document.getElementById('more-articles-label').textContent = localizeDigits(t.moreArticlesLabel);
+      const archiveLinkSpan = document.querySelector('#more-articles-archive-link span');
+      if (archiveLinkSpan) archiveLinkSpan.textContent = localizeDigits(t.moreArticlesArchiveLink);
       document.querySelector('#back-to-articles-btn span').textContent = localizeDigits(t.backToArticles);
       document.getElementById('copy-link-label').textContent = localizeDigits(t.copyLink);
       document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
@@ -747,7 +861,7 @@
       document.title = `PARSA. | ${localized.title}`;
       document.getElementById('breadcrumb-current').textContent = localizeDigits(localized.title);
       document.getElementById('article-date').textContent = localizeDigits(article.date[state.lang]);
-      document.getElementById('article-read-time').textContent = localizeDigits(article.readTime[state.lang]);
+      document.getElementById('article-read-time').innerHTML = formatReadTime(article.readTime[state.lang]);
       document.getElementById('article-title').textContent = localizeDigits(localized.title);
       document.getElementById('article-subtitle').textContent = localizeDigits(localized.subtitle);
 
@@ -768,7 +882,7 @@
           <h2 class="text-xl sm:text-2xl font-bold">${formatText(sec.heading)}</h2>
           ${(sec.paragraphs || []).map(p => `<p class="text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(p)}</p>`).join('')}
           ${sec.callout ? `
-            <blockquote class="surface-card p-5 text-sm sm:text-base font-medium border-inline-start-4" style="border-inline-start: 3px solid var(--accent-secondary);">
+            <blockquote class="surface-card p-5 text-sm sm:text-base font-medium border-inline-start-4">
               ${formatText(sec.callout)}
             </blockquote>
           ` : ''}
@@ -793,12 +907,50 @@
       // More Dedicated Articles — pulled directly from articles.html repository
       document.getElementById('related-articles-list').innerHTML = ARTICLE_SHELL.articles
         .filter(a => a.slug !== article.slug)
-        .map(rel => `
-          <a href="article.html?slug=${encodeURIComponent(rel.slug)}" class="surface-card p-5 flex flex-col justify-between transition-colors hover:border-[#A88B62]">
-            <span class="block font-mono-tech text-[11px] mb-2" style="color: var(--accent-secondary);">${formatText(rel.readTime[state.lang])}</span>
-            <span class="block text-sm font-semibold leading-snug">${formatText(rel[state.lang].title)}</span>
-          </a>
-        `).join('');
+        .map((rel, idx) => {
+          const relContent = rel[state.lang];
+          const categoryLabel = typeof rel.category === 'object' ? rel.category[state.lang] : (rel.category || '');
+          const dateLabel = typeof rel.date === 'object' ? rel.date[state.lang] : (rel.date || '');
+          const readTimeLabel = typeof rel.readTime === 'object' ? rel.readTime[state.lang] : (rel.readTime || '');
+          const tagsPreview = (rel.tags || []).slice(0, 2);
+          const indexBadge = String(idx + 1).padStart(2, '0');
+
+          return `
+            <a href="article.html?slug=${encodeURIComponent(rel.slug)}" class="related-article-card group">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono-tech mb-3">
+                  <span class="px-2 py-0.5 rounded border truncate max-w-[75%]" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                    ${formatText(categoryLabel || dateLabel)}
+                  </span>
+                  <span style="color: var(--text-muted);">${formatText(indexBadge)}</span>
+                </div>
+
+                <h3 class="text-base font-bold leading-snug mb-2 group-hover:underline">
+                  ${formatText(relContent.title)}
+                </h3>
+
+                <p class="text-xs sm:text-[13px] leading-relaxed line-clamp-2 mb-4" style="color: var(--text-secondary);">
+                  ${formatText(relContent.subtitle || '')}
+                </p>
+              </div>
+
+              <div class="pt-3.5 hairline-t flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  ${tagsPreview.map(tag => `<span class="tech-badge text-[11px] py-0.5 px-2">${formatText(tag)}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono-tech text-[11px]" style="color: var(--text-muted);">${formatReadTime(readTimeLabel)}</span>
+                  <span class="rel-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join('');
     }
 
     function renderAll() {
