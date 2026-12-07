@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARSA. | Engineering Article</title>
+  <meta name="description" content="In-depth technical engineering article by Parsa Parvizi on backend architecture, Python, Django, and distributed systems." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://parsaparvizi.ir/article.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PARSA." />
+  <meta property="og:url" content="https://parsaparvizi.ir/article.html" />
+  <meta property="og:title" content="PARSA." />
+  <meta property="og:description" content="In-depth technical engineering article by Parsa Parvizi on backend architecture, Python, Django, and distributed systems." />
+  <meta property="og:image" content="https://parsaparvizi.ir/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PARSA." />
+  <meta name="twitter:description" content="In-depth technical engineering article by Parsa Parvizi on backend architecture, Python, Django, and distributed systems." />
+  <meta name="theme-color" content="#171A1F" />
+
+  <!-- Icons & Social Link Preview -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
+
+  <!-- Prevent Theme & Language FOUC (Synchronized across site) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('parsa_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope, Inter, JetBrains Mono & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Make Tailwind's dark: variant follow the site's [data-theme] toggle, not the OS setting */
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: ['selector', '[data-theme="dark"]'] };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Identical to site design system)
+       ========================================================================== */
+    :root {
+      --palette-charcoal: #171A1F;
+      --palette-deep-blue: #263E54;
+      --palette-bronze: #A88B62;
+      --palette-stone: #E9E7E1;
+      --palette-off-white: #F8F8F6;
+
+      --bg-primary: var(--palette-off-white);
+      --bg-surface: var(--palette-stone);
+      --bg-elevated: #FFFFFF;
+      --bg-code: #171A1F;
+      --text-code: #F8F8F6;
+      --text-primary: var(--palette-charcoal);
+      --text-secondary: #4A515B;
+      --text-muted: #717882;
+      --accent-primary: var(--palette-deep-blue);
+      --accent-primary-hover: #1C2F40;
+      --accent-secondary: var(--palette-bronze);
+      --border-hairline: rgba(23, 26, 31, 0.12);
+      --border-strong: rgba(23, 26, 31, 0.24);
+      --header-backdrop: rgba(248, 248, 246, 0.88);
+      --shadow-subtle: 0 4px 20px -2px rgba(23, 26, 31, 0.05);
+
+      --font-en-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--palette-charcoal);
+      --bg-surface: #1E2229;
+      --bg-elevated: #232830;
+      --bg-code: #121418;
+      --text-code: #E9E7E1;
+      --text-primary: var(--palette-off-white);
+      --text-secondary: #A5ACB8;
+      --text-muted: #767E8C;
+      --accent-primary: #3D6487;
+      --accent-primary-hover: #4C7AA3;
+      --accent-secondary: #C2A376;
+      --border-hairline: rgba(248, 248, 246, 0.11);
+      --border-strong: rgba(248, 248, 246, 0.22);
+      --header-backdrop: rgba(23, 26, 31, 0.88);
+      --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & DIRECTIONAL RULES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-secondary) var(--bg-surface);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-body);
+      line-height: 1.75;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] h4,
+    html[lang="en"] .font-heading {
+      font-family: var(--font-en-heading);
+      letter-spacing: -0.02em;
+    }
+
+    html[lang="fa"] body,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] .font-heading {
+      font-family: var(--font-fa);
+      font-feature-settings: "ss01";
+    }
+
+    html[lang="fa"] body {
+      line-height: 1.95;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="fa"] button,
+    html[lang="fa"] a,
+    html[lang="fa"] span,
+    html[lang="fa"] p,
+    html[lang="fa"] li,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] #scroll-top-btn {
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] .font-mono-tech,
+    html[lang="fa"] .tech-badge,
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
+    html[lang="fa"] pre,
+    html[lang="fa"] code {
+      font-family: var(--font-mono) !important;
+      direction: ltr !important;
+      text-align: left !important;
+    }
+
+    /* ==========================================================================
+       3. EDITORIAL & ENGINEERING COMPONENTS
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .elevated-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #F8F8F6;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      direction: ltr;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      color: var(--accent-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+      min-height: 1.5rem;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    .nav-active-pill {
+      background-color: rgba(168, 139, 98, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(168, 139, 98, 0.32);
+    }
+
+    .engineering-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    /* Reading Progress Bar at Top */
+    #reading-progress-bar {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Article Editorial Prose Styling */
+    .article-prose h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.9rem;
+      color: var(--text-primary);
+      scroll-margin-top: 6.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .article-prose h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    .article-prose p {
+      margin-bottom: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .article-prose p {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .article-prose ul {
+      margin-bottom: 1.5rem;
+      padding-inline-start: 1.25rem;
+      list-style-type: disc;
+      color: var(--text-secondary);
+    }
+
+    .article-prose li {
+      margin-bottom: 0.55rem;
+    }
+
+    .article-callout {
+      border-inline-start: 3px solid var(--accent-secondary);
+      background-color: var(--bg-surface);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0.65rem;
+      margin: 1.75rem 0;
+    }
+
+    .code-window {
+      background-color: var(--bg-code);
+      color: var(--text-code);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin: 1.75rem 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background-color: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #A5ACB8;
+    }
+
+    .code-window pre {
+      padding: 1.15rem 1.25rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.4rem 0.75rem;
+      border-inline-start: 2px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover,
+    .toc-link.is-active {
+      border-inline-start-color: var(--accent-secondary);
+      color: var(--text-primary);
+      background-color: rgba(168, 139, 98, 0.08);
+    }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      inset-inline-end: 1.5rem;
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+    .scroll-top-fab.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-surface); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 9999px;
+      border: 2px solid var(--bg-surface);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#A88B62]/25">
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress-bar" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION (Identical across all pages)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        </svg>
+        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg>
+        <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
+          PARSA<span style="color: var(--accent-secondary);">.</span>
+        </span>
+      </a>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation"></nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-label">FA</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+          <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
+      <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ARTICLE HERO & METADATA HEADER
+       ======================================================================== -->
+  <main>
+    <div id="detail-root">
+    <section class="relative overflow-hidden py-12 sm:py-16 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb & URL Slug Indicator -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono-tech" style="color: var(--text-muted);">
+            <a href="index.html" id="bc-home" class="hover:underline" style="color: var(--accent-secondary);"></a>
+            <span>/</span>
+            <a href="articles.html" id="bc-articles" class="hover:underline" style="color: var(--accent-secondary);"></a>
+            <span>/</span>
+            <span id="bc-slug" class="truncate max-w-[180px] sm:max-w-xs"></span>
+          </nav>
+
+          <button id="copy-url-btn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech inline-flex items-center gap-1.5 cursor-pointer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span id="copy-url-label">Copy Article URL</span>
+          </button>
+        </div>
+
+        <div class="max-w-4xl text-start rtl:text-right">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span id="article-category-badge" class="section-index">06 // ARTICLE</span>
+            <span class="text-xs" style="color: var(--text-muted);">•</span>
+            <span id="article-date" class="font-mono-tech text-xs" style="color: var(--text-muted);"></span>
+            <span class="text-xs" style="color: var(--text-muted);">•</span>
+            <span id="article-read-time" class="font-mono-tech text-xs" style="color: var(--accent-secondary);"></span>
+          </div>
+
+          <h1 id="article-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-5"></h1>
+          <p id="article-subtitle" class="text-base sm:text-lg leading-relaxed mb-7 max-w-3xl" style="color: var(--text-secondary);"></p>
+
+          <!-- Author & Tags Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 hairline-t">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center font-mono-tech font-bold text-sm shrink-0" style="background-color: var(--accent-primary); color: #F8F8F6;">
+                PP
+              </div>
+              <div>
+                <div id="author-name" class="text-sm font-bold"></div>
+                <div id="author-role" class="text-xs" style="color: var(--text-muted);"></div>
+              </div>
+            </div>
+
+            <div id="article-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN ARTICLE BODY + STICKY SIDEBAR (TOC & ARTICLE SWITCHER)
+         ====================================================================== -->
+    <section class="py-12 sm:py-16 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left/Main Reading Column (8 cols) -->
+          <article class="lg:col-span-8">
+            <!-- Key Takeaways Box -->
+            <div id="summary-box" class="elevated-panel p-6 sm:p-7 mb-8">
+              <div id="summary-box-title" class="font-mono-tech text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--accent-secondary);"></div>
+              <ul id="article-key-points" class="space-y-2.5 text-sm" style="color: var(--text-primary);"></ul>
+            </div>
+
+            <!-- Dynamic Rich Article Content -->
+            <div id="article-content" class="article-prose"></div>
+
+            <!-- Prev / Next Dedicated Article Navigation -->
+            <div class="mt-12 pt-8 hairline-t grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a id="prev-article-card" href="#" class="surface-card p-5 flex flex-col justify-between group">
+                <span id="prev-article-label" class="font-mono-tech text-xs mb-2" style="color: var(--accent-secondary);"></span>
+                <span id="prev-article-title" class="font-bold text-sm sm:text-base group-hover:underline"></span>
+              </a>
+              <a id="next-article-card" href="#" class="surface-card p-5 flex flex-col justify-between text-end group">
+                <span id="next-article-label" class="font-mono-tech text-xs mb-2" style="color: var(--accent-secondary);"></span>
+                <span id="next-article-title" class="font-bold text-sm sm:text-base group-hover:underline"></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Sticky Engineering Sidebar (4 cols) -->
+          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            <!-- Table of Contents -->
+            <div id="toc-panel" class="elevated-panel p-5 sm:p-6">
+              <div id="toc-heading" class="font-mono-tech text-xs font-semibold uppercase tracking-wider mb-4" style="color: var(--accent-secondary);"></div>
+              <nav id="article-toc" class="space-y-1" aria-label="Table of Contents"></nav>
+            </div>
+
+            <!-- All Dedicated Article URLs Switcher -->
+            <div class="surface-card p-5 sm:p-6">
+              <div id="more-articles-heading" class="font-mono-tech text-xs font-semibold uppercase tracking-wider mb-4" style="color: var(--accent-secondary);"></div>
+              <div id="sidebar-article-list" class="space-y-3"></div>
+              <a id="back-all-articles-btn" href="articles.html" class="btn-secondary w-full mt-5 py-2.5 px-4 text-xs font-medium inline-flex items-center justify-center gap-2">
+                <span></span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section id="not-found" class="hidden py-24 sm:py-32">
+      <div class="max-w-xl mx-auto px-4 text-center">
+        <div class="section-index mb-3">404 // NOT FOUND</div>
+        <h1 id="nf-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4"></h1>
+        <p id="nf-desc" class="mb-8" style="color: var(--text-secondary);"></p>
+        <a id="nf-back" href="articles.html" class="btn-primary px-6 py-3 text-sm font-semibold inline-flex items-center justify-center"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="site-footer" class="py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+        <span id="footer-tagline"></span>
+      </div>
+      <div id="footer-copyright" class="footer-copy-line font-mono-tech">
+        © <span id="current-year"></span> PARSA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top Action -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="Scroll to top"
+    class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
+  >
+    <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <script>
+    const SITE_ORIGIN = 'https://parsaparvizi.ir';
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const ARTICLE_PAGE_DATA = {
+      nav: [
+        { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html' },
+        { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'about.html' },
+        { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
+        { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html' },
+        { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
+        { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html', active: true },
+        { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
+        { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+      ],
+
+      ui: {
+        en: {
+          bcHome: 'Home',
+          bcArticles: 'Articles',
+          copyUrl: 'Copy Article URL',
+          copiedUrl: 'URL Copied!',
+          authorName: 'Parsa Parvizi',
+          authorRole: 'Backend Software Engineer · Python & Distributed Systems',
+          summaryBoxTitle: 'EXECUTIVE ENGINEERING SUMMARY',
+          tocHeading: 'ON THIS PAGE',
+          moreArticlesHeading: 'MORE DEDICATED ARTICLES',
+          backAllArticles: 'View All Articles Archive',
+          prevLabel: '← PREVIOUS ARTICLE',
+          nextLabel: 'NEXT ARTICLE →',
+          copyCode: 'Copy',
+          copiedCode: 'Copied',
+          notFoundTitle: 'Article not found',
+          notFoundDesc: 'The article you are looking for does not exist or its address has changed. Browse the full archive to find it.',
+          footerTagline: 'Software Engineer · Backend & Architecture'
+        },
+        fa: {
+          bcHome: 'خانه',
+          bcArticles: 'مقالات',
+          copyUrl: 'کپی لینک اختصاصی مقاله',
+          copiedUrl: 'لینک کپی شد!',
+          authorName: 'پارسا پرویزی',
+          authorRole: 'مهندس نرم‌افزار بک‌اند · پایتون و سیستم‌های توزیع‌شده',
+          summaryBoxTitle: 'خلاصه اجرایی و نکات کلیدی مقاله',
+          tocHeading: 'سرفصل‌های این مقاله',
+          moreArticlesHeading: 'سایر مقالات با صفحه اختصاصی',
+          backAllArticles: 'بازگشت به آرشیو کامل مقالات',
+          prevLabel: '→ مقاله قبلی',
+          nextLabel: 'مقاله بعدی ←',
+          copyCode: 'کپی کد',
+          copiedCode: 'کپی شد',
+          notFoundTitle: 'مقاله‌ای پیدا نشد',
+          notFoundDesc: 'مقاله‌ای که دنبالش هستید وجود ندارد یا نشانی آن تغییر کرده است. از آرشیو کامل مقالات می‌توانید آن را پیدا کنید.',
+          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+          footerBrand: 'پارسا',
+          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+        }
+      },
+
+      articles: [
+        {
+          "slug": "cqrs-industrial-telemetry",
+          "category": {
+            "en": "ARCHITECTURE",
+            "fa": "معماری سیستم"
+          },
+          "date": {
+            "en": "SEP 2025",
+            "fa": "شهریور ۱۴۰۴"
+          },
+          "readTime": {
+            "en": "7 MIN READ",
+            "fa": "مدت مطالعه: ۷ دقیقه"
+          },
+          "tags": [
+            "CQRS",
+            "Async Workers",
+            "Telemetry"
+          ],
+          "en": {
+            "title": "Applying CQRS & Async Pipelines to Industrial Telemetry",
+            "subtitle": "Why separating high-throughput sensor ingestion and computer vision events from operator read models prevents lock contention under factory load.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "In high-frequency industrial environments, write workloads generated by cameras, sensors, and inspection pipelines have fundamentally different latency and consistency characteristics than human operator dashboards.",
+                  "By separating command ingestion paths from query projections, we isolate bursty telemetry writes behind asynchronous queues and idempotent handlers while keeping operator queries fast and predictable.",
+                  "Pairing structured domain boundaries with audit-grade logging ensures that every state transition remains traceable during operational reviews without degrading real-time throughput."
+                ]
+              }
+            ]
+          },
+          "fa": {
+            "title": "پیاده‌سازی CQRS و صف‌های غیرهمزمان در سامانه‌های تله‌متری صنعتی",
+            "subtitle": "چرا جداسازی مسیر ثبت داده‌های پرحجم سنسورها و بینایی ماشین از مدل خوانش اپراتورها، از قفل شدن دیتابیس در خط تولید جلوگیری می‌کند؟",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "در سامانه‌های صنعتی، بار کاری ناشی از دوربین‌ها، سنسورها و پردازش‌های تصویر از نظر تاخیر و الگوی دسترسی کاملاً متفاوت از کوئری‌های نمایش وضعیت برای اپراتورهاست.",
+                  "جداسازی مسیر دستورات (Commands) و ثبت رویدادها از مسیر خوانش (Queries) باعث می‌شود جهش‌های لحظه‌ای داده بدون ایجاد گلوگاه روی گزارش‌ها و داشبوردها پردازش شوند.",
+                  "استفاده از لاگینگ ساختاریافته و قابل ممیزی در کنار مرزهای شفاف دامنه، امکان ردیابی دقیق رویدادها را بدون افت کارایی لحظه‌ای فراهم می‌کند."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "zero-downtime-laravel-to-drf",
+          "category": {
+            "en": "MIGRATIONS & APIS",
+            "fa": "مهاجرت و API"
+          },
+          "date": {
+            "en": "APR 2025",
+            "fa": "فروردین ۱۴۰۴"
+          },
+          "readTime": {
+            "en": "8 MIN READ",
+            "fa": "مدت مطالعه: ۸ دقیقه"
+          },
+          "tags": [
+            "Migration",
+            "DRF",
+            "OWASP"
+          ],
+          "en": {
+            "title": "Zero-Downtime Migration from Legacy Laravel to Django REST",
+            "subtitle": "Practical patterns for strangler-fig cutovers, multilingual parity, query profiling, and OWASP hardening without interrupting active users.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "Rewriting a live business platform in a single cutover introduces unnecessary operational risk. An incremental migration strategy lets teams validate behavior, latency, and security controls progressively.",
+                  "Before optimizing queries or adding caching layers, baseline profiling exposed redundant joins and unindexed lookups across multilingual endpoints.",
+                  "Enforcing strict input validation, authentication boundaries, and structured error contracts early prevented regressions during traffic shifts."
+                ]
+              }
+            ]
+          },
+          "fa": {
+            "title": "مهاجرت بدون وقفه از Laravel قدیمی به Django REST Framework",
+            "subtitle": "الگوهای عملی برای انتقال مرحله‌به‌مرحله، حفظ هم‌ترازی داده‌های چندزبانه، بهینه‌سازی کوئری‌ها و اعمال کنترل‌های امنیتی OWASP.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "بازنویسی ناگهانی یک سامانه فعال در یک مرحله، ریسک عملیاتی بالایی به همراه دارد؛ مهاجرت تدریجی امکان سنجش عملکرد و امنیت را در هر گام فراهم می‌کند.",
+                  "پیش از اعمال کشینگ چندلایه، پروفایل کردن کوئری‌ها جوین‌های تکراری و نبود ایندکس در اندپوینت‌های چندزبانه را مشخص کرد.",
+                  "رعایت اصول OWASP و یکپارچه‌سازی اعتبارسنجی ورودی‌ها باعث شد انتقال ترافیک بدون اختلال در تجربه کاربران انجام شود."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "rust-unicode-persian-normalization",
+          "category": {
+            "en": "RUST & TEXT",
+            "fa": "Rust و پردازش متن"
+          },
+          "date": {
+            "en": "AUG 2025",
+            "fa": "مرداد ۱۴۰۴"
+          },
+          "readTime": {
+            "en": "6 MIN READ",
+            "fa": "مدت مطالعه: ۶ دقیقه"
+          },
+          "tags": [
+            "Rust",
+            "Unicode",
+            "persian-normalizer"
+          ],
+          "en": {
+            "title": "Designing Deterministic Persian Text Normalization in Rust",
+            "subtitle": "Handling Arabic vs. Persian character variants, ZWNJ (Half-Space), diacritics, and digit normalization with zero-copy mindset and clear APIs.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "Inconsistent character encodings—such as Arabic Kaf and Yeh variants, mixed Persian/Arabic digits, and inconsistent half-space (ZWNJ) usage—silently break search indexing, deduplication, and NLP pipelines.",
+                  "Implementing normalization in Rust provides predictable performance, explicit error and configuration handling, and composable transformation stages.",
+                  "Clear, well-tested transformation rules make text preprocessing deterministic across batch jobs and high-throughput services."
+                ]
+              }
+            ]
+          },
+          "fa": {
+            "title": "طراحی نرمال‌سازی قطعی متن فارسی با Rust و کنترل نیم‌فاصله",
+            "subtitle": "مدیریت یکسان‌سازی حروف عربی و فارسی، نیم‌فاصله (ZWNJ)، اعراب و ارقام با رویکردی دقیق، قابل تست و پرسرعت.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "ناهمگونی کاراکترها مانند تفاوت «ک/ي» عربی و فارسی، ترکیب ارقام و استفاده ناهماهنگ از نیم‌فاصله، دقت جست‌وجو و یکسان‌سازی داده‌ها را کاهش می‌دهد.",
+                  "استفاده از Rust برای پیاده‌سازی قوانین نرمال‌سازی، عملکرد پایدار و کنترل صریح بر گزینه‌های پردازش متن را در اختیار می‌گذارد.",
+                  "تعریف قوانین شفاف و قابل ترکیب کمک می‌کند خروجی پردازش متن در سرویس‌های مختلف کاملاً یکنواخت و قابل پیش‌بینی باشد."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "openapi-first-api-governance",
+          "category": {
+            "en": "MIGRATIONS & APIS",
+            "fa": "مهاجرت و API"
+          },
+          "date": {
+            "en": "JUN 2026",
+            "fa": "خرداد ۱۴۰۵"
+          },
+          "readTime": {
+            "en": "6 MIN READ",
+            "fa": "مدت مطالعه: ۶ دقیقه"
+          },
+          "tags": [
+            "OpenAPI",
+            "API Security",
+            "Architecture"
+          ],
+          "en": {
+            "title": "Contract-First API Design with OpenAPI for Multi-Team Systems",
+            "subtitle": "Using OpenAPI specifications as a single source of truth to align backend security, schema validation, and frontend/partner integrations.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "When API contracts live only in informal notes or scattered implementations, integration drift and subtle security gaps quickly appear across teams.",
+                  "Treating OpenAPI (Swagger) specifications as an explicit contract clarifies request/response shapes, authentication schemes, and error semantics before implementation spreads.",
+                  "Combined with normalized data models and consistent access controls, contract-first design reduces ambiguity in both internal builds and external technical negotiations."
+                ]
+              }
+            ]
+          },
+          "fa": {
+            "title": "حاکمیت بر API با رویکرد قراردادمحور و OpenAPI در تیم‌های چندگانه",
+            "subtitle": "استفاده از مستندات OpenAPI به عنوان مرجع واحد برای هم‌راستاسازی امنیت، ساختار داده و هماهنگی تیم‌ها و شرکای فنی.",
+            "keyPoints": [],
+            "sections": [
+              {
+                "id": "overview",
+                "paragraphs": [
+                  "وقتی ساختار API تنها در کد یا یادداشت‌های پراکنده وجود داشته باشد، ناهماهنگی بین سرویس‌ها و ریسک‌های امنیتی سریع‌تر بروز می‌کند.",
+                  "تعریف دقیق قراردادها با OpenAPI پیش از توسعه نهایی، شفافیت در ورودی‌ها، خروجی‌ها، احراز هویت و خطاها را تضمین می‌کند.",
+                  "ترکیب این رویکرد با مدل داده نرمال‌شده، همکاری بین تیم‌های فنی و مذاکرات تخصصی را بسیار ساختاریافته‌تر می‌کند."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'domain-driven-django-boundaries',
+          category: { en: 'ARCHITECTURE & DDD', fa: 'معماری و DDD' },
+          date: { en: '2026-10-14', fa: '۱۴۰۵/۰۷/۲۲' },
+          readTime: { en: '9 MIN READ', fa: '۹ دقیقه مطالعه' },
+          tags: ['Django', 'DDD', 'Clean Architecture', 'Python'],
+          en: {
+            title: 'Decoupling Business Rules from Django ORM: Practical Domain Boundaries',
+            subtitle: 'How to structure service layers, domain entities, and transactional boundaries in medium-to-large Django codebases without over-engineering.',
+            keyPoints: [
+              'Keep Django models focused on persistence and schema mapping rather than complex state transitions.',
+              'Introduce explicit domain services and atomic transaction boundaries for multi-step workflows.',
+              'Write pure Python unit tests for core business invariants that run in milliseconds.'
+            ],
+            sections: [
+              {
+                id: 'fat-models-problem',
+                heading: '1. Why "Fat Models" Break Down at Scale',
+                paragraphs: [
+                  'In early-stage Django applications, placing validation and workflow logic inside Model methods feels productive. However, as business workflows span multiple aggregates, payment gateways, and asynchronous events, coupling business rules directly to ORM persistence creates tight dependencies and slow test suites.',
+                  'When every state transition requires saving database rows and firing signals implicitly, tracing side effects becomes difficult for engineers onboarding onto the codebase.'
+                ],
+                callout: 'Rule of thumb: A database schema should reflect how data is stored, whereas your domain layer should express how business decisions are made.'
+              },
+              {
+                id: 'service-layer-pattern',
+                heading: '2. Designing Explicit Application Services',
+                paragraphs: [
+                  'By introducing a dedicated services module per bounded context, all state-mutating operations become explicit, typed functions wrapped in clear transaction boundaries.'
+                ],
+                code: {
+                  filename: 'orders/services.py',
+                  content: `from dataclasses import dataclass
+from django.db import transaction
+from .models import Order, OutboxEvent
+
+@dataclass(frozen=True)
+class ApproveOrderCommand:
+    order_id: int
+    reviewer_id: int
+
+@transaction.atomic
+def approve_order(cmd: ApproveOrderCommand) -> Order:
+    order = Order.objects.select_for_update().get(id=cmd.order_id)
+    order.transition_to_approved(reviewer_id=cmd.reviewer_id)
+    order.save(update_fields=["status", "approved_by", "updated_at"])
+
+    OutboxEvent.objects.create(
+        topic="orders.approved",
+        payload={"order_id": order.id, "reviewer_id": cmd.reviewer_id},
+    )
+    return order`
+                }
+              },
+              {
+                id: 'testing-benefits',
+                heading: '3. Fast, Deterministic Testing Without Database Overhead',
+                paragraphs: [
+                  'Separating invariant checks from ORM persistence allows teams to validate edge cases directly on domain objects while reserving integration tests for repository queries and transaction locking.'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'جداسازی منطق کسب‌وکار از Django ORM: مرزهای عملی دامنه در پروژه‌های واقعی',
+            subtitle: 'چگونه لایه سرویس، موجودیت‌های دامنه و مرزهای تراکنش را در پروژه‌های بزرگ جنگو بدون پیچیدگی اضافی طراحی کنیم.',
+            keyPoints: [
+              'مدل‌های جنگو را بر نگاشت دیتابیس متمرکز نگه دارید و منطق‌های چندمرحله‌ای را به لایه سرویس منتقل کنید.',
+              'برای جلوگیری از ناهماهنگی داده، از تراکنش‌های اتمیک و الگوی Transactional Outbox استفاده نمایید.',
+              'تست‌های واحد سریع و ایزوله برای قواعد اصلی کسب‌وکار بدون وابستگی به دیتابیس بنویسید.'
+            ],
+            sections: [
+              {
+                id: 'fat-models-problem',
+                heading: '۱. چرا الگوی Fat Models در مقیاس بالا دچار مشکل می‌شود؟',
+                paragraphs: [
+                  'در شروع توسعه یک پروژه جنگو، قرار دادن منطق اعتبارسنجی و تغییر وضعیت درون متدهای Model بسیار سریع است. اما با رشد سیستم و درگیر شدن چند موجودیت، درگاه‌های پرداخت و صف‌های پیام، گره خوردن منطق کسب‌وکار با ORM باعث کندی تست‌ها و پیچیدگی شدید وابستگی‌ها می‌شود.',
+                  'وقتی هر تغییر وضعیت با سیگنال‌های ضمنی همراه باشد، ردیابی اثرات جانبی برای اعضای تیم بسیار دشوار خواهد شد.'
+                ],
+                callout: 'قاعده کلیدی: ساختار دیتابیس نشان‌دهنده نحوه ذخیره‌سازی داده است، اما لایه دامنه باید بیانگر قوانین تصمیم‌گیری کسب‌وکار باشد.'
+              },
+              {
+                id: 'service-layer-pattern',
+                heading: '۲. طراحی لایه سرویس شفاف و تایپ‌شده',
+                paragraphs: [
+                  'با تعریف ماژول‌های سرویس مشخص برای هر دامنه، تمامی عملیات تغییر وضعیت در قالب توابع صریح و تحت مدیریت تراکنش اجرا می‌شوند.'
+                ],
+                code: {
+                  filename: 'orders/services.py',
+                  content: `from dataclasses import dataclass
+from django.db import transaction
+from .models import Order, OutboxEvent
+
+@dataclass(frozen=True)
+class ApproveOrderCommand:
+    order_id: int
+    reviewer_id: int
+
+@transaction.atomic
+def approve_order(cmd: ApproveOrderCommand) -> Order:
+    order = Order.objects.select_for_update().get(id=cmd.order_id)
+    order.transition_to_approved(reviewer_id=cmd.reviewer_id)
+    order.save(update_fields=["status", "approved_by", "updated_at"])
+
+    OutboxEvent.objects.create(
+        topic="orders.approved",
+        payload={"order_id": order.id, "reviewer_id": cmd.reviewer_id},
+    )
+    return order`
+                }
+              },
+              {
+                id: 'testing-benefits',
+                heading: '۳. تست‌پذیری سریع و قطعی بدون سربار دیتابیس',
+                paragraphs: [
+                  'جدا کردن قوانین دامنه از لایه ذخیره‌سازی به تیم اجازه می‌دهد حالت‌های مرزی را در چند میلی‌ثانیه تست کند و تست‌های یکپارچه را صرفاً برای کوئری‌ها و قفل‌های تراکنش نگه دارد.'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'idempotent-celery-pipelines',
+          category: { en: 'DISTRIBUTED SYSTEMS', fa: 'سیستم‌های توزیع‌شده' },
+          date: { en: '2026-08-29', fa: '۱۴۰۵/۰۶/۰۷' },
+          readTime: { en: '7 MIN READ', fa: '۷ دقیقه مطالعه' },
+          tags: ['Celery', 'Redis', 'PostgreSQL', 'Idempotency'],
+          en: {
+            title: 'Designing Idempotent Celery & Redis Workers Under At-Least-Once Delivery',
+            subtitle: 'Preventing duplicate charges, race conditions, and silent message loss when background tasks retry under network turbulence.',
+            keyPoints: [
+              'Always assume workers will execute the same task payload more than once.',
+              'Use database unique constraints and idempotency keys instead of relying solely on cache locks.',
+              'Combine exponential backoff with jitter and dead-letter monitoring.'
+            ],
+            sections: [
+              {
+                id: 'at-least-once',
+                heading: '1. Understanding At-Least-Once Execution Reality',
+                paragraphs: [
+                  'In distributed task queues, worker restarts, visibility timeouts, and broker failovers inevitably cause tasks to be redelivered. If a worker charges a wallet or sends a webhook without checking prior execution state, duplicates will occur in production.'
+                ],
+                callout: 'Idempotency is not an optional optimization—it is a baseline correctness requirement for any asynchronous worker.'
+              },
+              {
+                id: 'idempotency-key-impl',
+                heading: '2. Atomic Idempotency Guard in PostgreSQL',
+                paragraphs: [
+                  'Storing an execution ledger with a unique constraint on the idempotency key guarantees atomic protection even when two workers pick up duplicate messages simultaneously.'
+                ],
+                code: {
+                  filename: 'billing/tasks.py',
+                  content: `from celery import shared_task
+from django.db import IntegrityError, transaction
+from .models import TaskExecutionLedger
+
+@shared_task(bind=True, autoretry_for=(ConnectionError,), retry_backoff=True)
+def settle_invoice_task(self, invoice_id: int, idempotency_key: str):
+    try:
+        with transaction.atomic():
+            TaskExecutionLedger.objects.create(key=idempotency_key)
+            process_settlement(invoice_id)
+    except IntegrityError:
+        # Already processed safely by a previous execution
+        return {"status": "duplicate_skipped", "key": idempotency_key}`
+                }
+              }
+            ]
+          },
+          fa: {
+            title: 'طراحی Workerهای Idempotent در Celery و Redis برای پردازش‌های غیرهمزمان',
+            subtitle: 'جلوگیری از تراکنش‌های تکراری و Race Condition هنگام تلاش مجدد تسک‌ها در شرایط ناپایداری شبکه.',
+            keyPoints: [
+              'همیشه فرض کنید یک تسک در صف پیام ممکن است بیش از یک بار اجرا شود.',
+              'به‌جای تکیه صرف به قفل‌های موقت کش، از محدودیت Unique در دیتابیس برای کلید Idempotency استفاده کنید.',
+              'از الگوریتم Exponential Backoff همراه با Jitter برای جلوگیری از هجوم همزمان درخواست‌ها بهره ببرید.'
+            ],
+            sections: [
+              {
+                id: 'at-least-once',
+                heading: '۱. واقعیت تحویل حداقل یک‌باره (At-Least-Once Delivery)',
+                paragraphs: [
+                  'در صف‌های پیام توزیع‌شده، ری‌استارت شدن Worker یا اتمام زمان Visibility Timeout باعث ارسال مجدد پیام می‌شود. اگر تسک شما بدون بررسی سابقه اجرا اقدام به کسر موجودی یا ارسال وب‌هوک کند، خطای تکراری رخ خواهد داد.'
+                ],
+                callout: 'ویژگی Idempotency یک بهینه‌سازی اختیاری نیست؛ بلکه شرط اصلی صحت عملکرد در سیستم‌های صف است.'
+              },
+              {
+                id: 'idempotency-key-impl',
+                heading: '۲. پیاده‌سازی گارد اتمیک در PostgreSQL',
+                paragraphs: [
+                  'ثبت کلید یکتای اجرا درون یک تراکنش دیتابیس تضمین می‌کند که حتی در صورت اجرای همزمان دو Worker، عملیات اصلی تنها یک بار انجام شود.'
+                ],
+                code: {
+                  filename: 'billing/tasks.py',
+                  content: `from celery import shared_task
+from django.db import IntegrityError, transaction
+from .models import TaskExecutionLedger
+
+@shared_task(bind=True, autoretry_for=(ConnectionError,), retry_backoff=True)
+def settle_invoice_task(self, invoice_id: int, idempotency_key: str):
+    try:
+        with transaction.atomic():
+            TaskExecutionLedger.objects.create(key=idempotency_key)
+            process_settlement(invoice_id)
+    except IntegrityError:
+        # Already processed safely by a previous execution
+        return {"status": "duplicate_skipped", "key": idempotency_key}`
+                }
+              }
+            ]
+          }
+        },
+        {
+          slug: 'postgresql-indexing-query-tuning',
+          category: { en: 'DATABASE ENGINEERING', fa: 'مهندسی پایگاه داده' },
+          date: { en: '2026-06-11', fa: '۱۴۰۵/۰۳/۲۱' },
+          readTime: { en: '11 MIN READ', fa: '۱۱ دقیقه مطالعه' },
+          tags: ['PostgreSQL', 'Indexing', 'EXPLAIN ANALYZE', 'Performance'],
+          en: {
+            title: 'PostgreSQL Composite Indexes & Query Plans Under High Write Concurrency',
+            subtitle: 'Reading EXPLAIN (ANALYZE, BUFFERS) output, column ordering in B-Tree indexes, and avoiding index bloat on hot tables.',
+            keyPoints: [
+              'Order composite index columns from equality predicates to range filters and sort keys.',
+              'Inspect shared buffer hits vs. disk reads using EXPLAIN (ANALYZE, BUFFERS).',
+              'Use partial indexes to shrink index footprint on active status subsets.'
+            ],
+            sections: [
+              {
+                id: 'composite-order',
+                heading: '1. Equality First, Range Second: B-Tree Column Ordering',
+                paragraphs: [
+                  'A composite B-Tree index on (tenant_id, status, created_at DESC) serves multi-tenant dashboard queries in a single index scan without an external sort step.'
+                ],
+                code: {
+                  filename: 'migrations/0042_optimize_events_idx.sql',
+                  content: `CREATE INDEX CONCURRENTLY idx_events_tenant_active_created
+ON audit_events (tenant_id, created_at DESC)
+WHERE archived_at IS NULL;`
+                }
+              }
+            ]
+          },
+          fa: {
+            title: 'بهینه‌سازی ایندکس‌های ترکیبی و پلن کوئری در PostgreSQL تحت بار بالا',
+            subtitle: 'تحلیل خروجی EXPLAIN (ANALYZE, BUFFERS)، ترتیب ستون‌ها در ایندکس B-Tree و استفاده از Partial Index.',
+            keyPoints: [
+              'ستون‌های ایندکس ترکیبی را ابتدا بر اساس شرط تساوی (=) و سپس بازه (Range) و مرتب‌سازی بچینید.',
+              'برای کاهش حجم ایندکس روی جداول بزرگ، از Partial Index برای رکوردهای فعال استفاده کنید.',
+              'ایجاد ایندکس در محیط پروداکشن را همیشه با گزینه CONCURRENTLY انجام دهید.'
+            ],
+            sections: [
+              {
+                id: 'composite-order',
+                heading: '۱. ترتیب ستون‌ها در ایندکس ترکیبی B-Tree',
+                paragraphs: [
+                  'تعریف یک ایندکس ترکیبی و جزئی روی داده‌های فعال باعث می‌شود کوئری‌های داشبورد بدون نیاز به Sort اضافی و با کمترین مصرف حافظه اجرا شوند.'
+                ],
+                code: {
+                  filename: 'migrations/0042_optimize_events_idx.sql',
+                  content: `CREATE INDEX CONCURRENTLY idx_events_tenant_active_created
+ON audit_events (tenant_id, created_at DESC)
+WHERE archived_at IS NULL;`
+                }
+              }
+            ]
+          }
+        }
+      ]
+    };
+
+    const state = {
+      lang: document.documentElement.getAttribute('lang') || 'en',
+      theme: document.documentElement.getAttribute('data-theme') || 'light',
+      slug: null
+    };
+
+    function getSlugFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('slug') || '').trim();
+      return requested || null;
+    }
+
+    function setSlugInURL(slug) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('slug', slug);
+      url.hash = '';
+      try { window.history.pushState({ slug }, '', url.toString()); } catch (e) { /* sandboxed/preview frames block history URLs */ }
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function localizeDigits(str, lang = state.lang) {
+      if (str === null || str === undefined) return '';
+      const text = String(str);
+      if (lang !== 'fa') return text;
+      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatText(str, lang = state.lang) {
+      return escapeHTML(localizeDigits(str, lang));
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      store.set('parsa_theme', theme);
+      document.getElementById('icon-sun').classList.toggle('hidden', theme !== 'dark');
+      document.getElementById('icon-moon').classList.toggle('hidden', theme === 'dark');
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      store.set('parsa_lang', lang);
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
+      renderPage();
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNavLinks = document.getElementById('mobile-nav-links');
+      const isEn = state.lang === 'en';
+
+      document.getElementById('brand-logo-en').classList.toggle('hidden', !isEn);
+      document.getElementById('brand-logo-fa').classList.toggle('hidden', isEn);
+
+      const brandEl = document.getElementById('navbar-brand-name');
+      brandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
+      brandEl.innerHTML = `${isEn ? 'PARSA' : 'پارسا'}<span style="color: var(--accent-secondary);">.</span>`;
+
+      desktopNav.innerHTML = ARTICLE_PAGE_DATA.nav.map(item => `
+        <a href="${item.href}" class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 ${item.active ? 'nav-active-pill font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+
+      mobileNavLinks.innerHTML = ARTICLE_PAGE_DATA.nav.map(item => `
+        <a href="${item.href}" class="p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 ${item.active ? 'nav-active-pill' : ''}">
+          <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${formatText(item.num)}</span>
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderPage() {
+      renderNavigation();
+      const t = ARTICLE_PAGE_DATA.ui[state.lang];
+      const isEn = state.lang === 'en';
+      const articles = ARTICLE_PAGE_DATA.articles;
+      const currentIdx = articles.findIndex(a => a.slug === state.slug);
+      if (currentIdx < 0) { renderNotFound(t, isEn); return; }
+      document.getElementById('detail-root').classList.remove('hidden');
+      document.getElementById('not-found').classList.add('hidden');
+      const article = articles[currentIdx];
+      const localized = article[state.lang];
+
+      applyMeta({
+        title: `${isEn ? 'PARSA.' : 'پارسا.'} | ${localizeDigits(localized.title)}`,
+        description: localizeDigits(localized.subtitle),
+        path: `/article.html?slug=${encodeURIComponent(article.slug)}`
+      });
+
+      // Breadcrumb & Meta
+      document.getElementById('bc-home').textContent = t.bcHome;
+      document.getElementById('bc-articles').textContent = t.bcArticles;
+      document.getElementById('bc-slug').textContent = article.slug;
+      document.getElementById('copy-url-label').textContent = t.copyUrl;
+
+      document.getElementById('article-category-badge').textContent = localizeDigits(article.category[state.lang]);
+      document.getElementById('article-date').textContent = localizeDigits(article.date[state.lang]);
+      document.getElementById('article-read-time').textContent = localizeDigits(article.readTime[state.lang]);
+      document.getElementById('article-title').textContent = localizeDigits(localized.title);
+      document.getElementById('article-subtitle').textContent = localizeDigits(localized.subtitle);
+
+      document.getElementById('author-name').textContent = t.authorName;
+      document.getElementById('author-role').textContent = t.authorRole;
+      document.getElementById('article-tags').innerHTML = article.tags
+        .map(tag => `<span class="tech-badge">${formatText(tag)}</span>`)
+        .join('');
+
+      // Summary Box
+      document.getElementById('summary-box-title').textContent = t.summaryBoxTitle;
+      document.getElementById('article-key-points').innerHTML = (localized.keyPoints || [])
+        .map(pt => `<li class="flex items-start gap-2.5"><span class="font-mono-tech text-xs mt-1" style="color: var(--accent-secondary);">▸</span><span>${formatText(pt)}</span></li>`)
+        .join('');
+
+      document.getElementById('summary-box').classList.toggle('hidden', !(localized.keyPoints && localized.keyPoints.length));
+
+      // Main Article Sections
+      const contentEl = document.getElementById('article-content');
+      contentEl.innerHTML = localized.sections.map((sec, sIdx) => `
+        <section id="${escapeHTML(sec.id)}">
+          ${sec.heading ? `<h2>${formatText(sec.heading)}</h2>` : ''}
+          ${(sec.paragraphs || []).map(p => `<p>${formatText(p)}</p>`).join('')}
+          ${sec.callout ? `<div class="article-callout text-sm sm:text-base font-medium" style="color: var(--text-primary);">${formatText(sec.callout)}</div>` : ''}
+          ${sec.code ? `
+            <div class="code-window">
+              <div class="code-window-header">
+                <span>${escapeHTML(sec.code.filename)}</span>
+                <button type="button" class="copy-code-btn px-2 py-0.5 rounded border border-white/15 hover:border-white/35 text-[11px] cursor-pointer" data-code-idx="${sIdx}">
+                  ${escapeHTML(t.copyCode)}
+                </button>
+              </div>
+              <pre><code>${escapeHTML(sec.code.content)}</code></pre>
+            </div>
+          ` : ''}
+        </section>
+      `).join('');
+
+      // Copy code handlers
+      contentEl.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-code-idx'));
+          const codeText = localized.sections[idx]?.code?.content || '';
+          copyText(codeText);
+          btn.textContent = t.copiedCode;
+          setTimeout(() => { btn.textContent = t.copyCode; }, 1800);
+        });
+      });
+
+      // Sticky TOC
+      document.getElementById('toc-heading').textContent = t.tocHeading;
+      document.getElementById('toc-panel').classList.toggle('hidden', !localized.sections.some(sec => sec.heading));
+      document.getElementById('article-toc').innerHTML = localized.sections.filter(sec => sec.heading).map((sec, i) => `
+        <a href="#${escapeHTML(sec.id)}" class="toc-link ${i === 0 ? 'is-active' : ''}">${formatText(sec.heading)}</a>
+      `).join('');
+
+      initTocObserver();
+
+      // Sidebar Dedicated Article URLs Switcher
+      document.getElementById('more-articles-heading').textContent = t.moreArticlesHeading;
+      document.querySelector('#back-all-articles-btn span').textContent = t.backAllArticles;
+      document.getElementById('sidebar-article-list').innerHTML = articles.map(item => {
+        const isCurrent = item.slug === article.slug;
+        const itemLoc = item[state.lang];
+        return `
+          <a
+            href="article.html?slug=${encodeURIComponent(item.slug)}"
+            data-article-slug="${escapeHTML(item.slug)}"
+            class="article-switcher-link block p-3.5 rounded-lg border transition-colors ${isCurrent ? 'nav-active-pill' : 'hover:bg-black/5 dark:hover:bg-white/5'}"
+            style="${isCurrent ? '' : 'border-color: var(--border-hairline); background-color: var(--bg-elevated);'}"
+          >
+            <div class="font-mono-tech text-[11px] mb-1" style="color: var(--accent-secondary);">
+              ${formatText(item.readTime[state.lang])}
+            </div>
+            <div class="text-xs sm:text-sm font-bold leading-snug">
+              ${formatText(itemLoc.title)}
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      // Prev & Next Article Cards
+      const prevArticle = articles[(currentIdx - 1 + articles.length) % articles.length];
+      const nextArticle = articles[(currentIdx + 1) % articles.length];
+
+      const prevCard = document.getElementById('prev-article-card');
+      const nextCard = document.getElementById('next-article-card');
+      prevCard.href = `article.html?slug=${encodeURIComponent(prevArticle.slug)}`;
+      prevCard.dataset.articleSlug = prevArticle.slug;
+      document.getElementById('prev-article-label').textContent = t.prevLabel;
+      document.getElementById('prev-article-title').textContent = localizeDigits(prevArticle[state.lang].title);
+
+      nextCard.href = `article.html?slug=${encodeURIComponent(nextArticle.slug)}`;
+      nextCard.dataset.articleSlug = nextArticle.slug;
+      document.getElementById('next-article-label').textContent = t.nextLabel;
+      document.getElementById('next-article-title').textContent = localizeDigits(nextArticle[state.lang].title);
+
+      // Client-side SPA-like instant switch while updating real URL (?slug=...)
+      document.querySelectorAll('[data-article-slug]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          const targetSlug = link.getAttribute('data-article-slug');
+          if (!targetSlug) return;
+          state.slug = targetSlug;
+          setSlugInURL(targetSlug);
+          renderPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      renderFooter(t, isEn);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+      }
+      copyTextFallback(text);
+      return Promise.resolve();
+    }
+
+    function setMeta(selector, attr, value) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    }
+
+    function applyMeta({ title, description, path, noindex }) {
+      const url = SITE_ORIGIN + path;
+      document.title = title;
+      setMeta('meta[name="description"]', 'content', description);
+      setMeta('meta[name="robots"]', 'content', noindex ? 'noindex, follow' : 'index, follow');
+      setMeta('link[rel="canonical"]', 'href', url);
+      setMeta('meta[property="og:title"]', 'content', title);
+      setMeta('meta[property="og:description"]', 'content', description);
+      setMeta('meta[property="og:url"]', 'content', url);
+      setMeta('meta[property="og:locale"]', 'content', state.lang === 'fa' ? 'fa_IR' : 'en_US');
+      setMeta('meta[name="twitter:title"]', 'content', title);
+      setMeta('meta[name="twitter:description"]', 'content', description);
+    }
+
+    function renderFooter(t, isEn) {
+      const year = String(new Date().getFullYear());
+      document.getElementById('footer-tagline').textContent = t.footerTagline;
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+      footerBrandEl.innerHTML = `${isEn ? 'PARSA' : (t.footerBrand || 'پارسا')}<span style="color: var(--accent-secondary);">.</span>`;
+      document.getElementById('footer-copyright').textContent = isEn
+        ? `© ${year} PARSA. All rights reserved.`
+        : t.footerCopyright(localizeDigits(year, 'fa'));
+    }
+
+    function renderNotFound(t, isEn) {
+      document.getElementById('detail-root').classList.add('hidden');
+      document.getElementById('not-found').classList.remove('hidden');
+      document.getElementById('nf-title').textContent = t.notFoundTitle;
+      document.getElementById('nf-desc').textContent = t.notFoundDesc;
+      document.getElementById('nf-back').textContent = t.backAllArticles;
+      applyMeta({ title: `${isEn ? 'PARSA.' : 'پارسا.'} | ${t.notFoundTitle}`, description: t.notFoundDesc, path: '/article.html', noindex: true });
+      renderFooter(t, isEn);
+    }
+
+    function initTocObserver() {
+      if (state.tocObserver) state.tocObserver.disconnect();
+      const links = [...document.querySelectorAll('#article-toc .toc-link')];
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      const setActive = (id) => links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+      state.tocObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
+      }, { rootMargin: '-96px 0px -60% 0px', threshold: 0 });
+      document.querySelectorAll('#article-content > section[id]').forEach(sec => state.tocObserver.observe(sec));
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      state.slug = getSlugFromURL();
+      if (!state.slug) {
+        state.slug = ARTICLE_PAGE_DATA.articles[0].slug;
+        const u = new URL(window.location.href);
+        u.searchParams.set('slug', state.slug);
+        try { window.history.replaceState({ slug: state.slug }, '', u.toString()); } catch (e) { /* sandboxed/preview frames block history URLs */ }
+      }
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      if (window.location.hash) {
+        try {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (target) target.scrollIntoView();
+        } catch (e) {}
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+      });
+
+      document.getElementById('copy-url-btn').addEventListener('click', () => {
+        const t = ARTICLE_PAGE_DATA.ui[state.lang];
+        copyText(window.location.href);
+        const label = document.getElementById('copy-url-label');
+        label.textContent = t.copiedUrl;
+        setTimeout(() => { label.textContent = t.copyUrl; }, 2000);
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', isOpen);
+        document.getElementById('icon-menu').classList.toggle('hidden', !isOpen);
+        document.getElementById('icon-close').classList.toggle('hidden', isOpen);
+      });
+
+      window.addEventListener('popstate', () => {
+        state.slug = getSlugFromURL();
+        renderPage();
+      });
+
+      // Reading Progress & Scroll-to-Top
+      const progressBar = document.getElementById('reading-progress-bar');
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const percentLabel = document.getElementById('scroll-percent-label');
+
+      window.addEventListener('scroll', () => {
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        progressBar.style.width = `${pct}%`;
+        percentLabel.textContent = `${pct}%`;
+        scrollTopBtn.classList.toggle('is-visible', scrollTop > 300);
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
