@@ -625,7 +625,7 @@
         { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html', active: true },
         { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
         { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html' },
-        { id: 'contact', num: '08', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
       ],
 
       ui: {
@@ -1001,26 +1001,19 @@
             <div class="flex flex-wrap gap-1.5 mb-5">
               ${art.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
             </div>
-            <button
-              type="button"
-              data-article-id="${escapeHTML(art.id)}"
-              class="read-article-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+            <a
+              href="article.html?slug=${encodeURIComponent(art.id)}"
+              class="read-article-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2"
             >
               <span>${formatText(t.readBtn)}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
-            </button>
+            </a>
           </div>
         </article>
       `).join('');
-
-      document.querySelectorAll('.read-article-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openArticleModal(btn.getAttribute('data-article-id'));
-        });
-      });
     }
 
     function openArticleModal(articleId) {
