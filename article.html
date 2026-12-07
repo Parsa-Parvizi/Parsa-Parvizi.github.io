@@ -471,53 +471,48 @@
 
     <!-- Article Body + Table of Contents -->
     <section class="py-12 sm:py-16 hairline-b">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <!-- Main Essay Column -->
-          <article class="lg:col-span-8 space-y-10">
-            <!-- Executive Takeaways Box -->
-            <div class="surface-card p-6 sm:p-7">
-              <span id="takeaways-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-3" style="color: var(--accent-secondary);"></span>
-              <ul id="article-takeaways" class="space-y-2.5 text-sm sm:text-base"></ul>
-            </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Full-Row Horizontal Table of Contents ("IN THIS ESSAY") -->
+        <div class="surface-card p-5 sm:p-6">
+          <span id="toc-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-3" style="color: var(--accent-secondary);"></span>
+          <nav id="article-toc" class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm"></nav>
+        </div>
 
-            <!-- Dynamic Article Sections -->
-            <div id="article-sections" class="space-y-10"></div>
+        <!-- Main Essay Column -->
+        <article class="space-y-10">
+          <!-- Executive Takeaways Box -->
+          <div class="surface-card p-6 sm:p-7">
+            <span id="takeaways-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-3" style="color: var(--accent-secondary);"></span>
+            <ul id="article-takeaways" class="space-y-2.5 text-sm sm:text-base"></ul>
+          </div>
 
-            <!-- Bottom Navigation & Share Action -->
-            <div class="pt-8 hairline-t flex flex-wrap items-center justify-between gap-4">
-              <a href="articles.html" id="back-to-articles-btn" class="btn-secondary px-5 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-                <span></span>
-              </a>
+          <!-- Dynamic Article Sections -->
+          <div id="article-sections" class="space-y-10"></div>
 
-              <button type="button" id="copy-article-link-btn" class="btn-primary px-5 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 cursor-pointer">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-                <span id="copy-link-label"></span>
-              </button>
-            </div>
-          </article>
+          <!-- Bottom Navigation & Share Action -->
+          <div class="pt-8 hairline-t flex flex-wrap items-center justify-between gap-4">
+            <a href="articles.html" id="back-to-articles-btn" class="btn-secondary px-5 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span></span>
+            </a>
 
-          <!-- Sticky Sidebar: Section Outline & Related Articles (From articles.html) -->
-          <aside class="lg:col-span-4 space-y-6">
-            <div class="sticky top-24 space-y-6">
-              <div class="surface-card p-5">
-                <span id="toc-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-3" style="color: var(--accent-secondary);"></span>
-                <nav id="article-toc" class="space-y-2 text-xs sm:text-sm"></nav>
-              </div>
+            <button type="button" id="copy-article-link-btn" class="btn-primary px-5 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 cursor-pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              <span id="copy-link-label"></span>
+            </button>
+          </div>
+        </article>
 
-              <div class="surface-card p-5">
-                <span id="more-articles-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-3" style="color: var(--accent-secondary);"></span>
-                <div id="related-articles-list" class="space-y-3"></div>
-              </div>
-            </div>
-          </aside>
+        <!-- Bottom Row: Related Articles (From articles.html) -->
+        <div class="pt-8 hairline-t">
+          <span id="more-articles-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-4" style="color: var(--accent-secondary);"></span>
+          <div id="related-articles-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </div>
     </section>
@@ -790,7 +785,7 @@
       `).join('');
 
       document.getElementById('article-toc').innerHTML = (localized.sections || []).map(sec => `
-        <a href="#${escapeHTML(sec.id)}" class="block py-1 transition-colors hover:underline" style="color: var(--text-secondary);">
+        <a href="#${escapeHTML(sec.id)}" class="px-3.5 py-2 rounded-lg border transition-colors hover:border-[#A88B62]" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--text-secondary);">
           ${formatText(sec.heading)}
         </a>
       `).join('');
@@ -799,9 +794,9 @@
       document.getElementById('related-articles-list').innerHTML = ARTICLE_SHELL.articles
         .filter(a => a.slug !== article.slug)
         .map(rel => `
-          <a href="article.html?slug=${encodeURIComponent(rel.slug)}" class="block p-3 rounded-lg border transition-colors hover:border-[#A88B62]" style="background-color: var(--bg-primary); border-color: var(--border-hairline);">
-            <span class="block font-mono-tech text-[11px] mb-1" style="color: var(--accent-secondary);">${formatText(rel.readTime[state.lang])}</span>
-            <span class="block text-xs sm:text-sm font-semibold leading-snug">${formatText(rel[state.lang].title)}</span>
+          <a href="article.html?slug=${encodeURIComponent(rel.slug)}" class="surface-card p-5 flex flex-col justify-between transition-colors hover:border-[#A88B62]">
+            <span class="block font-mono-tech text-[11px] mb-2" style="color: var(--accent-secondary);">${formatText(rel.readTime[state.lang])}</span>
+            <span class="block text-sm font-semibold leading-snug">${formatText(rel[state.lang].title)}</span>
           </a>
         `).join('');
     }
