@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARSA. | Engineering Course & Syllabus</title>
+  <meta name="description" content="Structured hands-on engineering course syllabus, modules, prerequisites, and enrollment details by Parsa Parvizi." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://parsaparvizi.ir/course-detail.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PARSA." />
+  <meta property="og:url" content="https://parsaparvizi.ir/course-detail.html" />
+  <meta property="og:title" content="PARSA." />
+  <meta property="og:description" content="Structured hands-on engineering course syllabus, modules, prerequisites, and enrollment details by Parsa Parvizi." />
+  <meta property="og:image" content="https://parsaparvizi.ir/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PARSA." />
+  <meta name="twitter:description" content="Structured hands-on engineering course syllabus, modules, prerequisites, and enrollment details by Parsa Parvizi." />
+  <meta name="theme-color" content="#171A1F" />
+
+  <!-- Icons & Social Link Preview -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
+
+  <!-- Prevent Theme & Language FOUC (Synchronized across site) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('parsa_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const savedLang = localStorage.getItem('parsa_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope, Inter, JetBrains Mono & Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Make Tailwind's dark: variant follow the site's [data-theme] toggle, not the OS setting */
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: ['selector', '[data-theme="dark"]'] };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS (Identical to site design system)
+       ========================================================================== */
+    :root {
+      --palette-charcoal: #171A1F;
+      --palette-deep-blue: #263E54;
+      --palette-bronze: #A88B62;
+      --palette-stone: #E9E7E1;
+      --palette-off-white: #F8F8F6;
+
+      --bg-primary: var(--palette-off-white);
+      --bg-surface: var(--palette-stone);
+      --bg-elevated: #FFFFFF;
+      --bg-code: #171A1F;
+      --text-code: #F8F8F6;
+      --text-primary: var(--palette-charcoal);
+      --text-secondary: #4A515B;
+      --text-muted: #717882;
+      --accent-primary: var(--palette-deep-blue);
+      --accent-primary-hover: #1C2F40;
+      --accent-secondary: var(--palette-bronze);
+      --border-hairline: rgba(23, 26, 31, 0.12);
+      --border-strong: rgba(23, 26, 31, 0.24);
+      --header-backdrop: rgba(248, 248, 246, 0.88);
+      --shadow-subtle: 0 4px 20px -2px rgba(23, 26, 31, 0.05);
+
+      --font-en-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--palette-charcoal);
+      --bg-surface: #1E2229;
+      --bg-elevated: #232830;
+      --bg-code: #121418;
+      --text-code: #E9E7E1;
+      --text-primary: var(--palette-off-white);
+      --text-secondary: #A5ACB8;
+      --text-muted: #767E8C;
+      --accent-primary: #3D6487;
+      --accent-primary-hover: #4C7AA3;
+      --accent-secondary: #C2A376;
+      --border-hairline: rgba(248, 248, 246, 0.11);
+      --border-strong: rgba(248, 248, 246, 0.22);
+      --header-backdrop: rgba(23, 26, 31, 0.88);
+      --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & DIRECTIONAL RULES
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-secondary) var(--bg-surface);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-body);
+      line-height: 1.65;
+    }
+
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] h4,
+    html[lang="en"] .font-heading {
+      font-family: var(--font-en-heading);
+      letter-spacing: -0.02em;
+    }
+
+    html[lang="fa"] body,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] .font-heading {
+      font-family: var(--font-fa);
+      font-feature-settings: "ss01";
+    }
+
+    html[lang="fa"] body {
+      line-height: 1.85;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[lang="fa"] button,
+    html[lang="fa"] a,
+    html[lang="fa"] span,
+    html[lang="fa"] p,
+    html[lang="fa"] li,
+    html[lang="fa"] h1,
+    html[lang="fa"] h2,
+    html[lang="fa"] h3,
+    html[lang="fa"] h4,
+    html[lang="fa"] #scroll-top-btn {
+      font-family: var(--font-fa);
+    }
+
+    html[lang="fa"] .font-mono-tech,
+    html[lang="fa"] .tech-badge,
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa) !important;
+      letter-spacing: 0;
+    }
+
+    /* ==========================================================================
+       3. EDITORIAL & COURSE COMPONENT STYLES
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .elevated-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #F8F8F6;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      direction: ltr;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      color: var(--accent-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+      min-height: 1.5rem;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    html[lang="fa"] .section-index {
+      font-family: var(--font-fa);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    .nav-active-pill {
+      background-color: rgba(168, 139, 98, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(168, 139, 98, 0.32);
+    }
+
+    .engineering-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    /* Accordion Chevron Animation */
+    .module-chevron {
+      transition: transform 0.25s ease;
+    }
+    .module-item.is-open .module-chevron {
+      transform: rotate(180deg);
+    }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      inset-inline-end: 1.5rem;
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+    .scroll-top-fab.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-surface); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 9999px;
+      border: 2px solid var(--bg-surface);
+    }
+
+    .code-window { background-color: var(--bg-code); color: var(--text-code); border: 1px solid var(--border-strong); border-radius: 0.75rem; overflow: hidden; direction: ltr; text-align: left; }
+    .code-window-header { display: flex; align-items: center; padding: 0.65rem 1rem; background-color: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.09); font-family: var(--font-mono); font-size: 0.75rem; color: #A5ACB8; }
+    .code-window pre { padding: 1.15rem 1.25rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.825rem; line-height: 1.65; margin: 0; }
+  </style>
+</head>
+<body class="selection:bg-[#A88B62]/25">
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION (Identical across all pages)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+      <a href="index.html#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
+        <svg id="brand-logo-en" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 20V8H15C17.2091 8 19 9.79086 19 12C19 14.2091 17.2091 16 15 16H9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          <rect x="17.5" y="17.5" width="3.5" height="3.5" rx="0.75" fill="#A88B62" />
+        </svg>
+        <svg id="brand-logo-fa" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 14.5H20.5V10.5M14.5 14.5V10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="14.5" cy="18.5" r="1.35" fill="#A88B62" />
+          <circle cx="12.5" cy="21.2" r="1.35" fill="#A88B62" />
+        </svg>
+        <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
+          PARSA<span style="color: var(--accent-secondary);">.</span>
+        </span>
+      </a>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation"></nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech font-medium flex items-center gap-1.5 cursor-pointer" aria-label="Switch Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-label">FA</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-secondary p-2 cursor-pointer" aria-label="Toggle Light/Dark Theme">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden btn-secondary p-2 cursor-pointer" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+          <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden hairline-t px-4 py-5" style="background-color: var(--bg-primary);">
+      <nav id="mobile-nav-links" class="grid grid-cols-2 gap-2"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       COURSE HERO HEADER
+       ======================================================================== -->
+  <main>
+    <div id="detail-root">
+    <section class="relative overflow-hidden py-12 sm:py-16 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb & Copy Dedicated Course URL -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono-tech" style="color: var(--text-muted);">
+            <a href="index.html" id="bc-home" class="hover:underline" style="color: var(--accent-secondary);"></a>
+            <span>/</span>
+            <a href="course.html" id="bc-courses" class="hover:underline" style="color: var(--accent-secondary);"></a>
+            <span>/</span>
+            <span id="bc-slug" class="truncate max-w-[180px] sm:max-w-xs"></span>
+          </nav>
+
+          <button id="copy-course-url-btn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech inline-flex items-center gap-1.5 cursor-pointer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span id="copy-course-url-label">Copy Course URL</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Course Overview Left (8 cols) -->
+          <div class="lg:col-span-8 text-start rtl:text-right">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span id="course-level-badge" class="section-index">08 // TUTORIAL</span>
+              <span id="course-status-pill" class="tech-badge" style="color: var(--accent-secondary);"></span>
+            </div>
+
+            <h1 id="course-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+            <p id="course-subtitle" class="text-base sm:text-lg leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+
+            <!-- Course Metrics Grid -->
+            <div id="course-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+            <!-- Tech Stack Badges -->
+            <div id="course-tech-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Sticky Enrollment / Action Card Right (4 cols) -->
+          <div class="lg:col-span-4">
+            <div class="elevated-panel p-6 space-y-5">
+              <div class="flex items-baseline justify-between pb-4 hairline-b">
+                <span id="card-access-label" class="font-mono-tech text-xs uppercase" style="color: var(--text-muted);"></span>
+                <span id="card-price-badge" class="font-mono-tech text-lg font-bold" style="color: var(--accent-secondary);"></span>
+              </div>
+
+              <ul id="card-highlights" class="space-y-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);"></ul>
+
+              <div class="pt-2 space-y-2.5">
+                <button id="register-course-btn" type="button" class="btn-primary w-full py-3 px-4 text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer">
+                  <span></span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" class="rtl:rotate-180">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+                <a id="enroll-primary-btn" href="#syllabus-section" class="btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2">
+                  <span></span>
+                </a>
+                <a id="enroll-contact-btn" href="index.html#contact" class="btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COURSE SYLLABUS, OUTCOMES, PREREQUISITES & COURSE SWITCHER
+         ====================================================================== -->
+    <section id="syllabus-section" class="py-12 sm:py-16 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Main Syllabus & Learning Outcomes (8 cols) -->
+          <div class="lg:col-span-8 space-y-10 text-start rtl:text-right">
+            <!-- Course Overview -->
+            <div id="overview-card" class="surface-card p-6 sm:p-8 hidden">
+              <span class="section-index mb-2">OVERVIEW // ABOUT</span>
+              <h2 id="overview-heading" class="text-xl sm:text-2xl font-bold mb-4"></h2>
+              <p id="overview-text" class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <!-- What You Will Build & Master -->
+            <div class="surface-card p-6 sm:p-8">
+              <span class="section-index mb-2">OUTCOMES // LABS</span>
+              <h2 id="outcomes-heading" class="text-xl sm:text-2xl font-bold mb-5"></h2>
+              <div id="outcomes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Interactive Curriculum / Modules Accordion -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <span class="section-index mb-1">CURRICULUM // SYLLABUS</span>
+                  <h2 id="syllabus-heading" class="text-2xl sm:text-3xl font-bold"></h2>
+                </div>
+                <button id="toggle-all-modules-btn" type="button" class="btn-secondary px-3.5 py-2 text-xs font-mono-tech cursor-pointer"></button>
+              </div>
+
+              <div id="modules-accordion" class="space-y-3"></div>
+            </div>
+
+            <!-- Prerequisites & Target Audience -->
+            <div class="elevated-panel p-6 sm:p-7">
+              <h3 id="prereq-heading" class="text-lg sm:text-xl font-bold mb-3"></h3>
+              <ul id="prereq-list" class="space-y-2 text-sm" style="color: var(--text-secondary);"></ul>
+            </div>
+
+            <!-- Code Preview -->
+            <div id="code-card" class="hidden">
+              <h3 id="code-heading" class="font-mono-tech text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--accent-secondary);"></h3>
+              <div class="code-window">
+                <div class="code-window-header"><span>workshop-sample</span></div>
+                <pre><code id="code-sample"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar: Other Dedicated Course Pages & Instructor Card (4 cols) -->
+          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 text-start rtl:text-right">
+            <!-- Instructor Card -->
+            <div class="elevated-panel p-6">
+              <div id="instructor-kicker" class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);"></div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center font-mono-tech font-bold text-sm shrink-0" style="background-color: var(--accent-primary); color: #F8F8F6;">
+                  PP
+                </div>
+                <div>
+                  <div id="instructor-name" class="font-bold text-base"></div>
+                  <div id="instructor-title" class="text-xs" style="color: var(--text-muted);"></div>
+                </div>
+              </div>
+              <p id="instructor-bio" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <!-- Dedicated Course URLs Switcher -->
+            <div class="surface-card p-6">
+              <div id="other-courses-heading" class="font-mono-tech text-xs font-semibold uppercase tracking-wider mb-4" style="color: var(--accent-secondary);"></div>
+              <div id="sidebar-course-list" class="space-y-3"></div>
+              <a id="back-all-courses-btn" href="course.html" class="btn-secondary w-full mt-5 py-2.5 px-4 text-xs font-medium inline-flex items-center justify-center">
+                <span></span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section id="not-found" class="hidden py-24 sm:py-32">
+      <div class="max-w-xl mx-auto px-4 text-center">
+        <div class="section-index mb-3">404 // NOT FOUND</div>
+        <h1 id="nf-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4"></h1>
+        <p id="nf-desc" class="mb-8" style="color: var(--text-secondary);"></p>
+        <a id="nf-back" href="course.html" class="btn-primary px-6 py-3 text-sm font-semibold inline-flex items-center justify-center"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="site-footer" class="py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span id="footer-brand-name" class="font-mono-tech font-bold text-sm" style="color: var(--text-primary);">PARSA<span style="color: var(--accent-secondary);">.</span></span>
+        <span id="footer-tagline"></span>
+      </div>
+      <div id="footer-copyright" class="footer-copy-line font-mono-tech">
+        © <span id="current-year"></span> PARSA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-to-Top Action -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="Scroll to top"
+    class="scroll-top-fab elevated-panel px-3.5 py-2.5 flex items-center gap-2 text-xs font-mono-tech cursor-pointer hover:border-[#A88B62]"
+  >
+    <span id="scroll-percent-label" style="color: var(--accent-secondary);">0%</span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       COURSE REGISTRATION MODAL
+       ======================================================================== -->
+  <div id="register-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title">
+    <div class="elevated-panel w-full max-w-lg p-6 sm:p-8 relative text-start rtl:text-right">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-5 hairline-b">
+        <div>
+          <div id="reg-modal-kicker" class="font-mono-tech text-xs uppercase tracking-wider mb-1" style="color: var(--accent-secondary);"></div>
+          <h3 id="reg-modal-title" class="text-xl sm:text-2xl font-bold"></h3>
+          <p id="reg-modal-course-name" class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);"></p>
+        </div>
+        <button id="close-register-modal" type="button" class="btn-secondary p-2 shrink-0 cursor-pointer" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="course-register-form" class="space-y-4">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <div>
+          <label for="reg-fullname" id="reg-label-name" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);"></label>
+          <input id="reg-fullname" name="name" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none focus:border-[#A88B62]" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);" />
+        </div>
+
+        <div>
+          <label for="reg-email" id="reg-label-email" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);"></label>
+          <input id="reg-email" name="email" type="email" dir="ltr" required class="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none focus:border-[#A88B62]" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);" />
+        </div>
+
+        <div>
+          <label for="reg-note" id="reg-label-note" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);"></label>
+          <textarea id="reg-note" name="message" rows="3" class="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none focus:border-[#A88B62]" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);"></textarea>
+        </div>
+
+        <div id="reg-feedback-box" class="hidden p-3.5 rounded-lg text-xs sm:text-sm font-medium border" style="background-color: rgba(168, 139, 98, 0.14); border-color: rgba(168, 139, 98, 0.35); color: var(--text-primary);"></div>
+
+        <button id="reg-submit-btn" type="submit" class="btn-primary w-full py-3 px-4 text-sm font-semibold cursor-pointer"></button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SITE_ORIGIN = 'https://parsaparvizi.ir';
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const REGISTRATION_ENDPOINT = 'https://formspree.io/f/xjyrbdkw';
+    const COURSE_DETAIL_DATA = {
+      nav: [
+        { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html' },
+        { id: 'about', num: '02', en: 'About', fa: 'درباره من', href: 'about.html' },
+        { id: 'experience', num: '03', en: 'Experience', fa: 'سوابق کاری', href: 'experience.html' },
+        { id: 'skills', num: '04', en: 'Skills', fa: 'مهارت‌ها', href: 'skills.html' },
+        { id: 'projects', num: '05', en: 'Projects', fa: 'پروژه‌ها', href: 'projects.html' },
+        { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html' },
+        { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
+        { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html', active: true },
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+      ],
+
+      ui: {
+        en: {
+          bcHome: 'Home',
+          bcCourses: 'Tutorials & Courses',
+          copyUrl: 'Copy Course URL',
+          copiedUrl: 'URL Copied!',
+          accessLabel: 'COURSE FORMAT',
+          registerBtn: 'Register for This Course',
+          registeredBtn: 'Registered ✓',
+          enrollPrimary: 'Inspect Full Syllabus',
+          enrollContact: 'Ask a Question / Request Cohort',
+          regModalKicker: 'COURSE ENROLLMENT',
+          regModalTitle: 'Register for Course',
+          regLabelName: 'Full Name',
+          regPlaceholderName: 'e.g. Ali Rezaei',
+          regLabelEmail: 'Email Address',
+          regPlaceholderEmail: 'you@example.com',
+          regLabelNote: 'Experience Level or Questions (Optional)',
+          regPlaceholderNote: 'Tell me briefly about your Python/Backend background...',
+          regSubmitBtn: 'Confirm Course Registration',
+          regSending: 'Sending your registration…',
+          regSuccessMsg: 'Your registration request was received. I will follow up with you by email.',
+          regErrorMsg: 'Sending failed. Please check your connection and try again, or use the contact form on the home page.',
+          overviewHeading: 'About This Course',
+          codeHeading: 'WORKSHOP CODE PREVIEW',
+          notFoundTitle: 'Course not found',
+          notFoundDesc: 'The course you are looking for does not exist or its address has changed. Browse all tutorials to find it.',
+          outcomesHeading: 'What You Will Build & Master',
+          syllabusHeading: 'Course Modules & Lessons',
+          expandAll: 'Expand All',
+          collapseAll: 'Collapse All',
+          prereqHeading: 'Prerequisites & Technical Background',
+          instructorKicker: 'COURSE AUTHOR',
+          instructorName: 'Parsa Parvizi',
+          instructorTitle: 'Backend Engineer · Python & Distributed Systems',
+          instructorBio: 'Hands-on workshops distilled from production backend architecture, domain-driven Python services, and high-throughput data pipelines.',
+          otherCoursesHeading: 'ALL DEDICATED COURSES',
+          backAllCourses: 'Back to All Tutorials',
+          footerTagline: 'Software Engineer · Backend & Architecture'
+        },
+        fa: {
+          bcHome: 'خانه',
+          bcCourses: 'آموزش‌ها و دوره‌ها',
+          copyUrl: 'کپی لینک اختصاصی دوره',
+          copiedUrl: 'لینک دوره کپی شد!',
+          accessLabel: 'نحوه دسترسی به دوره',
+          registerBtn: 'ثبت‌نام در این دوره',
+          registeredBtn: 'ثبت‌نام شما انجام شد ✓',
+          enrollPrimary: 'مشاهده سرفصل‌های کامل',
+          enrollContact: 'پرسش درباره دوره / هماهنگی منتورینگ',
+          regModalKicker: 'ثبت‌نام دوره آموزشی',
+          regModalTitle: 'ثبت‌نام در دوره',
+          regLabelName: 'نام و نام خانوادگی',
+          regPlaceholderName: 'مثلاً: علی رضایی',
+          regLabelEmail: 'ایمیل شما',
+          regPlaceholderEmail: 'you@example.com',
+          regLabelNote: 'سطح تجربه یا توضیحات تکمیلی (اختیاری)',
+          regPlaceholderNote: 'کمی درباره تجربه خود در پایتون یا بک‌اند بنویسید...',
+          regSubmitBtn: 'تایید و تکمیل ثبت‌نام دوره',
+          regSending: 'در حال ارسال ثبت‌نام…',
+          regSuccessMsg: 'درخواست ثبت‌نام شما دریافت شد. از طریق ایمیل با شما در تماس خواهم بود.',
+          regErrorMsg: 'ارسال انجام نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید، یا از فرم تماس صفحه اصلی استفاده کنید.',
+          overviewHeading: 'درباره این دوره',
+          codeHeading: 'نمونه کد کارگاه',
+          notFoundTitle: 'دوره‌ای پیدا نشد',
+          notFoundDesc: 'دوره‌ای که دنبالش هستید وجود ندارد یا نشانی آن تغییر کرده است. از فهرست کل آموزش‌ها می‌توانید آن را پیدا کنید.',
+          outcomesHeading: 'مهارت‌ها و خروجی‌های عملی این دوره',
+          syllabusHeading: 'سرفصل‌ها و جلسات آموزشی',
+          expandAll: 'باز کردن همه سرفصل‌ها',
+          collapseAll: 'بستن همه سرفصل‌ها',
+          prereqHeading: 'پیش‌نیازهای فنی شرکت در دوره',
+          instructorKicker: 'مدرس و طراح دوره',
+          instructorName: 'پارسا پرویزی',
+          instructorTitle: 'مهندس نرم‌افزار بک‌اند · پایتون و سیستم‌های توزیع‌شده',
+          instructorBio: 'کارگاه‌های پروژه‌محور برگرفته از تجربیات واقعی معماری بک‌اند، سرویس‌های پایتون و پایپ‌لاین‌های پردازش داده.',
+          otherCoursesHeading: 'سایر دوره‌ها با صفحه اختصاصی',
+          backAllCourses: 'بازگشت به فهرست کل آموزش‌ها',
+          footerTagline: 'مهندس نرم‌افزار · بک‌اند و معماری سیستم',
+          footerBrand: 'پارسا',
+          footerCopyright: (year) => `© ${year} پارسا. تمامی حقوق محفوظ است.`
+        }
+      },
+
+      courses: [
+        {
+          "slug": "python-engineering-mastery",
+          "level": {
+            "en": "BEGINNER → ADVANCED",
+            "fa": "مقدماتی تا پیشرفته"
+          },
+          "priceBadge": {
+            "en": "48 HOURS · COMPREHENSIVE",
+            "fa": "۴۸ ساعت · جامع و پروژه‌محور"
+          },
+          "tags": [
+            "Python 3.14",
+            "Static Typing",
+            "Asyncio",
+            "Pytest",
+            "OOP & Functional"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "48 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۴۸ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Modern Python Engineering & Idiomatic Programming",
+            "subtitle": "Master Python internals, strict static typing, memory model, generators, async concurrency, and production-grade testing.",
+            "overview": "A deep-dive Python curriculum moving from core syntax and data structures to Fluent Python idioms, static type checking with Pylance, and writing maintainable automation & backend modules.",
+            "highlights": [],
+            "outcomes": [
+              "Write clean, Pythonic code using generators, decorators, context managers, and dataclasses.",
+              "Enforce codebase reliability using strict Type Hints, protocols, and automated pytest suites.",
+              "Build concurrent I/O workflows with asyncio and clean CLI/automation utilities."
+            ],
+            "prerequisites": [
+              "Basic computer literacy and logical thinking; no prior programming experience required for Module 1."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Python Data Model, Memory & Core Structures",
+                "topics": "Mutability, references, list/dict/set internals, comprehensions, and memory efficiency."
+              },
+              {
+                "number": "M02",
+                "title": "Object-Oriented Design, Protocols & Static Typing",
+                "topics": "Dunder methods, composition over inheritance, dataclasses, and strict type annotations."
+              },
+              {
+                "number": "M03",
+                "title": "Functional Idioms, Iterators, Generators & Decorators",
+                "topics": "Lazy evaluation pipelines, closures, custom context managers, and functools."
+              },
+              {
+                "number": "M04",
+                "title": "Concurrency (Asyncio), Packaging & Automated Testing",
+                "topics": "Event loops, structured error handling, virtual environments, and TDD with pytest."
+              }
+            ],
+            "codeSample": "# Typed, Lazy Pipeline with Context Management & Dataclasses\nfrom dataclasses import dataclass\nfrom typing import Iterator, Protocol\n\nclass RecordSource(Protocol):\n    def stream(self) -> Iterator[dict[str, str]]: ...\n\n@dataclass(frozen=True, slots=True)\nclass NormalizedEvent:\n    event_id: str\n    amount_irr: int\n\ndef parse_valid_events(source: RecordSource) -> Iterator[NormalizedEvent]:\n    for row in source.stream():\n        if row.get(\"status\") == \"CONFIRMED\":\n            yield NormalizedEvent(event_id=row[\"id\"], amount_irr=int(row[\"amount\"]))"
+          },
+          "fa": {
+            "title": "دوره جامع زبان برنامه‌نویسی Python (از مبانی تا مهندسی پیشرفته)",
+            "subtitle": "تسلط بر مدل حافظه پایتون، تایپ‌استاتیک دقیق، ژنراتورها، برنامه‌نویسی غیرهمزمان (Asyncio) و تست‌نویسی استاندارد.",
+            "overview": "این دوره بر پایه استانداردهای مهندسی نرم‌افزار و مفاهیم پیشرفته پایتون طراحی شده است تا شما را از مبانی برنامه‌نویسی به سطح نگارش ماژول‌های حرفه‌ای، خوانا و قابل نگهداری برساند.",
+            "highlights": [],
+            "outcomes": [
+              "نگارش کدهای استاندارد و Pythonic با استفاده از ژنراتورها، دکوراتورها، Context Managerها و Dataclassها.",
+              "افزایش اطمینان کدبیس با استفاده از Type Hints، پروتکل‌ها و نوشتن تست‌های خودکار با pytest.",
+              "پیاده‌سازی پردازش‌های هم‌زمان مبتنی بر I/O با asyncio و توسعه ابزارهای اتوماسیون."
+            ],
+            "prerequisites": [
+              "آشنایی اولیه با کار با کامپیوتر و تفکر منطقی؛ بدون نیاز به پیش‌زمینه قبلی برنامه‌نویسی."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "مدل داده پایتون، مدیریت حافظه و ساختارهای پایه",
+                "topics": "بررسی دقیق List، Dictionary، Set، مفاهیم Mutability، ارجاعات حافظه و بهینه‌سازی ساختارها."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "طراحی شی‌ءگرا، پروتکل‌ها و تایپ‌استاتیک (Static Typing)",
+                "topics": "متدهای جادویی (Dunder)، ترکیب به جای وراثت، Dataclassها و بررسی استاتیک با Pylance."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "برنامه‌نویسی تابعی، Iteratorها، Generatorها و Decoratorها",
+                "topics": "پردازش جریانی داده‌ها (Lazy Evaluation)، Closureها و مدیریت منابع با Context Manager."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "هم‌زمانی با Asyncio، مدیریت خطا و تست‌نویسی با Pytest",
+                "topics": "درک Event Loop، مدیریت حرفه‌ای Exceptionها، ساختاردهی پکیج و تست‌نویسی خودکار."
+              }
+            ],
+            "codeSample": "# پایپ‌لاین تایپ‌شده و بهینه در پایتون مدرن با Dataclass و Protocol\nfrom dataclasses import dataclass\nfrom typing import Iterator, Protocol\n\nclass RecordSource(Protocol):\n    def stream(self) -> Iterator[dict[str, str]]: ...\n\n@dataclass(frozen=True, slots=True)\nclass NormalizedEvent:\n    event_id: str\n    amount_irr: int\n\ndef parse_valid_events(source: RecordSource) -> Iterator[NormalizedEvent]:\n    for row in source.stream():\n        if row.get(\"status\") == \"CONFIRMED\":\n            yield NormalizedEvent(event_id=row[\"id\"], amount_irr=int(row[\"amount\"]))"
+          }
+        },
+        {
+          "slug": "django-web-development-foundations",
+          "level": {
+            "en": "BEGINNER → INTERMEDIATE",
+            "fa": "مقدماتی تا متوسط"
+          },
+          "priceBadge": {
+            "en": "45 HOURS · PROJECT-BASED",
+            "fa": "۴۵ ساعت · پروژه‌محور"
+          },
+          "tags": [
+            "Django",
+            "MVT Architecture",
+            "Django ORM",
+            "Auth & RBAC",
+            "Templates & Forms"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "45 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۴۵ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Django Web Development: Architecture, ORM & Full-Stack Systems",
+            "subtitle": "Build complete, secure, and database-driven web applications from scratch using Django’s batteries-included ecosystem.",
+            "overview": "Distilled from 80+ hours of specialized Django teaching experience, this course guides learners through building real-world web platforms—from data modeling and authentication to custom admin panels and industrial workflows.",
+            "highlights": [],
+            "outcomes": [
+              "Architect modular Django apps following clean separation of models, services, views, and templates.",
+              "Design complex relational schemas with Django ORM, migrations, signals, and custom managers.",
+              "Implement secure authentication, role-based access control (RBAC), form validation, and custom Admin dashboards."
+            ],
+            "prerequisites": [
+              "Solid understanding of Python fundamentals and basic HTML/CSS."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Django MVT Architecture, Routing & Modular Apps",
+                "topics": "Project lifecycle, URL dispatchers, class-based vs. function-based views, and template inheritance."
+              },
+              {
+                "number": "M02",
+                "title": "Data Modeling, Migrations & Django ORM Essentials",
+                "topics": "Relationships (1-to-1, 1-to-N, M-to-N), QuerySets, aggregations, and custom model managers."
+              },
+              {
+                "number": "M03",
+                "title": "Forms, Validation, Authentication & Permissions",
+                "topics": "Custom User models, session security, CSRF protection, and granular group/object permissions."
+              },
+              {
+                "number": "M04",
+                "title": "Customizing Django Admin & Real-World Project Delivery",
+                "topics": "Admin actions, inline models, file/media handling, and preparing an e-commerce/automation app."
+              }
+            ],
+            "codeSample": "# Custom QuerySet & Manager for Clean Domain Queries in Django\nfrom django.db import models\nfrom django.utils import timezone\n\nclass OrderQuerySet(models.QuerySet):\n    def paid(self):\n        return self.filter(status=\"PAID\")\n\n    def recent_wholesale(self, days: int = 30):\n        cutoff = timezone.now() - timezone.timedelta(days=days)\n        return self.paid().filter(is_wholesale=True, created_at__gte=cutoff)\n\nclass Order(models.Model):\n    status = models.CharField(max_length=20)\n    is_wholesale = models.BooleanField(default=False)\n    created_at = models.DateTimeField(auto_now_add=True)\n    objects = OrderQuerySet.as_manager()"
+          },
+          "fa": {
+            "title": "دوره جامع برنامه‌نویسی وب با Django (طراحی و توسعه سامانه‌های واقعی)",
+            "subtitle": "ساخت وب‌اپلیکیشن‌های کامل، ایمن و داده‌محور از صفر تا استقرار با استفاده از اکوسیستم قدرتمند جنگو.",
+            "overview": "این دوره حاصل بیش از ۸۰ ساعت تدریس تخصصی جنگو و تجربه توسعه سامانه‌های واقعی فروشگاهی و اتوماسیون صنعتی است. شما یاد می‌گیرید چگونه یک سامانه تحت وب استاندارد را از مرحله طراحی مدل‌ها تا پیاده‌سازی پنل مدیریت و کنترل دسترسی بسازید.",
+            "highlights": [],
+            "outcomes": [
+              "طراحی معماری ماژولار پروژه‌های Django با تفکیک صحیح لایه مدل، سرویس، ویو و قالب‌ها.",
+              "پیاده‌سازی روابط پیچیده دیتابیس با Django ORM، مدیریت Migrationها و نوشتن Managerهای سفارشی.",
+              "پیاده‌سازی سیستم احراز هویت اختصاصی، سطوح دسترسی (RBAC)، اعتبارسنجی فرم‌ها و پنل مدیریت حرفه‌ای."
+            ],
+            "prerequisites": [
+              "تسلط بر مبانی زبان پایتون و آشنایی اولیه با HTML و CSS."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "معماری MVT در جنگو، مسیریابی و ساختار ماژولار",
+                "topics": "چرخه پردازش درخواست، طراحی URLها، مقایسه ویوهای تابعی و کلاسی و وراثت قالب‌ها (Templates)."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "مدل‌سازی داده، Migrationها و تسلط بر Django ORM",
+                "topics": "روابط یک‌به‌یک، یک‌به‌چند و چندبه‌چند، کوئری‌های پیشرفته QuerySet و توابع تجمیعی."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "فرم‌ها، اعتبارسنجی، احراز هویت و سطوح دسترسی",
+                "topics": "سفارشی‌سازی مدل User، امنیت نشست‌ها، محافظت CSRF و مدیریت مجوزهای کاربران."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "سفارشی‌سازی پنل Admin و پیاده‌سازی پروژه جامع عملی",
+                "topics": "اکشن‌های اختصاصی در پنل ادمین، مدیریت فایل‌ها و پیاده‌سازی یک سامانه فروشگاهی/سازمانی کامل."
+              }
+            ],
+            "codeSample": "# پیاده‌سازی QuerySet و Manager سفارشی برای خوانایی بالای منطق دامنه در Django\nfrom django.db import models\nfrom django.utils import timezone\n\nclass OrderQuerySet(models.QuerySet):\n    def paid(self):\n        return self.filter(status=\"PAID\")\n\n    def recent_wholesale(self, days: int = 30):\n        cutoff = timezone.now() - timezone.timedelta(days=days)\n        return self.paid().filter(is_wholesale=True, created_at__gte=cutoff)\n\nclass Order(models.Model):\n    status = models.CharField(max_length=20)\n    is_wholesale = models.BooleanField(default=False)\n    created_at = models.DateTimeField(auto_now_add=True)\n    objects = OrderQuerySet.as_manager()"
+          }
+        },
+        {
+          "slug": "production-django-drf-bootcamp",
+          "level": {
+            "en": "INTERMEDIATE → ADVANCED",
+            "fa": "متوسط تا پیشرفته"
+          },
+          "priceBadge": {
+            "en": "80 HOURS · INTENSIVE",
+            "fa": "۸۰ ساعت · جامع و عملیاتی"
+          },
+          "tags": [
+            "Python",
+            "Django & DRF",
+            "PostgreSQL",
+            "Redis & Celery",
+            "Docker"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "80 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۸۰ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Production Django & REST Framework Engineering Bootcamp",
+            "subtitle": "From ORM internals and N+1 query elimination to async Celery workers, caching layers, and zero-downtime deployments.",
+            "overview": "Based on the 80-hour curriculum delivered at NetCollege, this course bridges the gap between basic Django tutorials and high-concurrency production systems.",
+            "highlights": [],
+            "outcomes": [
+              "Eliminate database bottlenecks using select_related, prefetch_related, EXPLAIN ANALYZE, and composite indexing.",
+              "Build idempotent REST APIs with OpenAPI (Swagger) contracts, JWT authentication, and granular permissions.",
+              "Offload heavy tasks reliably with Celery, RabbitMQ/Redis, and transactional outbox patterns."
+            ],
+            "prerequisites": [
+              "Solid Python fundamentals, basic HTTP/REST knowledge, and familiarity with SQL queries."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Django Internals, Request Lifecycle & Clean Project Layout",
+                "topics": "Middleware pipeline, settings modularization, environment isolation, and custom management commands."
+              },
+              {
+                "number": "M02",
+                "title": "PostgreSQL Mastery & ORM Query Optimization",
+                "topics": "Solving N+1 queries, atomic transactions, select_for_update locking, and index tuning."
+              },
+              {
+                "number": "M03",
+                "title": "Django REST Framework & Contract-First OpenAPI",
+                "topics": "Serializers vs. service layer, pagination, throttling, versioning, and Swagger documentation."
+              },
+              {
+                "number": "M04",
+                "title": "Async Workers, Caching & Production Hardening",
+                "topics": "Redis caching strategies, Celery retry policies, TDD with pytest, Docker & Nginx deployment."
+              }
+            ],
+            "codeSample": "# Atomic & Concurrency-Safe Service Pattern in Django\nfrom django.db import transaction\nfrom django.db.models import F\n\n@transaction.atomic\ndef reserve_inventory(sku: str, qty: int) -> bool:\n    updated = (\n        StockItem.objects\n        .select_for_update()\n        .filter(sku=sku, available__gte=qty)\n        .update(available=F(\"available\") - qty)\n    )\n    if not updated:\n        raise InsufficientStockError(f\"SKU {sku} out of stock\")\n    OutboxEvent.objects.create(topic=\"inventory.reserved\", payload={\"sku\": sku, \"qty\": qty})\n    return True"
+          },
+          "fa": {
+            "title": "بوت‌کمپ جامع مهندسی Django و Django REST Framework در محیط عملیاتی",
+            "subtitle": "از بهینه‌سازی عمیق کوئری‌های ORM و حذف N+1 تا پردازش‌های غیرهمزمان با Celery، کشینگ چندلایه و استقرار بدون وقفه.",
+            "overview": "این دوره بر اساس سرفصل‌های جامع ۸۰ ساعته تدریس‌شده در نت‌کالج طراحی شده است و فاصله میان آموزش‌های مقدماتی جنگو تا پیاده‌سازی سرویس‌های پرترافیک واقعی را پر می‌کند.",
+            "highlights": [],
+            "outcomes": [
+              "شناسایی و رفع گلوگاه‌های دیتابیس با تحلیل EXPLAIN ANALYZE، مدیریت تراکنش‌ها و ایندکس‌گذاری اصولی.",
+              "طراحی APIهای استاندارد و مقاوم در برابر تکرار همراه با مستندسازی خودکار OpenAPI (Swagger).",
+              "پیاده‌سازی پردازش‌های پس‌زمینه با Celery و Redis و استقرار پروژه با Docker و Nginx."
+            ],
+            "prerequisites": [
+              "تسلط بر مبانی زبان Python، آشنایی اولیه با مفاهیم HTTP/REST و شناخت پایه از پایگاه داده."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "معماری داخلی Django و ساختاردهی استاندارد پروژه",
+                "topics": "چرخه حیات درخواست، لایه Middleware، جداسازی تنظیمات محیطی و اصول کدنویسی تمیز."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "تسلط بر PostgreSQL و بهینه‌سازی کوئری‌های ORM",
+                "topics": "رفع مشکل N+1، تراکنش‌های اتمیک، قفل‌گذاری هم‌زمان (select_for_update) و تحلیل پلن اجرا."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "طراحی حرفه‌ای REST API با DRF و OpenAPI",
+                "topics": "جداسازی منطق تجاری از Serializerها، کنترل نرخ درخواست، نسخه‌بندی API و مستندسازی Swagger."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "صف‌های غیرهمزمان، کشینگ و آماده‌سازی Production",
+                "topics": "استراتژی‌های کش در Redis، مدیریت خطا در Celery، تست‌نویسی با pytest و استقرار با Docker."
+              }
+            ],
+            "codeSample": "# الگوی سرویس تراکنشی و ایمن در برابر هم‌زمانی در Django\nfrom django.db import transaction\nfrom django.db.models import F\n\n@transaction.atomic\ndef reserve_inventory(sku: str, qty: int) -> bool:\n    updated = (\n        StockItem.objects\n        .select_for_update()\n        .filter(sku=sku, available__gte=qty)\n        .update(available=F(\"available\") - qty)\n    )\n    if not updated:\n        raise InsufficientStockError(f\"SKU {sku} out of stock\")\n    OutboxEvent.objects.create(topic=\"inventory.reserved\", payload={\"sku\": sku, \"qty\": qty})\n    return True"
+          }
+        },
+        {
+          "slug": "database-design-and-optimization",
+          "level": {
+            "en": "INTERMEDIATE → ADVANCED",
+            "fa": "متوسط تا پیشرفته"
+          },
+          "priceBadge": {
+            "en": "36 HOURS · ARCHITECTURE & TUNING",
+            "fa": "۳۶ ساعت · طراحی و بهینه‌سازی"
+          },
+          "tags": [
+            "PostgreSQL",
+            "MySQL",
+            "MongoDB",
+            "Redis",
+            "ER Modeling & Indexing"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "36 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۳۶ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Database Design, Relational Modeling & Performance Tuning",
+            "subtitle": "Architect scalable data schemas, master normalization vs. denormalization, B-Tree/GIN indexing, ACID transactions, and Redis caching.",
+            "overview": "Drawing from hands-on database architecture across industrial automation, retail e-commerce, and analytical systems, this course teaches how to design schemas that survive years of growth.",
+            "highlights": [],
+            "outcomes": [
+              "Design normalized Entity-Relationship (ER) schemas and know exactly when to denormalize for read throughput.",
+              "Master B-Tree, Partial, Covering, and GIN indexes in PostgreSQL alongside EXPLAIN ANALYZE diagnostics.",
+              "Prevent race conditions using isolation levels, row locking, and hybrid PostgreSQL + MongoDB + Redis architectures."
+            ],
+            "prerequisites": [
+              "Basic familiarity with SQL SELECT/INSERT queries and backend application development."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Conceptual & Logical Data Modeling (ERD & Normalization)",
+                "topics": "1NF through BCNF, surrogate vs. natural keys, temporal tables, and audit-ready schema patterns."
+              },
+              {
+                "number": "M02",
+                "title": "Advanced SQL, Window Functions & Query Execution Plans",
+                "topics": "CTEs, window aggregations, reading PostgreSQL EXPLAIN (ANALYZE, BUFFERS), and join strategies."
+              },
+              {
+                "number": "M03",
+                "title": "Indexing Internals, Partitioning & Concurrency Control",
+                "topics": "Composite index column ordering, table partitioning, MVCC, deadlocks, and isolation levels."
+              },
+              {
+                "number": "M04",
+                "title": "Polyglot Persistence: MongoDB & Redis Caching Topologies",
+                "topics": "Document modeling trade-offs, cache-aside vs. write-through patterns, and TTL invalidation."
+              }
+            ],
+            "codeSample": "-- High-Throughput Ledger Schema with Partial Index & Constraints\nCREATE TABLE ledger_entries (\n    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n    account_id BIGINT NOT NULL REFERENCES accounts(id),\n    entry_type VARCHAR(12) NOT NULL CHECK (entry_type IN ('DEBIT', 'CREDIT')),\n    amount_minor BIGINT NOT NULL CHECK (amount_minor > 0),\n    settled_at TIMESTAMPTZ NULL,\n    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE INDEX idx_ledger_unsettled_account\nON ledger_entries (account_id, created_at)\nWHERE settled_at IS NULL;"
+          },
+          "fa": {
+            "title": "دوره جامع طراحی دیتابیس، مدل‌سازی داده و بهینه‌سازی عملکرد",
+            "subtitle": "معماری اسکیماهای مقیاس‌پذیر، تسلط بر نرمال‌سازی، ایندکس‌گذاری پیشرفته در PostgreSQL، کنترل هم‌زمانی و کشینگ با Redis.",
+            "overview": "این دوره بر اساس تجربیات عملی طراحی پایگاه داده در سامانه‌های صنعتی، پلتفرم‌های فروشگاهی و سیستم‌های تحلیلی تدوین شده و به شما می‌آموزد چگونه دیتابیسی طراحی کنید که در برابر رشد حجم داده و ترافیک بالا پایدار بماند.",
+            "highlights": [],
+            "outcomes": [
+              "طراحی نمودارهای ER استاندارد، اجرای سطوح نرمال‌سازی و تشخیص زمان مناسب برای Denormalization.",
+              "تسلط بر انواع ایندکس‌ها (B-Tree، Partial، Covering و GIN) و تحلیل پلن اجرای کوئری‌ها.",
+              "مدیریت تراکنش‌ها، سطوح ایزوله‌سازی (Isolation Levels)، جلوگیری از Deadlock و ترکیب PostgreSQL با Redis و MongoDB."
+            ],
+            "prerequisites": [
+              "آشنایی اولیه با دستورات پایه SQL و توسعه برنامه‌های بک‌اند."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "مدل‌سازی مفهومی و منطقی داده (ERD و نرمال‌سازی)",
+                "topics": "سطوح نرمال‌سازی (1NF تا BCNF)، انتخاب کلیدهای اصلی، طراحی جداول تاریخی و ثبت ممیزی داده."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "SQL پیشرفته، Window Functions و تحلیل پلن اجرا",
+                "topics": "کوئری‌های بازگشتی (CTE)، توابع پنجره‌ای، تفسیر EXPLAIN ANALYZE و بهینه‌سازی Joinها."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "معماری ایندکس‌ها، پارتیشن‌بندی و کنترل هم‌زمانی",
+                "topics": "ترتیب ستون‌ها در ایندکس ترکیبی، پارتیشن‌بندی جداول حجیم، مکانیزم MVCC و قفل‌گذاری."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "معماری ترکیبی دیتابیس: کار با MongoDB و Redis",
+                "topics": "مدل‌سازی سندمحور در MongoDB، الگوهای کشینگ با Redis و استراتژی‌های ابطال کش (Invalidation)."
+              }
+            ],
+            "codeSample": "-- طراحی جدول مالی با ایندکس شرطی (Partial Index) و محدودیت‌های یکپارچگی داده\nCREATE TABLE ledger_entries (\n    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n    account_id BIGINT NOT NULL REFERENCES accounts(id),\n    entry_type VARCHAR(12) NOT NULL CHECK (entry_type IN ('DEBIT', 'CREDIT')),\n    amount_minor BIGINT NOT NULL CHECK (amount_minor > 0),\n    settled_at TIMESTAMPTZ NULL,\n    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE INDEX idx_ledger_unsettled_account\nON ledger_entries (account_id, created_at)\nWHERE settled_at IS NULL;"
+          }
+        },
+        {
+          "slug": "data-analysis-and-etl-engineering",
+          "level": {
+            "en": "BEGINNER → INTERMEDIATE",
+            "fa": "مقدماتی تا متوسط"
+          },
+          "priceBadge": {
+            "en": "36 HOURS · ANALYTICS & BI",
+            "fa": "۳۶ ساعت · تحلیل داده و هوش تجاری"
+          },
+          "tags": [
+            "Python ETL",
+            "SQL Analytics",
+            "Power BI",
+            "Data Cleaning",
+            "KPI Design"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "36 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۳۶ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Practical Data Analysis, Python ETL Pipelines & Power BI",
+            "subtitle": "Transform raw operational logs and messy spreadsheets into clean analytical models, automated ETL pipelines, and executive dashboards.",
+            "overview": "Built on real-world business analysis and ETL engineering workflows, this track bridges software engineering and business intelligence—teaching you how to collect, clean, validate, and visualize actionable metrics.",
+            "highlights": [],
+            "outcomes": [
+              "Build resilient Python ETL pipelines to extract, clean, deduplicate, and normalize multi-source data.",
+              "Perform exploratory data analysis (EDA) and cohort/retention queries using analytical SQL and Python.",
+              "Design interactive Power BI data models and executive KPI dashboards that drive business decisions."
+            ],
+            "prerequisites": [
+              "Basic familiarity with Python or SQL and spreadsheet concepts."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Data Collection, Cleaning & Persian/Unicode Normalization",
+                "topics": "Handling missing values, schema validation, deduplication, and standardizing messy text fields."
+              },
+              {
+                "number": "M02",
+                "title": "Building Automated Python ETL Pipelines",
+                "topics": "Extract-Transform-Load architecture, incremental loads, idempotent ingestion, and error logging."
+              },
+              {
+                "number": "M03",
+                "title": "Exploratory Data Analysis & Analytical SQL",
+                "topics": "Cohort analysis, funnel metrics, time-series aggregations, and statistical anomaly spotting."
+              },
+              {
+                "number": "M04",
+                "title": "Dimensional Modeling & Interactive Dashboards in Power BI",
+                "topics": "Star schema design, DAX essentials, KPI storytelling, and automated report refreshes."
+              }
+            ],
+            "codeSample": "# Idempotent Python ETL Transformation Step with Validation\nfrom dataclasses import dataclass\nfrom decimal import Decimal\n\n@dataclass\nclass SalesRecord:\n    order_id: str\n    channel: str\n    net_revenue: Decimal\n\ndef transform_sales_batch(raw_rows: list[dict]) -> list[SalesRecord]:\n    cleaned: dict[str, SalesRecord] = {}\n    for row in raw_rows:\n        oid = str(row.get(\"order_id\", \"\")).strip()\n        if not oid or row.get(\"is_cancelled\"):\n            continue\n        cleaned[oid] = SalesRecord(\n            order_id=oid,\n            channel=row.get(\"channel\", \"DIRECT\").upper(),\n            net_revenue=Decimal(str(row[\"gross\"])) - Decimal(str(row.get(\"discount\", \"0\")))\n        )\n    return list(cleaned.values())"
+          },
+          "fa": {
+            "title": "دوره کاربردی تحلیل داده، طراحی پایپ‌لاین‌های ETL و هوش تجاری (Power BI)",
+            "subtitle": "تبدیل داده‌های خام عملیاتی به مدل‌های تحلیلی تمیز، پایپ‌لاین‌های خودکار پایتون و داشبوردهای مدیریتی تصمیم‌ساز.",
+            "overview": "این دوره مبتنی بر تجربیات واقعی تحلیل کسب‌وکار و مهندسی داده طراحی شده و شکاف میان مهندسی نرم‌افزار و تحلیل داده را پر می‌کند؛ از جمع‌آوری و پاک‌سازی داده‌های نامرتب تا ساخت گزارش‌های تعاملی در Power BI.",
+            "highlights": [],
+            "outcomes": [
+              "طراحی پایپ‌لاین‌های ETL با پایتون برای استخراج، پاک‌سازی، حذف داده‌های تکراری و استانداردسازی داده‌ها.",
+              "انجام تحلیل اکتشافی (EDA)، تحلیل رفتار مشتریان (Cohort) و نوشتن کوئری‌های تحلیلی SQL.",
+              "مدل‌سازی ستاره‌ای (Star Schema) و طراحی داشبوردهای تعاملی و شاخص‌های کلیدی (KPI) در Power BI."
+            ],
+            "prerequisites": [
+              "آشنایی اولیه با مبانی پایتون یا SQL و کار با داده‌های جدولی."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "جمع‌آوری، پاک‌سازی و نرمال‌سازی داده‌های عملیاتی",
+                "topics": "مدیریت داده‌های گمشده، اعتبارسنجی اسکیما، یکسان‌سازی متون فارسی و حذف رکوردهای تکراری."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "طراحی پایپ‌لاین‌های خودکار ETL با پایتون",
+                "topics": "معماری Extract-Transform-Load، بارگذاری افزایشی (Incremental) و ثبت لاگ خطاهای داده."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "تحلیل اکتشافی داده (EDA) و کوئری‌های تحلیلی SQL",
+                "topics": "تحلیل قیف فروش (Funnel)، تحلیل بازگشت مشتریان، سری‌های زمانی و شناسایی ناهنجاری‌ها."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "مدل‌سازی ابعادی و طراحی داشبورد در Power BI",
+                "topics": "طراحی Star Schema، مبانی فرمول‌نویسی DAX، انتخاب نمودارهای استاندارد و گزارش‌دهی مدیریتی."
+              }
+            ],
+            "codeSample": "# گام تبدیل و اعتبارسنجی داده در پایپ‌لاین ETL با پایتون\nfrom dataclasses import dataclass\nfrom decimal import Decimal\n\n@dataclass\nclass SalesRecord:\n    order_id: str\n    channel: str\n    net_revenue: Decimal\n\ndef transform_sales_batch(raw_rows: list[dict]) -> list[SalesRecord]:\n    cleaned: dict[str, SalesRecord] = {}\n    for row in raw_rows:\n        oid = str(row.get(\"order_id\", \"\")).strip()\n        if not oid or row.get(\"is_cancelled\"):\n            continue\n        cleaned[oid] = SalesRecord(\n            order_id=oid,\n            channel=row.get(\"channel\", \"DIRECT\").upper(),\n            net_revenue=Decimal(str(row[\"gross\"])) - Decimal(str(row.get(\"discount\", \"0\")))\n        )\n    return list(cleaned.values())"
+          }
+        },
+        {
+          "slug": "algorithmic-problem-solving",
+          "level": {
+            "en": "BEGINNER → ADVANCED",
+            "fa": "مقدماتی تا پیشرفته"
+          },
+          "priceBadge": {
+            "en": "40 HOURS · ALGORITHMS & LOGIC",
+            "fa": "۴۰ ساعت · الگوریتم و تفکر مهندسی"
+          },
+          "tags": [
+            "Data Structures",
+            "Algorithms",
+            "Big-O Complexity",
+            "Dynamic Programming",
+            "Graphs"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "40 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۴۰ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Structured Problem Solving, Data Structures & Algorithms",
+            "subtitle": "Develop a systematic engineering mindset to decompose ambiguous problems, analyze Big-O complexity, and choose optimal data structures.",
+            "overview": "Beyond memorizing contest tricks, this course builds lasting analytical intuition—showing how trees, hash maps, graphs, and dynamic programming directly solve real backend scaling and scheduling bottlenecks.",
+            "highlights": [],
+            "outcomes": [
+              "Break down complex, ambiguous requirements into well-defined subproblems and edge-case invariants.",
+              "Analyze time and space complexity (Big-O) and eliminate quadratic bottlenecks in production code.",
+              "Apply Two Pointers, Sliding Window, Trees, Graphs (BFS/DFS/Dijkstra), and Dynamic Programming confidently."
+            ],
+            "prerequisites": [
+              "Ability to write basic loops, conditionals, and functions in Python or any programming language."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Problem Decomposition, Invariants & Complexity Analysis",
+                "topics": "Step-by-step problem-solving framework, asymptotic analysis (Big-O), and space-time trade-offs."
+              },
+              {
+                "number": "M02",
+                "title": "Arrays, Hash Maps, Two Pointers & Sliding Window",
+                "topics": "Turning O(n²) brute-force scans into O(n) linear passes using hashing and window invariants."
+              },
+              {
+                "number": "M03",
+                "title": "Recursion, Trees, Heaps & Graph Traversal",
+                "topics": "Divide and conquer, Binary Search Trees, priority queues, topological sort, and shortest paths."
+              },
+              {
+                "number": "M04",
+                "title": "Greedy Strategies & Dynamic Programming Mastery",
+                "topics": "State definition, memoization vs. tabulation, and mapping business optimization problems to DP."
+              }
+            ],
+            "codeSample": "# Sliding Window Pattern: Longest Subarray Within Resource Budget O(n)\ndef max_tasks_within_budget(costs: list[int], max_budget: int) -> int:\n    left = 0\n    current_sum = 0\n    best_length = 0\n\n    for right, cost in enumerate(costs):\n        current_sum += cost\n        while current_sum > max_budget and left <= right:\n            current_sum -= costs[left]\n            left += 1\n        best_length = max(best_length, right - left + 1)\n\n    return best_length"
+          },
+          "fa": {
+            "title": "دوره اصول حل مسئله، ساختمان داده‌ها و طراحی الگوریتم",
+            "subtitle": "پرورش تفکر ساخت‌یافته مهندسی برای تجزیه مسائل پیچیده، تحلیل پیچیدگی زمانی و انتخاب بهینه‌ترین ساختار داده.",
+            "overview": "هدف این دوره فراتر از حفظ کردن راه‌حل‌های مسابقه‌ای است؛ شما یاد می‌گیرید چگونه مسائل مبهم و پیچیده را به اجزای کوچک‌تر بشکنید، گلوگاه‌های محاسباتی را با تحلیل Big-O تشخیص دهید و از ساختمان داده‌ها در بهینه‌سازی سیستم‌های واقعی استفاده کنید.",
+            "highlights": [],
+            "outcomes": [
+              "تجزیه مسائل پیچیده به زیرمسائل شفاف و شناسایی حالات مرزی (Edge Cases) پیش از کدنویسی.",
+              "تحلیل دقیق پیچیدگی زمانی و فضایی (Big-O) و تبدیل الگوریتم‌های کند به راه‌حل‌های خطی و بهینه.",
+              "تسلط عملی بر الگوهای Sliding Window، جدول‌های هش، درخت‌ها، گراف‌ها (BFS/DFS) و برنامه‌نویسی پویا (DP)."
+            ],
+            "prerequisites": [
+              "آشنایی با مفاهیم اولیه برنامه‌نویسی (حلقه‌ها، شرط‌ها و توابع) در پایتون یا هر زبان دیگر."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "چارچوب ذهنی حل مسئله و تحلیل پیچیدگی (Big-O)",
+                "topics": "روش گام‌به‌گام تحلیل صورت مسئله، تعریف ناوردای حلقه (Invariant) و موازنه زمان و حافظه."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "آرایه‌ها، جدول هش، Two Pointers و Sliding Window",
+                "topics": "تبدیل جستجوهای تو در تو O(n²) به الگوریتم‌های خطی O(n) با استفاده از هش‌مپ و پنجره لغزان."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "بازگشت (Recursion)، درخت‌ها، هیپ و الگوریتم‌های گراف",
+                "topics": "تقسیم و حل، درخت‌های جستجو، صف اولویت، مرتب‌سازی توپولوژیک و کوتاه‌ترین مسیر."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "الگوریتم‌های حریصانه و برنامه‌نویسی پویا (Dynamic Programming)",
+                "topics": "تعریف حالت (State)، روش‌های Memoization و Tabulation و مدل‌سازی مسائل بهینه‌سازی."
+              }
+            ],
+            "codeSample": "# الگوی پنجره لغزان (Sliding Window): یافتن بیشترین تعداد تسک در محدوده بودجه با پیچیدگی O(n)\ndef max_tasks_within_budget(costs: list[int], max_budget: int) -> int:\n    left = 0\n    current_sum = 0\n    best_length = 0\n\n    for right, cost in enumerate(costs):\n        current_sum += cost\n        while current_sum > max_budget and left <= right:\n            current_sum -= costs[left]\n            left += 1\n        best_length = max(best_length, right - left + 1)\n\n    return best_length"
+          }
+        },
+        {
+          "slug": "clean-coding-and-software-craftsmanship",
+          "level": {
+            "en": "INTERMEDIATE",
+            "fa": "متوسط"
+          },
+          "priceBadge": {
+            "en": "32 HOURS · CRAFT & REFACTORING",
+            "fa": "۳۲ ساعت · کدنویسی تمیز و بازآرایی"
+          },
+          "tags": [
+            "Clean Code",
+            "SOLID Principles",
+            "Refactoring",
+            "Design Patterns",
+            "Code Review"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "32 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۳۲ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Clean Coding, SOLID Design & Legacy Refactoring Craftsmanship",
+            "subtitle": "Transform rigid, tangled legacy codebases into modular, readable, and testable software without breaking production.",
+            "overview": "Informed by real-world migrations of legacy PHP/Laravel systems to clean Python/Django architectures, this course teaches practical refactoring techniques, design patterns, and code review discipline.",
+            "highlights": [],
+            "outcomes": [
+              "Spot code smells early and apply safe, incremental refactoring steps backed by characterization tests.",
+              "Apply SOLID principles and practical Design Patterns (Strategy, Factory, Adapter, Command) without over-engineering.",
+              "Give and receive constructive, high-signal engineering code reviews."
+            ],
+            "prerequisites": [
+              "Experience writing and maintaining multi-file software projects."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Naming, Cohesion, Coupling & Function Design",
+                "topics": "Self-documenting code, reducing cognitive complexity, pure functions, and module boundaries."
+              },
+              {
+                "number": "M02",
+                "title": "SOLID Principles in Dynamic & Typed Languages",
+                "topics": "Single Responsibility, Open/Closed, Dependency Inversion, and interface segregation in practice."
+              },
+              {
+                "number": "M03",
+                "title": "Pragmatic Design Patterns & Anti-Patterns",
+                "topics": "Strategy, Adapter, Decorator, and Observer patterns—and avoiding premature abstraction."
+              },
+              {
+                "number": "M04",
+                "title": "Legacy Code Migration & High-Signal Code Reviews",
+                "topics": "Strangler Fig pattern, characterization tests, technical debt triage, and PR review checklists."
+              }
+            ],
+            "codeSample": "# Refactoring Conditional Soup into the Strategy Pattern\nfrom typing import Protocol\n\nclass ShippingCalculator(Protocol):\n    def calculate(self, weight_grams: int, city_code: str) -> int: ...\n\nclass IranPostExpressCalculator:\n    def calculate(self, weight_grams: int, city_code: str) -> int:\n        base = 450_000 if city_code == \"THR\" else 650_000\n        return base + max(0, (weight_grams - 500) // 500) * 80_000\n\ndef quote_shipping(calculator: ShippingCalculator, weight: int, city: str) -> int:\n    return calculator.calculate(weight, city)"
+          },
+          "fa": {
+            "title": "دوره اصول Coding، کدنویسی تمیز و بازآرایی کدهای قدیمی (Refactoring)",
+            "subtitle": "تبدیل کدبیس‌های درهم‌تنیده و شکننده به نرم‌افزاری ماژولار، خوانا و تست‌پذیر بدون ایجاد اختلال در سیستم فعال.",
+            "overview": "این دوره برگرفته از تجربیات واقعی بازآرایی و مهاجرت سیستم‌های قدیمی (Legacy) به معماری‌های مدرن است و تکنیک‌های عملی Clean Code، الگوهای طراحی و استانداردهای بازبینی کد (Code Review) را آموزش می‌دهد.",
+            "highlights": [],
+            "outcomes": [
+              "شناسایی سریع نشانه‌های کد نامطلوب (Code Smells) و اجرای گام‌به‌گام Refactoring ایمن.",
+              "به‌کارگیری اصول SOLID و الگوهای طراحی کاربردی (Strategy، Adapter، Factory) بدون پیچیده‌سازی بی‌مورد.",
+              "انجام بازبینی کد (Code Review) حرفه‌ای و ارتقای کیفیت کد در تیم‌های مهندسی."
+            ],
+            "prerequisites": [
+              "تجربه توسعه پروژه‌های نرم‌افزاری چندماژولی."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "نام‌گذاری معنادار، انسجام (Cohesion) و کاهش وابستگی",
+                "topics": "کد خودتوضیح، کاهش پیچیدگی شناختی توابع، جداسازی عوارض جانبی و مرزبندی ماژول‌ها."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "اصول پنج‌گانه SOLID در عمل",
+                "topics": "مسئولیت واحد، باز/بسته بودن، وارونه‌سازی وابستگی‌ها و طراحی قراردادهای تمیز."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "الگوهای طراحی (Design Patterns) کاربردی و پرهیز از Over-Engineering",
+                "topics": "پیاده‌سازی الگوهای Strategy، Adapter، Decorator و شناخت زمان مناسب استفاده از هر الگو."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "استراتژی‌های مهاجرت کدهای Legacy و Code Review",
+                "topics": "الگوی Strangler Fig، نوشتن تست‌های محافظ، مدیریت بدهی فنی و چک‌لیست بازبینی PR."
+              }
+            ],
+            "codeSample": "# بازآرایی شرط‌های تو در تو با استفاده از الگوی طراحی Strategy\nfrom typing import Protocol\n\nclass ShippingCalculator(Protocol):\n    def calculate(self, weight_grams: int, city_code: str) -> int: ...\n\nclass IranPostExpressCalculator:\n    def calculate(self, weight_grams: int, city_code: str) -> int:\n        base = 450_000 if city_code == \"THR\" else 650_000\n        return base + max(0, (weight_grams - 500) // 500) * 80_000\n\ndef quote_shipping(calculator: ShippingCalculator, weight: int, city: str) -> int:\n    return calculator.calculate(weight, city)"
+          }
+        },
+        {
+          "slug": "ddd-cqrs-clean-architecture-python",
+          "level": {
+            "en": "ADVANCED",
+            "fa": "پیشرفته"
+          },
+          "priceBadge": {
+            "en": "36 HOURS · WORKSHOP",
+            "fa": "۳۶ ساعت · کارگاه معماری"
+          },
+          "tags": [
+            "DDD / BDD",
+            "CQRS",
+            "Event-Driven",
+            "Unit of Work",
+            "SOLID"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "36 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۳۶ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Software Architecture, DDD & CQRS in Python",
+            "subtitle": "Decoupling complex business domains from frameworks using Aggregates, Domain Events, Repository, and Unit of Work patterns.",
+            "overview": "Designed for engineers maintaining growing enterprise codebases where fat models and tangled views slow down feature delivery and testing.",
+            "highlights": [],
+            "outcomes": [
+              "Model rich business invariants inside pure domain entities independent of ORM models.",
+              "Implement Repository, Service Layer, and Unit of Work patterns for deterministic testing.",
+              "Separate read/write workloads with CQRS and event-driven message buses."
+            ],
+            "prerequisites": [
+              "Experience building backend applications in Python/Django or FastAPI."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Tactical Domain-Driven Design & Bounded Contexts",
+                "topics": "Entities, Value Objects, Aggregates, and protecting domain invariants."
+              },
+              {
+                "number": "M02",
+                "title": "Repository, Service Layer & Unit of Work",
+                "topics": "Inverting dependencies so business rules never depend on SQLAlchemy or Django ORM."
+              },
+              {
+                "number": "M03",
+                "title": "Domain Events, Message Bus & CQRS",
+                "topics": "Decoupling side effects, designing fast read models, and eventual consistency."
+              },
+              {
+                "number": "M04",
+                "title": "Architecture Decision Records (ADRs) & Trade-off Analysis",
+                "topics": "Documenting architectural choices and knowing when NOT to over-engineer."
+              }
+            ],
+            "codeSample": "# Pure Domain Command Handler decoupled from Framework & DB\nclass ApproveShipmentHandler:\n    def __init__(self, uow: AbstractUnitOfWork, bus: MessageBus):\n        self.uow = uow\n        self.bus = bus\n\n    def handle(self, cmd: ApproveShipmentCommand) -> None:\n        with self.uow:\n            shipment = self.uow.shipments.get(cmd.shipment_id)\n            shipment.approve(inspector_id=cmd.actor_id)\n            self.uow.commit()\n        self.bus.publish_all(shipment.collect_events())"
+          },
+          "fa": {
+            "title": "معماری نرم‌افزار، DDD و CQRS در پایتون",
+            "subtitle": "جداسازی منطق پیچیده کسب‌وکار از فریم‌ورک‌ها با استفاده از الگوهای Aggregates، رویدادهای دامنه، Repository و Unit of Work.",
+            "overview": "ویژه مهندسانی که روی سیستم‌های سازمانی در حال رشد کار می‌کنند و می‌خواهند از پیچیدگی مدل‌های حجیم و وابستگی شدید کدبیس به جزئیات دیتابیس رهایی یابند.",
+            "highlights": [],
+            "outcomes": [
+              "مدل‌سازی قوانین هسته کسب‌وکار در لایه Domain به صورت کاملاً مستقل از مدل‌های ORM.",
+              "پیاده‌سازی الگوهای Repository، Service Layer و Unit of Work برای تست‌پذیری بالا.",
+              "تفکیک مسیرهای خواندن و نوشتن با الگوی CQRS و ارتباط رویدادمحور."
+            ],
+            "prerequisites": [
+              "تجربه توسعه بک‌اند با Python (Django یا FastAPI) و آشنایی با برنامه‌نویسی شی‌ءگرا."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "مفاهیم تاکتیکی DDD و مرزبندی دامنه‌ها",
+                "topics": "طراحی Entity، Value Object، Aggregate و حفاظت از قوانین دامنه."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "الگوهای Repository، Service Layer و Unit of Work",
+                "topics": "وارونه‌سازی وابستگی‌ها برای استقلال هسته سیستم از پایگاه داده."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "رویدادهای دامنه (Domain Events) و الگوی CQRS",
+                "topics": "مدیریت عوارض جانبی به صورت غیرهمزمان و طراحی مدل‌های خواندن سریع."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "مستندسازی تصمیمات معماری (ADR) و تحلیل Trade-off",
+                "topics": "نحوه ارزیابی هزینه و فایده الگوها و پرهیز از پیچیدگی غیرضروری."
+              }
+            ],
+            "codeSample": "# هندلر دستور (Command Handler) مستقل از فریم‌ورک و دیتابیس\nclass ApproveShipmentHandler:\n    def __init__(self, uow: AbstractUnitOfWork, bus: MessageBus):\n        self.uow = uow\n        self.bus = bus\n\n    def handle(self, cmd: ApproveShipmentCommand) -> None:\n        with self.uow:\n            shipment = self.uow.shipments.get(cmd.shipment_id)\n            shipment.approve(inspector_id=cmd.actor_id)\n            self.uow.commit()\n        self.bus.publish_all(shipment.collect_events())"
+          }
+        },
+        {
+          "slug": "technical-communication-and-interviews",
+          "level": {
+            "en": "ALL LEVELS · CAREER & ARCHITECTURE",
+            "fa": "همه سطوح · مسیر شغلی و معماری"
+          },
+          "priceBadge": {
+            "en": "24 HOURS · INTERACTIVE LABS",
+            "fa": "۲۴ ساعت · کارگاه تعاملی"
+          },
+          "tags": [
+            "System Design Dialogue",
+            "ADR & RFC Writing",
+            "Technical Interviews",
+            "Stakeholder Alignment"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "24 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "4 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۲۴ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "4 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Technical Communication, Architecture Dialogue & Interview Mastery",
+            "subtitle": "Articulate system trade-offs clearly, write persuasive RFCs/ADRs, negotiate technical scope, and excel in senior engineering interviews.",
+            "overview": "Great engineering fails without clear communication. Drawing from international business negotiations, architectural consulting, and technical mentoring, this workshop trains engineers to think out loud and communicate with precision.",
+            "highlights": [],
+            "outcomes": [
+              "Structure high-clarity System Design discussions: clarifying requirements, estimating scale, and defending trade-offs.",
+              "Write concise Architecture Decision Records (ADRs), RFCs, and incident post-mortems.",
+              "Translate technical constraints and risks into business impact for product managers and clients."
+            ],
+            "prerequisites": [
+              "Basic software development experience; ideal for developers preparing for mid/senior roles or team lead transitions."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Thinking Out Loud & Structuring Technical Explanations",
+                "topics": "Top-down communication, mental models, eliminating ambiguity, and framing engineering problems."
+              },
+              {
+                "number": "M02",
+                "title": "System Design Interviews & Architectural Whiteboard Dialogue",
+                "topics": "Requirement gathering, bottleneck identification, capacity estimation, and discussing trade-offs."
+              },
+              {
+                "number": "M03",
+                "title": "Writing RFCs, ADRs & High-Impact Technical Documentation",
+                "topics": "Documenting context, considered options, consequences, and API contracts for async teams."
+              },
+              {
+                "number": "M04",
+                "title": "Stakeholder Negotiation & Cross-Functional Alignment",
+                "topics": "Communicating timelines, managing scope creep, and aligning engineering work with business ROI."
+              }
+            ],
+            "codeSample": "# Architecture Decision Record (ADR) Template\n## ADR-014: Adopt Transactional Outbox for Order Events\n- **Status:** Accepted\n- **Context:** Direct broker publishing caused occasional lost events on DB rollback.\n- **Decision:** Persist domain events inside the same PostgreSQL transaction and relay asynchronously.\n- **Trade-offs:** (+) Guaranteed at-least-once delivery; (-) ~150ms relay latency & idempotent consumer requirement."
+          },
+          "fa": {
+            "title": "دوره گفت‌وگوی فنی، ارائه معماری و آمادگی مصاحبه‌های مهندسی",
+            "subtitle": "بیان شفاف تصمیمات معماری، نگارش مستندات RFC و ADR، مذاکره فنی با ذی‌نفعان و موفقیت در جلسات مصاحبه و طراحی سیستم.",
+            "overview": "توانایی مهندسی بدون مهارت گفت‌وگوی فنی دقیق ناقص می‌ماند. این کارگاه بر اساس تجربیات مذاکرات فنی، مشاوره استراتژی دیجیتال و منتورینگ مهندسان طراحی شده تا به شما کمک کند ایده‌های فنی خود را ساختاریافته و متقاعدکننده بیان کنید.",
+            "highlights": [],
+            "outcomes": [
+              "هدایت حرفه‌ای جلسات طراحی سیستم (System Design): شفاف‌سازی نیازمندی‌ها، تخمین مقیاس و دفاع از انتخاب‌های معماری.",
+              "نگارش استاندارد مستندات تصمیمات معماری (ADR)، پروپوزال‌های فنی (RFC) و گزارش‌های تحلیل رخداد.",
+              "ترجمه محدودیت‌ها و ریسک‌های فنی به زبان کسب‌وکار برای مدیران محصول و کارفرمایان."
+            ],
+            "prerequisites": [
+              "تجربه اولیه توسعه نرم‌افزار؛ بسیار مناسب برای برنامه‌نویسان در مسیر ارتقا به سطوح Mid/Senior یا رهبری فنی."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "ساختاردهی ذهن و بیان شفاف مسائل پیچیده فنی",
+                "topics": "ارتباط از بالا به پایین (Top-Down)، پرهیز از ابهام و چارچوب‌بندی دقیق صورت مسئله."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "گفت‌وگوی طراحی سیستم (System Design) و مصاحبه‌های فنی",
+                "topics": "پرسش‌های کلیدی کشف نیازمندی، شناسایی گلوگاه‌ها و بررسی مزایا و معایب (Trade-offs)."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "نگارش مستندات ADR، RFC و گزارش‌های مهندسی",
+                "topics": "ثبت زمینه تصمیم، گزینه‌های بررسی‌شده، پیامدها و مستندسازی قراردادهای تیمی."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "مذاکره فنی و هم‌راستاسازی با ذی‌نفعان غیرفنی",
+                "topics": "مدیریت انتظارات زمانی، کنترل تغییرات ناگهانی (Scope Creep) و بیان ارزش تجاری تصمیمات فنی."
+              }
+            ],
+            "codeSample": "# قالب استاندارد ثبت تصمیمات معماری (ADR)\n## ADR-014: استفاده از الگوی Transactional Outbox برای رویدادهای سفارش\n- **وضعیت:** تایید شده\n- **زمینه:** ارسال مستقیم پیام به صف هنگام Rollback دیتابیس باعث از دست رفتن رویدادها می‌شد.\n- **تصمیم:** ذخیره رویدادها در همان تراکنش PostgreSQL و ارسال غیرهمزمان به صف پیام.\n- **موازنه (Trade-offs):** (+) تضمین تحویل پیام؛ (-) تاخیر حدود ۱۵۰ میلی‌ثانیه و نیاز به مصرف‌کننده Idempotent."
+          }
+        },
+        {
+          "slug": "technical-project-management",
+          "level": {
+            "en": "BEGINNER → INTERMEDIATE",
+            "fa": "مقدماتی تا متوسط"
+          },
+          "priceBadge": {
+            "en": "32 HOURS · PMP & AGILE",
+            "fa": "۳۲ ساعت · استانداردهای PMP و چابک"
+          },
+          "tags": [
+            "PMP Principles",
+            "Scrum & Kanban",
+            "Risk & Scope",
+            "WBS & Estimation",
+            "Engineering Delivery"
+          ],
+          "metrics": {
+            "en": [
+              {
+                "value": "32 HOURS",
+                "label": "Total Duration"
+              },
+              {
+                "value": "4 MODULES",
+                "label": "Structured Chapters"
+              },
+              {
+                "value": "5 TOOLS",
+                "label": "Core Tech Stack"
+              }
+            ],
+            "fa": [
+              {
+                "value": "۳۲ ساعت",
+                "label": "مدت دوره"
+              },
+              {
+                "value": "4 ماژول",
+                "label": "سرفصل‌های ساختارمند"
+              },
+              {
+                "value": "5 ابزار",
+                "label": "فناوری‌های اصلی"
+              }
+            ]
+          },
+          "en": {
+            "title": "Technical Project Management for Software & Product Teams",
+            "subtitle": "Deliver complex software projects on schedule by blending PMP governance with pragmatic Agile, Scrum, and Kanban execution.",
+            "overview": "Synthesizing MBA, PMP, and hands-on engineering delivery credentials, this course equips developers, tech leads, and project managers with practical frameworks to plan, estimate, de-risk, and ship software reliably.",
+            "highlights": [],
+            "outcomes": [
+              "Decompose product visions into actionable Work Breakdown Structures (WBS), milestones, and realistic sprint backlogs.",
+              "Run high-focus Scrum and Kanban workflows with clear Definition of Done (DoD) and flow metrics.",
+              "Identify technical and operational risks early, manage dependencies, and prevent scope creep."
+            ],
+            "prerequisites": [
+              "Experience working in or alongside a software development team."
+            ],
+            "modules": [
+              {
+                "number": "M01",
+                "title": "Project Lifecycle, Charter, Scope & WBS",
+                "topics": "Defining measurable objectives, Work Breakdown Structures, critical path, and stakeholder mapping."
+              },
+              {
+                "number": "M02",
+                "title": "Agile Execution: Scrum, Kanban & Sprint Planning",
+                "topics": "User stories, acceptance criteria, velocity vs. cycle time, retrospectives, and WIP limits."
+              },
+              {
+                "number": "M03",
+                "title": "Engineering Estimation, Risk Management & Quality Gates",
+                "topics": "Managing uncertainty, risk registers, mitigation plans, and balancing feature delivery with tech debt."
+              },
+              {
+                "number": "M04",
+                "title": "Release Management, Metrics & Post-Launch Governance",
+                "topics": "Deployment checklists, DORA metrics, incident response coordination, and project closure."
+              }
+            ],
+            "codeSample": "# Engineering Delivery & Sprint Readiness Checklist (YAML)\nsprint_governance:\n  definition_of_ready:\n    - acceptance_criteria_defined: true\n    - api_contract_agreed: true\n    - external_dependencies_unblocked: true\n  definition_of_done:\n    - unit_and_integration_tests_passing: true\n    - peer_code_review_approved: true\n    - monitoring_and_alerts_configured: true"
+          },
+          "fa": {
+            "title": "دوره مدیریت پروژه تخصصی در تیم‌های نرم‌افزاری و فنی",
+            "subtitle": "تحویل به‌موقع پروژه‌های نرم‌افزاری با ترکیب استانداردهای مدیریتی PMP و چارچوب‌های چابک Scrum و Kanban.",
+            "overview": "این دوره با ترکیب دانش MBA، استانداردهای بین‌المللی PMP و تجربه عملی راهبری پروژه‌های نرم‌افزاری طراحی شده است تا به برنامه‌نویسان، رهبران فنی و مدیران پروژه ابزارهای عملی برنامه‌ریزی، تخمین زمان، مدیریت ریسک و تحویل محصول را بیاموزد.",
+            "highlights": [],
+            "outcomes": [
+              "شکستن اهداف کلان محصول به ساختار شکست کار (WBS)، مایلستون‌های شفاف و بک‌لاگ اجرایی.",
+              "اجرای موثر چارچوب‌های Scrum و Kanban با تعریف دقیق معیار پذیرش (DoD) و پایش جریان کار.",
+              "شناسایی زودهنگام ریسک‌های فنی و عملیاتی، مدیریت وابستگی‌ها و جلوگیری از انحراف محدوده پروژه."
+            ],
+            "prerequisites": [
+              "آشنایی با فرآیند تولید نرم‌افزار یا تجربه همکاری در تیم‌های فنی."
+            ],
+            "modules": [
+              {
+                "number": "فصل ۰۱",
+                "title": "چرخه حیات پروژه، منشور، محدوده و ساختار شکست کار (WBS)",
+                "topics": "تعریف اهداف قابل اندازه‌گیری، رسم WBS، تحلیل مسیر بحرانی و مدیریت ذی‌نفعان."
+              },
+              {
+                "number": "فصل ۰۲",
+                "title": "اجرای چابک (Agile): تسلط بر Scrum و Kanban",
+                "topics": "نگارش User Story استاندارد، معیارهای پذیرش، محدودیت کار در جریان (WIP) و جلسات بازنگری."
+              },
+              {
+                "number": "فصل ۰۳",
+                "title": "تخمین مهندسی، مدیریت ریسک و تضمین کیفیت",
+                "topics": "مدیریت عدم قطعیت در تخمین زمان، ثبت ریسک‌ها (Risk Register) و تخصیص زمان برای بدهی فنی."
+              },
+              {
+                "number": "فصل ۰۴",
+                "title": "مدیریت انتشار (Release)، شاخص‌های عملکرد و اختتام پروژه",
+                "topics": "چک‌لیست استقرار، سنجش بهره‌وری با شاخص‌های DORA، مدیریت بحران و مستندسازی درس‌آموخته‌ها."
+              }
+            ],
+            "codeSample": "# چک‌لیست استاندارد آمادگی و تحویل اسپرینت در تیم‌های مهندسی\nsprint_governance:\n  definition_of_ready:\n    - acceptance_criteria_defined: true\n    - api_contract_agreed: true\n    - external_dependencies_unblocked: true\n  definition_of_done:\n    - unit_and_integration_tests_passing: true\n    - peer_code_review_approved: true\n    - monitoring_and_alerts_configured: true"
+          }
+        },
+        {
+          slug: 'production-django-architecture',
+          level: { en: 'INTERMEDIATE → ADVANCED', fa: 'متوسط تا پیشرفته' },
+          status: { en: 'OPEN ACCESS · LABS INCLUDED', fa: 'دسترسی آزاد + کدهای تمرینی' },
+          priceBadge: { en: 'FREE / OPEN LAB', fa: 'رایگان · پروژه‌محور' },
+          tags: ['Python 3.12', 'Django', 'PostgreSQL', 'Docker', 'Pytest'],
+          metrics: {
+            en: [
+              { value: '6 MODULES', label: 'Structured Chapters' },
+              { value: '24 LESSONS', label: 'Code-First Walkthroughs' },
+              { value: '8.5 HOURS', label: 'Hands-On Content' },
+              { value: '1 CAPSTONE', label: 'Production Repository' }
+            ],
+            fa: [
+              { value: '۶ ماژول', label: 'سرفصل‌های ساختارمند' },
+              { value: '۲۴ جلسه', label: 'آموزش عملی با کد' },
+              { value: '۸.۵ ساعت', label: 'محتوای کاربردی' },
+              { value: '۱ پروژه کامل', label: 'مخزن آماده پروداکشن' }
+            ]
+          },
+          en: {
+            title: 'Production Django Architecture & Domain Modeling',
+            subtitle: 'Move beyond basic CRUD tutorials: design clean service layers, atomic transactions, PostgreSQL indexing strategies, and fast Pytest suites.',
+            highlights: [
+              'Full Git repository with step-by-step commits per lesson',
+              'Real-world multi-tenant order & ledger domain project',
+              'Docker Compose setup with PostgreSQL, Redis & Celery'
+            ],
+            outcomes: [
+              'Separate domain invariants from Django ORM models cleanly',
+              'Prevent race conditions with row-level locking and idempotency keys',
+              'Diagnose N+1 queries and slow plans using EXPLAIN ANALYZE',
+              'Structure fast unit & integration tests with Pytest fixtures'
+            ],
+            prerequisites: [
+              'Comfortable writing Python functions, classes, and type annotations',
+              'Basic familiarity with Django models, views, and REST APIs',
+              'Working knowledge of SQL queries and Git basics'
+            ],
+            modules: [
+              {
+                number: '01',
+                title: 'Project Layout, Settings & Twelve-Factor Configuration',
+                duration: '75 MIN',
+                lessons: [
+                  'Structuring modular Django apps around bounded contexts',
+                  'Environment-driven settings, secrets management & Docker setup',
+                  'Pre-commit hooks, Ruff linting & strict Mypy type checking'
+                ]
+              },
+              {
+                number: '02',
+                title: 'Service Layer, Selectors & Explicit Transaction Boundaries',
+                duration: '95 MIN',
+                lessons: [
+                  'Why fat models and implicit signals hurt maintainability',
+                  'Designing typed command DTOs and atomic service functions',
+                  'Implementing the Transactional Outbox pattern safely'
+                ]
+              },
+              {
+                number: '03',
+                title: 'PostgreSQL Concurrency, Locking & Index Engineering',
+                duration: '110 MIN',
+                lessons: [
+                  'select_for_update(), optimistic concurrency & deadlock avoidance',
+                  'Composite and partial B-Tree indexes for high-traffic tables',
+                  'Zero-downtime schema migrations in production'
+                ]
+              },
+              {
+                number: '04',
+                title: 'Testing Pyramid & Observability in Production',
+                duration: '90 MIN',
+                lessons: [
+                  'Pure domain unit tests vs. transactional database tests',
+                  'Structured JSON logging, correlation IDs & health endpoints'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'معماری حرفه‌ای جنگو و مدل‌سازی دامنه در محیط پروداکشن',
+            subtitle: 'فراتر از آموزش‌های ساده CRUD: طراحی لایه سرویس تمیز، تراکنش‌های اتمیک، مهندسی ایندکس در PostgreSQL و تست‌نویسی سریع با Pytest.',
+            highlights: [
+              'مخزن کامل گیت با کامیت‌های مرحله‌به‌مرحله برای هر جلسه',
+              'پیاده‌سازی یک سیستم واقعی مدیریت سفارش و تراکنش‌های مالی',
+              'محیط آماده Docker Compose شامل PostgreSQL، Redis و Celery'
+            ],
+            outcomes: [
+              'جداسازی قوانین دامنه از مدل‌های ORM جنگو به شکل استاندارد',
+              'جلوگیری از Race Condition با قفل‌گذاری سطح رکورد و کلیدهای یکتا',
+              'تحلیل کوئری‌های کند و رفع N+1 با ابزار EXPLAIN ANALYZE',
+              'طراحی تست‌های سریع واحد و یکپارچه با Pytest'
+            ],
+            prerequisites: [
+              'تسلط نسبی به زبان پایتون، کلاس‌ها و Type Hints',
+              'آشنایی مقدماتی با مدل‌ها و APIنویسی در Django',
+              'درک پایه از کوئری‌های SQL و کار با Git'
+            ],
+            modules: [
+              {
+                number: '01',
+                title: 'ساختاردهی پروژه، تنظیمات و معماری Twelve-Factor',
+                duration: '۷۵ دقیقه',
+                lessons: [
+                  'چیدمان ماژولار اپلیکیشن‌های جنگو بر اساس مرزهای دامنه',
+                  'مدیریت تنظیمات محیطی و راه‌اندازی استاندارد با Docker',
+                  'پیکربندی Ruff و Mypy برای کنترل کیفیت خودکار کد'
+                ]
+              },
+              {
+                number: '02',
+                title: 'لایه سرویس، Selectorها و مدیریت صریح تراکنش‌ها',
+                duration: '۹۵ دقیقه',
+                lessons: [
+                  'چرا مدل‌های شلوغ و سیگنال‌های ضمنی نگهداری کد را سخت می‌کنند؟',
+                  'طراحی توابع سرویس اتمیک و ساختارهای ورودی تایپ‌شده',
+                  'پیاده‌سازی الگوی Transactional Outbox برای رویدادها'
+                ]
+              },
+              {
+                number: '03',
+                title: 'هم‌روندی در PostgreSQL، قفل‌گذاری و مهندسی ایندکس',
+                duration: '۱۱۰ دقیقه',
+                lessons: [
+                  'کاربرد select_for_update و جلوگیری از تداخل تراکنش‌های همزمان',
+                  'طراحی ایندکس‌های ترکیبی و جزئی برای جداول پرترافیک',
+                  'اجرای Migrationهای بدون قطعی (Zero-Downtime) در سرور'
+                ]
+              },
+              {
+                number: '04',
+                title: 'هرم تست‌نویسی و دیده‌پذیری (Observability) در سرور',
+                duration: '۹۰ دقیقه',
+                lessons: [
+                  'تست‌های ایزوله دامنه در کنار تست‌های یکپارچه دیتابیس',
+                  'لاگ‌برداری ساخت‌یافته JSON و ردیابی درخواست‌ها'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'async-python-distributed-workers',
+          level: { en: 'ADVANCED', fa: 'پیشرفته' },
+          status: { en: 'SELF-PACED · CODE REPO', fa: 'خودآموز + کدهای کامل' },
+          priceBadge: { en: 'FREE / WORKSHOP', fa: 'رایگان · کارگاه تخصصی' },
+          tags: ['AsyncIO', 'Celery', 'Redis', 'FastAPI', 'Telemetry'],
+          metrics: {
+            en: [
+              { value: '4 MODULES', label: 'Deep-Dive Chapters' },
+              { value: '16 LESSONS', label: 'Hands-On Labs' },
+              { value: '6.0 HOURS', label: 'Practical Engineering' },
+              { value: 'BENCHMARKED', label: 'Load-Tested Code' }
+            ],
+            fa: [
+              { value: '۴ ماژول', label: 'فصل‌های تخصصی' },
+              { value: '۱۶ جلسه', label: 'آزمایشگاه عملی' },
+              { value: '۶ ساعت', label: 'آموزش عمیق' },
+              { value: 'تست بار', label: 'کدهای بنچمارک‌شده' }
+            ]
+          },
+          en: {
+            title: 'Asynchronous Python, Celery & Resilient Background Pipelines',
+            subtitle: 'Master event loops, backpressure, idempotent task workers, retry strategies, and rate-limited external API integrations.',
+            highlights: [
+              'Benchmarked AsyncIO vs. ThreadPool vs. Celery worker patterns',
+              'Dead-letter queue inspection and safe retry architecture',
+              'Production-ready rate limiter using Redis Lua scripts'
+            ],
+            outcomes: [
+              'Choose the right concurrency model for I/O vs. CPU workloads',
+              'Build idempotent Celery pipelines resilient to broker retries',
+              'Prevent cascading failures with circuit breakers and timeouts',
+              'Instrument queues with latency and backlog metrics'
+            ],
+            prerequisites: [
+              'Solid experience with Python backend development',
+              'Basic understanding of HTTP APIs and Redis data structures'
+            ],
+            modules: [
+              {
+                number: '01',
+                title: 'Python Concurrency Internals: Event Loop, Threads & Processes',
+                duration: '80 MIN',
+                lessons: [
+                  'How AsyncIO schedules coroutines and where blocking calls hurt',
+                  'Combining async I/O with worker pools safely'
+                ]
+              },
+              {
+                number: '02',
+                title: 'Reliable Celery & Redis Queue Architecture',
+                duration: '100 MIN',
+                lessons: [
+                  'Task routing, prefetch limits, and acks_late trade-offs',
+                  'Idempotency ledgers and dead-letter recovery workflows'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'پایتون غیرهمزمان، Celery و طراحی پایپ‌لاین‌های تاب‌آور پس‌زمینه',
+            subtitle: 'تسلط بر Event Loop، کنترل فشار بار (Backpressure)، تسک‌های Idempotent و مدیریت صف‌های پرترافیک با Redis.',
+            highlights: [
+              'مقایسه عملی و بنچمارک الگوی AsyncIO، تردها و Celery',
+              'مدیریت صف خطاها (Dead-Letter Queue) و تلاش مجدد ایمن',
+              'پیاده‌سازی Rate Limiter توزیع‌شده با Redis'
+            ],
+            outcomes: [
+              'انتخاب دقیق مدل هم‌روندی متناسب با بار کاری I/O یا CPU',
+              'ساخت پایپ‌لاین‌های Celery مقاوم در برابر اجرای تکراری پیام‌ها',
+              'جلوگیری از خطاهای آبشاری با Timeout و Circuit Breaker',
+              'مانیتورینگ صف‌ها و تشخیص گلوگاه‌های تاخیر'
+            ],
+            prerequisites: [
+              'تجربه توسعه بک‌اند با پایتون',
+              'آشنایی پایه با پروتکل HTTP و ساختمان‌داده‌های Redis'
+            ],
+            modules: [
+              {
+                number: '01',
+                title: 'معماری داخلی هم‌روندی در پایتون: Event Loop و تردها',
+                duration: '۸۰ دقیقه',
+                lessons: [
+                  'نحوه زمان‌بندی Coroutineها در AsyncIO و تشخیص کدهای مسدودکننده',
+                  'ترکیب ایمن پردازش غیرهمزمان با استخرهای پردازشی'
+                ]
+              },
+              {
+                number: '02',
+                title: 'معماری صف‌های قابل اتکا با Celery و Redis',
+                duration: '۱۰۰ دقیقه',
+                lessons: [
+                  'مسیریابی تسک‌ها، تنظیم Prefetch و بررسی دقیق acks_late',
+                  'طراحی دفتر کل Idempotency و بازیابی تسک‌های ناموفق'
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    };
+
+    const state = {
+      lang: document.documentElement.getAttribute('lang') || 'en',
+      theme: document.documentElement.getAttribute('data-theme') || 'light',
+      slug: null,
+      allExpanded: true
+    };
+
+    function getSlugFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('slug') || '').trim();
+      return requested || null;
+    }
+
+    function setSlugInURL(slug) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('slug', slug);
+      url.hash = '';
+      window.history.pushState({ slug }, '', url.toString());
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function localizeDigits(str, lang = state.lang) {
+      if (str === null || str === undefined) return '';
+      const text = String(str);
+      if (lang !== 'fa') return text;
+      return text.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatText(str, lang = state.lang) {
+      return escapeHTML(localizeDigits(str, lang));
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      store.set('parsa_theme', theme);
+      document.getElementById('icon-sun').classList.toggle('hidden', theme !== 'dark');
+      document.getElementById('icon-moon').classList.toggle('hidden', theme === 'dark');
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+      store.set('parsa_lang', lang);
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
+      renderPage();
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNavLinks = document.getElementById('mobile-nav-links');
+      const isEn = state.lang === 'en';
+
+      document.getElementById('brand-logo-en').classList.toggle('hidden', !isEn);
+      document.getElementById('brand-logo-fa').classList.toggle('hidden', isEn);
+
+      const brandEl = document.getElementById('navbar-brand-name');
+      brandEl.className = isEn ? 'font-mono-tech font-bold text-xl tracking-tight' : 'font-bold text-xl tracking-tight';
+      brandEl.innerHTML = `${isEn ? 'PARSA' : 'پارسا'}<span style="color: var(--accent-secondary);">.</span>`;
+
+      desktopNav.innerHTML = COURSE_DETAIL_DATA.nav.map(item => `
+        <a href="${item.href}" class="px-2.5 py-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 ${item.active ? 'nav-active-pill font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+
+      mobileNavLinks.innerHTML = COURSE_DETAIL_DATA.nav.map(item => `
+        <a href="${item.href}" class="p-3 rounded-lg surface-card text-sm font-medium flex items-center gap-2.5 ${item.active ? 'nav-active-pill' : ''}">
+          <span class="font-mono-tech text-xs" style="color: var(--accent-secondary);">${formatText(item.num)}</span>
+          <span>${isEn ? item.en : item.fa}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderPage() {
+      renderNavigation();
+      const t = COURSE_DETAIL_DATA.ui[state.lang];
+      const isEn = state.lang === 'en';
+      const courses = COURSE_DETAIL_DATA.courses;
+      const course = courses.find(c => c.slug === state.slug);
+      if (!course) { renderNotFound(t, isEn); return; }
+      document.getElementById('detail-root').classList.remove('hidden');
+      document.getElementById('not-found').classList.add('hidden');
+      const localized = course[state.lang];
+
+      applyMeta({
+        title: `${isEn ? 'PARSA.' : 'پارسا.'} | ${localizeDigits(localized.title)}`,
+        description: localizeDigits(localized.subtitle),
+        path: `/course-detail.html?slug=${encodeURIComponent(course.slug)}`
+      });
+
+      // Breadcrumb & URL copy
+      document.getElementById('bc-home').textContent = t.bcHome;
+      document.getElementById('bc-courses').textContent = t.bcCourses;
+      document.getElementById('bc-slug').textContent = course.slug;
+      document.getElementById('copy-course-url-label').textContent = t.copyUrl;
+
+      // Hero Info
+      document.getElementById('course-level-badge').textContent = localizeDigits(course.level[state.lang]);
+      const statusText = course.status ? course.status[state.lang] : '';
+      const statusPill = document.getElementById('course-status-pill');
+      statusPill.textContent = localizeDigits(statusText);
+      statusPill.style.display = statusText ? '' : 'none';
+      document.getElementById('course-title').textContent = localizeDigits(localized.title);
+      document.getElementById('course-subtitle').textContent = localizeDigits(localized.subtitle);
+
+      const metrics = (course.metrics && course.metrics[state.lang]) || [];
+      const metricsGrid = document.getElementById('course-metrics-grid');
+      metricsGrid.className = `grid grid-cols-2 sm:grid-cols-${Math.min(Math.max(metrics.length, 1), 4)} gap-3 mb-6`;
+      metricsGrid.classList.toggle('hidden', !metrics.length);
+      metricsGrid.innerHTML = metrics.map(m => `
+        <div class="surface-card p-3.5 sm:p-4">
+          <div class="font-mono-tech text-base sm:text-lg font-bold mb-0.5" style="color: var(--accent-secondary);">${formatText(m.value)}</div>
+          <div class="text-xs" style="color: var(--text-secondary);">${formatText(m.label)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('course-tech-tags').innerHTML = course.tags
+        .map(tag => `<span class="tech-badge">${formatText(tag)}</span>`)
+        .join('');
+
+      // Enrollment / Format Card
+      document.getElementById('card-access-label').textContent = t.accessLabel;
+      document.getElementById('card-price-badge').textContent = localizeDigits(course.priceBadge ? course.priceBadge[state.lang] : '');
+      const highlights = localized.highlights || [];
+      document.getElementById('card-highlights').classList.toggle('hidden', !highlights.length);
+      document.getElementById('card-highlights').innerHTML = highlights
+        .map(h => `<li class="flex items-start gap-2"><span class="font-mono-tech text-xs mt-0.5" style="color: var(--accent-secondary);">✓</span><span>${formatText(h)}</span></li>`)
+        .join('');
+      const isRegistered = store.get(`parsa_course_reg_${course.slug}`) === '1';
+      document.querySelector('#register-course-btn span').textContent = isRegistered ? t.registeredBtn : t.registerBtn;
+      document.querySelector('#enroll-primary-btn span').textContent = t.enrollPrimary;
+      document.getElementById('enroll-contact-btn').textContent = t.enrollContact;
+
+      // Sync Registration Modal Texts
+      document.getElementById('reg-modal-kicker').textContent = t.regModalKicker;
+      document.getElementById('reg-modal-title').textContent = t.regModalTitle;
+      document.getElementById('reg-modal-course-name').textContent = localizeDigits(localized.title);
+      document.getElementById('reg-label-name').textContent = t.regLabelName;
+      document.getElementById('reg-fullname').placeholder = t.regPlaceholderName;
+      document.getElementById('reg-label-email').textContent = t.regLabelEmail;
+      document.getElementById('reg-email').placeholder = t.regPlaceholderEmail;
+      document.getElementById('reg-label-note').textContent = t.regLabelNote;
+      document.getElementById('reg-note').placeholder = t.regPlaceholderNote;
+      document.getElementById('reg-submit-btn').textContent = t.regSubmitBtn;
+
+      // Overview & code preview (optional per course)
+      const hasOverview = Boolean(localized.overview);
+      document.getElementById('overview-card').classList.toggle('hidden', !hasOverview);
+      document.getElementById('overview-heading').textContent = t.overviewHeading;
+      document.getElementById('overview-text').textContent = localizeDigits(localized.overview || '');
+      const hasCode = Boolean(localized.codeSample);
+      document.getElementById('code-card').classList.toggle('hidden', !hasCode);
+      document.getElementById('code-heading').textContent = t.codeHeading;
+      document.getElementById('code-sample').textContent = localized.codeSample || '';
+
+      // Outcomes
+      document.getElementById('outcomes-heading').textContent = t.outcomesHeading;
+      document.getElementById('outcomes-grid').innerHTML = (localized.outcomes || []).map(out => `
+        <div class="p-4 rounded-lg border flex items-start gap-3" style="background-color: var(--bg-elevated); border-color: var(--border-hairline);">
+          <span class="font-mono-tech text-xs font-bold mt-0.5" style="color: var(--accent-secondary);">▸</span>
+          <span class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">${formatText(out)}</span>
+        </div>
+      `).join('');
+
+      // Curriculum Modules Accordion
+      document.getElementById('syllabus-heading').textContent = t.syllabusHeading;
+      document.getElementById('toggle-all-modules-btn').textContent = state.allExpanded ? t.collapseAll : t.expandAll;
+
+      const accordionEl = document.getElementById('modules-accordion');
+      accordionEl.innerHTML = localized.modules.map((mod, idx) => `
+        <div class="module-item elevated-panel overflow-hidden ${state.allExpanded ? 'is-open' : ''}">
+          <button type="button" class="module-toggle-btn w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-start rtl:text-right cursor-pointer" data-mod-idx="${idx}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded border shrink-0" style="color: var(--accent-secondary); border-color: var(--border-hairline); background-color: var(--bg-surface);">
+                ${formatText(mod.number)}
+              </span>
+              <span class="font-bold text-sm sm:text-base min-w-0 break-words">${formatText(mod.title)}</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              ${mod.duration ? `<span class="font-mono-tech text-xs hidden sm:inline" style="color: var(--text-muted);">${formatText(mod.duration)}</span>` : ''}
+              <svg class="module-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </button>
+          <div class="module-body px-4 sm:px-5 pb-5 pt-2 hairline-t ${state.allExpanded ? '' : 'hidden'}" style="background-color: var(--bg-surface);">
+            ${mod.topics && !mod.lessons ? `<p class="text-xs sm:text-sm leading-relaxed pt-2" style="color: var(--text-secondary);">${formatText(mod.topics)}</p>` : ''}
+            <ul class="space-y-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
+              ${(mod.lessons || []).map((lesson, lIdx) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono-tech text-xs mt-0.5" style="color: var(--accent-secondary);">${formatText(`${idx + 1}.${lIdx + 1}`)}</span>
+                  <span>${formatText(lesson)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+
+      accordionEl.querySelectorAll('.module-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.module-item');
+          const body = item.querySelector('.module-body');
+          item.classList.toggle('is-open');
+          body.classList.toggle('hidden');
+        });
+      });
+
+      // Prerequisites
+      document.getElementById('prereq-heading').textContent = t.prereqHeading;
+      document.getElementById('prereq-list').innerHTML = localized.prerequisites
+        .map(p => `<li class="flex items-start gap-2.5"><span class="font-mono-tech text-xs mt-1" style="color: var(--accent-secondary);">•</span><span>${formatText(p)}</span></li>`)
+        .join('');
+
+      // Sidebar Instructor & Dedicated Course Switcher
+      document.getElementById('instructor-kicker').textContent = t.instructorKicker;
+      document.getElementById('instructor-name').textContent = t.instructorName;
+      document.getElementById('instructor-title').textContent = t.instructorTitle;
+      document.getElementById('instructor-bio').textContent = t.instructorBio;
+
+      document.getElementById('other-courses-heading').textContent = t.otherCoursesHeading;
+      document.querySelector('#back-all-courses-btn span').textContent = t.backAllCourses;
+
+      document.getElementById('sidebar-course-list').innerHTML = courses.map(item => {
+        const isCurrent = item.slug === course.slug;
+        const itemLoc = item[state.lang];
+        return `
+          <a
+            href="course-detail.html?slug=${encodeURIComponent(item.slug)}"
+            data-course-slug="${escapeHTML(item.slug)}"
+            class="block p-3.5 rounded-lg border transition-colors ${isCurrent ? 'nav-active-pill' : 'hover:bg-black/5 dark:hover:bg-white/5'}"
+            style="${isCurrent ? '' : 'border-color: var(--border-hairline); background-color: var(--bg-elevated);'}"
+          >
+            <div class="font-mono-tech text-[11px] mb-1" style="color: var(--accent-secondary);">
+              ${formatText(item.level[state.lang])}
+            </div>
+            <div class="text-xs sm:text-sm font-bold leading-snug">
+              ${formatText(itemLoc.title)}
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-course-slug]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          const targetSlug = link.getAttribute('data-course-slug');
+          if (!targetSlug) return;
+          state.slug = targetSlug;
+          setSlugInURL(targetSlug);
+          renderPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      renderFooter(t, isEn);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => copyTextFallback(text));
+      }
+      copyTextFallback(text);
+      return Promise.resolve();
+    }
+
+    function setMeta(selector, attr, value) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    }
+
+    function applyMeta({ title, description, path, noindex }) {
+      const url = SITE_ORIGIN + path;
+      document.title = title;
+      setMeta('meta[name="description"]', 'content', description);
+      setMeta('meta[name="robots"]', 'content', noindex ? 'noindex, follow' : 'index, follow');
+      setMeta('link[rel="canonical"]', 'href', url);
+      setMeta('meta[property="og:title"]', 'content', title);
+      setMeta('meta[property="og:description"]', 'content', description);
+      setMeta('meta[property="og:url"]', 'content', url);
+      setMeta('meta[property="og:locale"]', 'content', state.lang === 'fa' ? 'fa_IR' : 'en_US');
+      setMeta('meta[name="twitter:title"]', 'content', title);
+      setMeta('meta[name="twitter:description"]', 'content', description);
+    }
+
+    function renderFooter(t, isEn) {
+      const year = String(new Date().getFullYear());
+      document.getElementById('footer-tagline').textContent = t.footerTagline;
+      const footerBrandEl = document.getElementById('footer-brand-name');
+      footerBrandEl.className = isEn ? 'font-mono-tech font-bold text-sm' : 'font-bold text-sm';
+      footerBrandEl.innerHTML = `${isEn ? 'PARSA' : (t.footerBrand || 'پارسا')}<span style="color: var(--accent-secondary);">.</span>`;
+      document.getElementById('footer-copyright').textContent = isEn
+        ? `© ${year} PARSA. All rights reserved.`
+        : t.footerCopyright(localizeDigits(year, 'fa'));
+    }
+
+    function renderNotFound(t, isEn) {
+      document.getElementById('detail-root').classList.add('hidden');
+      document.getElementById('not-found').classList.remove('hidden');
+      document.getElementById('nf-title').textContent = t.notFoundTitle;
+      document.getElementById('nf-desc').textContent = t.notFoundDesc;
+      document.getElementById('nf-back').textContent = t.backAllCourses;
+      applyMeta({ title: `${isEn ? 'PARSA.' : 'پارسا.'} | ${t.notFoundTitle}`, description: t.notFoundDesc, path: '/course-detail.html', noindex: true });
+      renderFooter(t, isEn);
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      state.slug = getSlugFromURL();
+      if (!state.slug) { window.location.replace('course.html'); return; }
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      if (window.location.hash) {
+        try {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (target) target.scrollIntoView();
+        } catch (e) {}
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'fa' : 'en');
+      });
+
+      document.getElementById('toggle-all-modules-btn').addEventListener('click', () => {
+        state.allExpanded = !state.allExpanded;
+        renderPage();
+      });
+
+      document.getElementById('copy-course-url-btn').addEventListener('click', () => {
+        const t = COURSE_DETAIL_DATA.ui[state.lang];
+        copyText(window.location.href);
+        const label = document.getElementById('copy-course-url-label');
+        label.textContent = t.copiedUrl;
+        setTimeout(() => { label.textContent = t.copyUrl; }, 2000);
+      });
+
+      // Course Registration Modal Controls
+      const regModal = document.getElementById('register-modal');
+      const regFeedback = document.getElementById('reg-feedback-box');
+      const openRegisterModal = () => {
+        regFeedback.classList.add('hidden');
+        regModal.classList.remove('hidden');
+        regModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeRegisterModal = () => {
+        regModal.classList.add('hidden');
+        regModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      document.getElementById('register-course-btn').addEventListener('click', openRegisterModal);
+      document.getElementById('close-register-modal').addEventListener('click', closeRegisterModal);
+      regModal.addEventListener('click', (e) => {
+        if (e.target.id === 'register-modal') closeRegisterModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !regModal.classList.contains('hidden')) closeRegisterModal();
+      });
+
+      document.getElementById('course-register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const submitBtn = document.getElementById('reg-submit-btn');
+        if (submitBtn.disabled) return;
+        const t = COURSE_DETAIL_DATA.ui[state.lang];
+        const course = COURSE_DETAIL_DATA.courses.find(c => c.slug === state.slug);
+        if (!course) return;
+
+        const showFeedback = (msg) => { regFeedback.textContent = msg; regFeedback.classList.remove('hidden'); };
+        const data = new FormData(form);
+        data.append('form_type', 'course_registration');
+        data.append('course_slug', course.slug);
+        data.append('course_title', course.en.title);
+        data.append('language', state.lang);
+        data.append('_subject', `Course registration: ${course.en.title}`);
+
+        submitBtn.disabled = true;
+        showFeedback(t.regSending);
+        try {
+          const response = await fetch(REGISTRATION_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+          if (!response.ok) throw new Error('Registration request failed');
+          store.set(`parsa_course_reg_${course.slug}`, '1');
+          form.reset();
+          showFeedback(t.regSuccessMsg);
+          renderPage();
+          setTimeout(closeRegisterModal, 1800);
+        } catch (err) {
+          showFeedback(t.regErrorMsg);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', isOpen);
+        document.getElementById('icon-menu').classList.toggle('hidden', !isOpen);
+        document.getElementById('icon-close').classList.toggle('hidden', isOpen);
+      });
+
+      window.addEventListener('popstate', () => {
+        state.slug = getSlugFromURL();
+        renderPage();
+      });
+
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const percentLabel = document.getElementById('scroll-percent-label');
+      window.addEventListener('scroll', () => {
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+        percentLabel.textContent = `${pct}%`;
+        scrollTopBtn.classList.toggle('is-visible', scrollTop > 300);
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
