@@ -995,7 +995,7 @@
          ====================================================================== -->
     <section id="interactive-bookshelf-section" class="py-14 sm:py-20 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-start rtl:text-right">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 text-start rtl:text-right">
           <div>
             <span class="section-index mb-2" data-typewriter="INTERACTIVE SHELF // 3D" data-typewriter-en="INTERACTIVE SHELF // 3D" data-typewriter-fa="قفسه تعاملی // کتابخانه">INTERACTIVE SHELF // 3D</span>
             <h2 id="shelf-section-heading" class="text-2xl sm:text-3xl font-bold"></h2>
@@ -1016,6 +1016,9 @@
             </button>
           </div>
         </div>
+
+        <!-- Category Filters for Interactive Reading Shelf -->
+        <div id="shelf-category-filters" class="flex flex-wrap gap-2 mb-6"></div>
 
         <!-- 3D Wooden Shelf Stage -->
         <div class="shelf-stage-wrapper">
@@ -1073,22 +1076,6 @@
             </button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Books Grid Section -->
-    <section id="books-list-section" class="py-16 sm:py-24 hairline-b">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="section-index mb-2" data-typewriter="READING SHELF // NOTES" data-typewriter-en="READING SHELF // NOTES" data-typewriter-fa="قفسه مطالعه // یادداشت‌ها">READING SHELF // NOTES</span>
-            <h2 id="list-heading" class="text-2xl sm:text-3xl font-bold"></h2>
-          </div>
-
-          <div id="category-filters" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
@@ -1459,9 +1446,17 @@
       lang: document.documentElement.getAttribute('lang') || 'en',
       theme: document.documentElement.getAttribute('data-theme') || 'light',
       activeCategory: 'all',
+      shelfCategory: 'all',
       activeBookId: null,
       shelfActiveIndex: 0
     };
+
+    function getShelfFilteredBooks() {
+      const list = BOOKS_DATA.books[state.lang] || [];
+      return state.shelfCategory === 'all'
+        ? list
+        : list.filter(b => b.category === state.shelfCategory);
+    }
 
     /* Visual styling tokens for physical books on the 3D shelf */
     const BOOK_PHYSICAL_STYLES = {
@@ -1610,28 +1605,6 @@
         </div>
       `).join('');
 
-      document.getElementById('list-heading').textContent = localizeDigits(t.listHeading);
-      document.getElementById('category-filters').innerHTML = Object.entries(t.filters).map(([key, label]) => {
-        const isActive = state.activeCategory === key;
-        return `
-          <button
-            type="button"
-            data-category="${key}"
-            class="cat-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${isActive ? 'btn-primary border-transparent' : 'btn-secondary'}"
-          >
-            ${formatText(label)}
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeCategory = btn.getAttribute('data-category');
-          renderHeroAndFilters();
-          renderBooksGrid();
-        });
-      });
-
       const grLabelEl = document.getElementById('goodreads-shelf-label');
       const grSubEl = document.getElementById('goodreads-shelf-sub');
       const grBtnSpan = document.querySelector('#goodreads-profile-btn span');
@@ -1669,57 +1642,40 @@
       }
     }
 
-    function renderBooksGrid() {
+    /* ======================================================================
+       INTERACTIVE 3D BOOKSHELF RENDERING & PHYSICS ENGINE
+       ====================================================================== */
+    function renderShelfCategoryFilters() {
       const t = BOOKS_DATA.ui[state.lang];
-      const list = BOOKS_DATA.books[state.lang];
-      const filtered = state.activeCategory === 'all'
-        ? list
-        : list.filter(b => b.category === state.activeCategory);
+      const container = document.getElementById('shelf-category-filters');
+      if (!container) return;
 
-      document.getElementById('books-grid').innerHTML = filtered.map(book => `
-        <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-2.5" style="color: var(--accent-secondary);">
-              <span>${formatText(book.tag)}</span>
-              <span>★ ${formatText(book.rating)}</span>
-            </div>
-            <h3 class="text-xl font-bold mb-1">${formatText(book.title)}</h3>
-            <p class="text-xs mb-3.5" style="color: var(--text-muted);">${formatText(book.author)}</p>
-            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">${formatText(book.summary)}</p>
-          </div>
+      container.innerHTML = Object.entries(t.filters).map(([key, label]) => {
+        const isActive = state.shelfCategory === key;
+        return `
+          <button
+            type="button"
+            data-shelf-category="${key}"
+            class="shelf-cat-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${isActive ? 'btn-primary border-transparent' : 'btn-secondary'}"
+          >
+            ${formatText(label)}
+          </button>
+        `;
+      }).join('');
 
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              ${book.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
-            </div>
-            <button
-              type="button"
-              data-book-id="${escapeHTML(book.id)}"
-              class="read-book-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>${formatText(t.readBtn)}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </button>
-          </div>
-        </article>
-      `).join('');
-
-      document.querySelectorAll('.read-book-btn').forEach(btn => {
+      container.querySelectorAll('.shelf-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          openBookModal(btn.getAttribute('data-book-id'));
+          state.shelfCategory = btn.getAttribute('data-shelf-category');
+          state.shelfActiveIndex = 0;
+          renderInteractiveShelf();
         });
       });
     }
 
-    /* ======================================================================
-       INTERACTIVE 3D BOOKSHELF RENDERING & PHYSICS ENGINE
-       ====================================================================== */
     function renderInteractiveShelf() {
       const t = BOOKS_DATA.ui[state.lang];
-      const books = BOOKS_DATA.books[state.lang];
+      renderShelfCategoryFilters();
+      const books = getShelfFilteredBooks();
       const track = document.getElementById('shelf-track');
       if (!track || !books.length) return;
 
@@ -1836,7 +1792,7 @@
     }
 
     function updateShelfTransforms(dragOffsetPx = 0) {
-      const books = BOOKS_DATA.books[state.lang];
+      const books = getShelfFilteredBooks();
       const track = document.getElementById('shelf-track');
       if (!track || !books.length) return;
 
@@ -1909,7 +1865,8 @@
       let currentDeltaX = 0;
 
       function stepBook(delta) {
-        const total = BOOKS_DATA.books[state.lang].length;
+        const total = getShelfFilteredBooks().length;
+        if (!total) return;
         state.shelfActiveIndex = (state.shelfActiveIndex + delta + total) % total;
         updateShelfTransforms(0);
       }
@@ -1918,7 +1875,7 @@
       if (nextBtn) nextBtn.addEventListener('click', () => stepBook(1));
       if (openBtn) {
         openBtn.addEventListener('click', () => {
-          const activeBook = BOOKS_DATA.books[state.lang][state.shelfActiveIndex];
+          const activeBook = getShelfFilteredBooks()[state.shelfActiveIndex];
           if (activeBook) openBookModal(activeBook.id);
         });
       }
@@ -1945,8 +1902,8 @@
         isPointerDown = false;
         viewport.classList.remove('is-dragging');
 
-        const total = BOOKS_DATA.books[state.lang].length;
-        if (Math.abs(currentDeltaX) > 42) {
+        const total = getShelfFilteredBooks().length;
+        if (Math.abs(currentDeltaX) > 42 && total > 0) {
           const steps = Math.round(-currentDeltaX / 110) || (currentDeltaX < 0 ? 1 : -1);
           state.shelfActiveIndex = Math.max(0, Math.min(total - 1, state.shelfActiveIndex + steps));
         }
@@ -2010,7 +1967,6 @@
       renderNavigation();
       renderHeroAndFilters();
       renderInteractiveShelf();
-      renderBooksGrid();
     }
 
     function setMobileMenuState(isOpen) {
