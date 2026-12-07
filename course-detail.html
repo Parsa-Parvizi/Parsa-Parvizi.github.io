@@ -383,7 +383,7 @@
        ======================================================================== -->
   <main>
     <div id="detail-root">
-    <section class="relative overflow-hidden py-12 sm:py-16 hairline-b">
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
       <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2204,7 +2204,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set('slug', slug);
       url.hash = '';
-      window.history.pushState({ slug }, '', url.toString());
+      try { window.history.pushState({ slug }, '', url.toString()); } catch (e) { /* sandboxed/preview frames block history URLs */ }
     }
 
     function escapeHTML(str) {
@@ -2514,7 +2514,12 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       state.slug = getSlugFromURL();
-      if (!state.slug) { window.location.replace('course.html'); return; }
+      if (!state.slug) {
+        state.slug = COURSE_DETAIL_DATA.courses[0].slug;
+        const u = new URL(window.location.href);
+        u.searchParams.set('slug', state.slug);
+        try { window.history.replaceState({ slug: state.slug }, '', u.toString()); } catch (e) { /* sandboxed/preview frames block history URLs */ }
+      }
       applyTheme(state.theme);
       applyLanguage(state.lang);
       if (window.location.hash) {
