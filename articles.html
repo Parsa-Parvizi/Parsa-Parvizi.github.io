@@ -240,9 +240,6 @@
       box-shadow: var(--shadow-subtle);
     }
 
-    /* .hairline-b { border-bottom: 1px solid var(--border-hairline); }
-    .hairline-t { border-top: 1px solid var(--border-hairline); } */
-
     .btn-primary {
       background-color: var(--accent-primary);
       color: #F8F8F6;
@@ -494,32 +491,32 @@
        ======================================================================== -->
   <main id="articles-main">
     <!-- Hero Header -->
-<section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
-  <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
-      <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        <span></span>
-      </a>
-      <span id="breadcrumb-sep">/</span>
-      <span id="breadcrumb-current"></span>
-    </div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
+          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span></span>
+          </a>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current"></span>
+        </div>
 
-    <div class="max-w-3xl text-start rtl:text-right">
-      <span class="section-index mb-3 inline-block" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات و یادداشت‌ها">06 // ARTICLES</span>
-      <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
-      <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
-      <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+        <div class="max-w-3xl text-start rtl:text-right">
+          <span class="section-index mb-3 inline-block" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات و یادداشت‌ها">06 // ARTICLES</span>
+          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
 
-      <div id="articles-metrics" class="hero-metrics-grid grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
-    </div>
-  </div>
-</section>
+          <div id="articles-metrics" class="hero-metrics-grid grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Articles Grid Section -->
     <section id="articles-list-section" class="py-16 sm:py-24 hairline-b">
@@ -541,7 +538,7 @@
     <section class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-         <div class="max-w-2xl text-start rtl:text-right">
+          <div class="max-w-2xl text-start rtl:text-right">
             <span id="cta-kicker" class="font-mono-tech text-xs uppercase tracking-wider block mb-2 text-start rtl:text-right" style="color: var(--accent-secondary);"></span>
             <h2 id="cta-title" class="text-2xl sm:text-3xl font-bold mb-2.5 text-start rtl:text-right"></h2>
             <p id="cta-desc" class="text-sm sm:text-base text-start rtl:text-right" style="color: var(--text-secondary);"></p>
@@ -560,30 +557,6 @@
       </div>
     </section>
   </main>
-
-  <!-- ========================================================================
-       ARTICLE READER MODAL
-       ======================================================================== -->
-  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
-    <div class="elevated-panel w-full max-w-3xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
-      <div class="flex items-start justify-between gap-4 pb-4 mb-6 hairline-b">
-        <div>
-          <div id="modal-article-meta" class="font-mono-tech text-xs mb-2" style="color: var(--accent-secondary);"></div>
-          <h3 id="modal-article-title" class="text-2xl sm:text-3xl font-bold"></h3>
-        </div>
-        <button id="close-article-modal" type="button" class="btn-secondary p-2 shrink-0 cursor-pointer" aria-label="Close Article">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="modal-article-body" class="space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"></div>
-
-      <div id="modal-article-tags" class="flex flex-wrap gap-2 mt-6 pt-5 hairline-t"></div>
-    </div>
-  </div>
 
   <!-- ========================================================================
        FOOTER (Identical to index.html)
@@ -615,6 +588,10 @@
   </button>
 
   <script>
+    /* ==========================================================================
+       SINGLE SOURCE OF TRUTH FOR ALL ARTICLES (Used by articles.html, index.html & article.html)
+       Add new articles manually ONLY inside the `articles` array below.
+       ========================================================================== */
     const ARTICLES_DATA = {
       nav: [
         { id: 'home', num: '01', en: 'Home', fa: 'خانه', href: 'index.html' },
@@ -636,8 +613,8 @@
           heroSubtitle: 'Distributed Systems · Zero-Downtime Migrations · Rust & Unicode · API Security',
           pageSummary: 'Field-tested essays distilling lessons from industrial automation, legacy code migrations, Rust crate engineering, and API contract governance.',
           metrics: [
-            { value: '4 ESSAYS', label: 'Published Architecture Notes' },
-            { value: '6–9 MIN', label: 'Deep Technical Reads' },
+            { value: '8 ESSAYS', label: 'Published Architecture Notes' },
+            { value: '6–14 MIN', label: 'Deep Technical Reads' },
             { value: 'PRODUCTION', label: 'Grounded in Real Systems' },
             { value: 'BILINGUAL', label: 'EN & FA Technical Notes' }
           ],
@@ -646,7 +623,8 @@
             all: 'All Topics',
             architecture: 'Architecture',
             migration: 'Migrations & APIs',
-            rust: 'Rust & Text'
+            rust: 'Rust & Text',
+            database: 'Database & Queues'
           },
           readBtn: 'Read Full Essay',
           ctaKicker: 'SYSTEMS & IMPLEMENTATION',
@@ -663,8 +641,8 @@
           heroSubtitle: 'سیستم‌های توزیع‌شده · مهاجرت بدون وقفه · Rust و یونیکد · امنیت API',
           pageSummary: 'یادداشت‌ها و مقالات تحلیلی برگرفته از تجربه واقعی اتوماسیون صنعتی، مهاجرت سیستم‌های قدیمی، توسعه کتابخانه‌های Rust و استانداردسازی API.',
           metrics: [
-            { value: '۴ مقاله', label: 'یادداشت‌های فنی منتشرشده' },
-            { value: '۶ تا ۹ دقیقه', label: 'مطالعه عمیق و کاربردی' },
+            { value: '۸ مقاله', label: 'یادداشت‌های فنی منتشرشده' },
+            { value: '۶ تا ۱۴ دقیقه', label: 'مطالعه عمیق و کاربردی' },
             { value: 'عملیاتی', label: 'مبتنی بر تجربه پروداکشن' },
             { value: 'دوزبانه', label: 'پشتیبانی کامل فارسی و انگلیسی' }
           ],
@@ -673,7 +651,8 @@
             all: 'همه موضوعات',
             architecture: 'معماری سیستم',
             migration: 'مهاجرت و API',
-            rust: 'Rust و پردازش متن'
+            rust: 'Rust و پردازش متن',
+            database: 'پایگاه داده و صف‌ها'
           },
           readBtn: 'مطالعه متن کامل مقاله',
           ctaKicker: 'پیاده‌سازی عملی',
@@ -687,131 +666,586 @@
         }
       },
 
-      articles: {
-        en: [
-          {
-            id: 'cqrs-industrial-telemetry',
-            topic: 'architecture',
-            date: 'SEP 2025',
-            readTime: '7 MIN READ',
+      /* ========================================================================
+         UNIFIED ARTICLES REPOSITORY (Single Source of Truth)
+         Each article automatically powers:
+         1. articles.html (All Articles & topic filtering)
+         2. index.html (Home page 3-per-row Articles section)
+         3. article.html (Dedicated article page + More Dedicated Articles sidebar)
+         ======================================================================== */
+      articles: [
+        {
+          slug: 'vision-driven-industrial-data-acquisition',
+          topic: 'architecture',
+          featuredOnHome: true,
+          category: { en: 'INDUSTRIAL AI & SYSTEM DESIGN', fa: 'بینایی ماشین و معماری سیستم' },
+          date: { en: 'NOV 2026', fa: 'آذر ۱۴۰۵' },
+          readTime: { en: '14 MIN READ', fa: '۱۴ دقیقه مطالعه' },
+          tags: ['Edge AI', 'System Design', 'Django', 'PostgreSQL'],
+          en: {
+            title: 'System Design for Vision-Driven Industrial Data Acquisition: From Architecture to Database Modelling',
+            subtitle: 'Architecture, Edge AI, database modeling, privacy trade-offs, Human-in-the-Loop, MLOps, and real-world limits of automating a paper & cardboard factory with computer vision.',
+            keyPoints: [
+              'Decouple computer vision inference nodes from transactional Django & PostgreSQL business workflows.',
+              'Use idempotency keys and confidence thresholds to safely route low-confidence detections to Human-in-the-Loop review.',
+              'Model physical factory events (weighbridge, gate arrivals, inventory batches) as immutable audit records.'
+            ],
+            sections: [
+              {
+                id: 'core-problem',
+                heading: '1. Core Operational Problem in Industrial Data Entry',
+                paragraphs: [
+                  'This paper covers the design and implementation of an intelligent system for automating workflows in a paper and cardboard manufacturing plant. Its core idea is replacing manual data entry with a combination of artificial intelligence, computer vision, industrial cameras, edge computing, and an integrated software platform.',
+                  'In many factories, records for truck arrivals and departures, drivers, shipment weights, warehouse inventory, and product movement are still entered manually—creating human error, duplicate entries, reporting delays, and weak coordination across warehouse, accounting, production, and security units.'
+                ],
+                callout: 'The focus is not merely on training an AI model, but on connecting perception outputs to a deterministic software system so daily factory operations run reliably.'
+              },
+              {
+                id: 'system-architecture',
+                heading: '2. Three-Layer Architecture & Edge AI Boundary',
+                paragraphs: [
+                  'The platform separates Frontend (Vue.js dashboards), Backend (Django REST APIs and workflow orchestration), and Database (PostgreSQL operational data). Computer vision runs as an independent service on a dedicated edge server communicating via REST APIs and WebSockets.',
+                  'End-to-end flow: Industrial Cameras & Weighbridge Sensors → Edge AI Service (YOLO, license plate, product detection) → REST API / WebSocket → Django Backend (validation & business rules) → PostgreSQL (structured events & audit history) → Vue.js Operator Dashboard.'
+                ],
+                code: {
+                  filename: 'gate/api_boundary.json',
+                  content: `POST /api/v1/gate/detections
+Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
+{
+  "camera_id": "CAM_GATE_IN_01",
+  "captured_at": "2026-11-26T08:14:22Z",
+  "plate_number": "44A782IR12",
+  "plate_confidence": 0.94,
+  "driver_match_score": 0.91,
+  "requires_human_review": false
+}`
+                }
+              }
+            ]
+          },
+          fa: {
+            title: 'طراحی سیستم برای گردآوری داده‌های صنعتی مبتنی بر بینایی ماشین: از معماری تا مدل‌سازی پایگاه داده',
+            subtitle: 'معماری سه‌لایه، پردازش لبه‌ای (Edge AI)، مدل‌سازی داده، ملاحظات حریم خصوصی، Human-in-the-Loop و ارزیابی یک سامانه اتوماسیون صنعتی.',
+            keyPoints: [
+              'جداسازی سرورهای پردازش تصویر (Edge AI) از هسته تراکنشی Django و PostgreSQL برای حفظ پایداری عملیات.',
+              'استفاده از کلید یکتایی (Idempotency-Key) و آستانه اطمینان مدل برای ارجاع موارد مشکوک به بازبینی انسانی.',
+              'مدل‌سازی رویدادهای فیزیکی کارخانه (تردد کامیون، باسکول و موجودی انبار) به‌صورت تاریخچه ممیزی تغییرناپذیر.'
+            ],
+            sections: [
+              {
+                id: 'core-problem',
+                heading: '۱. مسئله اصلی در ثبت دستی داده‌های صنعتی',
+                paragraphs: [
+                  'این مقاله به طراحی و پیاده‌سازی یک سیستم هوشمند برای اتوماسیون فرایندهای کارخانه تولید کاغذ و مقوا می‌پردازد؛ جایی که ثبت دستی اطلاعات با ترکیبی از هوش مصنوعی، بینایی ماشین، دوربین‌های صنعتی و پردازش لبه‌ای جایگزین می‌شود.',
+                  'ثبت دستی ورود و خروج کامیون‌ها، وزن محموله‌ها و موجودی انبار منجر به خطای انسانی، تأخیر در گزارش‌گیری و ناهماهنگی میان واحدهای انبار، حسابداری، تولید و حراست می‌شود.'
+                ],
+                callout: 'تمرکز اصلی صرفاً ساخت مدل هوش مصنوعی نیست، بلکه اتصال مطمئن خروجی مدل به یک سامانه نرم‌افزاری عملیاتی است.'
+              },
+              {
+                id: 'system-architecture',
+                heading: '۲. معماری سه‌لایه و مرز سرویس پردازش تصویر',
+                paragraphs: [
+                  'سیستم از سه لایه اصلی Frontend (داشبوردهای Vue.js)، Backend (منطق کسب‌وکار و API در Django) و Database (داده‌های عملیاتی در PostgreSQL) تشکیل شده و سرویس هوش مصنوعی روی سرور مجزا از طریق API و WebSocket با هسته ارتباط دارد.'
+                ],
+                code: {
+                  filename: 'gate/api_boundary.json',
+                  content: `POST /api/v1/gate/detections
+Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
+{
+  "camera_id": "CAM_GATE_IN_01",
+  "captured_at": "2026-11-26T08:14:22Z",
+  "plate_number": "44A782IR12",
+  "plate_confidence": 0.94,
+  "driver_match_score": 0.91,
+  "requires_human_review": false
+}`
+                }
+              }
+            ]
+          }
+        },
+        {
+          slug: 'cqrs-industrial-telemetry',
+          topic: 'architecture',
+          featuredOnHome: true,
+          category: { en: 'ARCHITECTURE', fa: 'معماری سیستم' },
+          date: { en: 'SEP 2025', fa: 'شهریور ۱۴۰۴' },
+          readTime: { en: '7 MIN READ', fa: '۷ دقیقه مطالعه' },
+          tags: ['CQRS', 'Async Workers', 'Telemetry'],
+          en: {
             title: 'Applying CQRS & Async Pipelines to Industrial Telemetry',
-            summary: 'Why separating high-throughput sensor ingestion and computer vision events from operator read models prevents lock contention under factory load.',
-            tags: ['CQRS', 'Async Workers', 'Telemetry'],
-            body: [
-              'In high-frequency industrial environments, write workloads generated by cameras, sensors, and inspection pipelines have fundamentally different latency and consistency characteristics than human operator dashboards.',
-              'By separating command ingestion paths from query projections, we isolate bursty telemetry writes behind asynchronous queues and idempotent handlers while keeping operator queries fast and predictable.',
-              'Pairing structured domain boundaries with audit-grade logging ensures that every state transition remains traceable during operational reviews without degrading real-time throughput.'
+            subtitle: 'Why separating high-throughput sensor ingestion and computer vision events from operator read models prevents lock contention under factory load.',
+            keyPoints: [
+              'Isolate bursty sensor and camera ingestion paths from operator read dashboards.',
+              'Process telemetry commands through idempotent asynchronous workers.',
+              'Maintain audit-grade state transition logs without degrading write throughput.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '1. Separating Write Ingestion from Operator Read Models',
+                paragraphs: [
+                  'In high-frequency industrial environments, write workloads generated by cameras, sensors, and inspection pipelines have fundamentally different latency and consistency characteristics than human operator dashboards.',
+                  'By separating command ingestion paths from query projections, we isolate bursty telemetry writes behind asynchronous queues and idempotent handlers while keeping operator queries fast and predictable.',
+                  'Pairing structured domain boundaries with audit-grade logging ensures that every state transition remains traceable during operational reviews without degrading real-time throughput.'
+                ]
+              }
             ]
           },
-          {
-            id: 'zero-downtime-laravel-to-drf',
-            topic: 'migration',
-            date: 'APR 2025',
-            readTime: '8 MIN READ',
-            title: 'Zero-Downtime Migration from Legacy Laravel to Django REST',
-            summary: 'Practical patterns for strangler-fig cutovers, multilingual parity, query profiling, and OWASP hardening without interrupting active users.',
-            tags: ['Migration', 'DRF', 'OWASP'],
-            body: [
-              'Rewriting a live business platform in a single cutover introduces unnecessary operational risk. An incremental migration strategy lets teams validate behavior, latency, and security controls progressively.',
-              'Before optimizing queries or adding caching layers, baseline profiling exposed redundant joins and unindexed lookups across multilingual endpoints.',
-              'Enforcing strict input validation, authentication boundaries, and structured error contracts early prevented regressions during traffic shifts.'
-            ]
-          },
-          {
-            id: 'rust-unicode-persian-normalization',
-            topic: 'rust',
-            date: 'AUG 2025',
-            readTime: '6 MIN READ',
-            title: 'Designing Deterministic Persian Text Normalization in Rust',
-            summary: 'Handling Arabic vs. Persian character variants, ZWNJ (Half-Space), diacritics, and digit normalization with zero-copy mindset and clear APIs.',
-            tags: ['Rust', 'Unicode', 'persian-normalizer'],
-            body: [
-              'Inconsistent character encodings—such as Arabic Kaf and Yeh variants, mixed Persian/Arabic digits, and inconsistent half-space (ZWNJ) usage—silently break search indexing, deduplication, and NLP pipelines.',
-              'Implementing normalization in Rust provides predictable performance, explicit error and configuration handling, and composable transformation stages.',
-              'Clear, well-tested transformation rules make text preprocessing deterministic across batch jobs and high-throughput services.'
-            ]
-          },
-          {
-            id: 'openapi-first-api-governance',
-            topic: 'migration',
-            date: 'JUN 2026',
-            readTime: '6 MIN READ',
-            title: 'Contract-First API Design with OpenAPI for Multi-Team Systems',
-            summary: 'Using OpenAPI specifications as a single source of truth to align backend security, schema validation, and frontend/partner integrations.',
-            tags: ['OpenAPI', 'API Security', 'Architecture'],
-            body: [
-              'When API contracts live only in informal notes or scattered implementations, integration drift and subtle security gaps quickly appear across teams.',
-              'Treating OpenAPI (Swagger) specifications as an explicit contract clarifies request/response shapes, authentication schemes, and error semantics before implementation spreads.',
-              'Combined with normalized data models and consistent access controls, contract-first design reduces ambiguity in both internal builds and external technical negotiations.'
-            ]
-          }
-        ],
-        fa: [
-          {
-            id: 'cqrs-industrial-telemetry',
-            topic: 'architecture',
-            date: 'شهریور ۱۴۰۴',
-            readTime: 'مدت مطالعه: ۷ دقیقه',
+          fa: {
             title: 'پیاده‌سازی CQRS و صف‌های غیرهمزمان در سامانه‌های تله‌متری صنعتی',
-            summary: 'چرا جداسازی مسیر ثبت داده‌های پرحجم سنسورها و بینایی ماشین از مدل خوانش اپراتورها، از قفل شدن دیتابیس در خط تولید جلوگیری می‌کند؟',
-            tags: ['CQRS', 'Async Workers', 'Telemetry'],
-            body: [
-              'در سامانه‌های صنعتی، بار کاری ناشی از دوربین‌ها، سنسورها و پردازش‌های تصویر از نظر تاخیر و الگوی دسترسی کاملاً متفاوت از کوئری‌های نمایش وضعیت برای اپراتورهاست.',
-              'جداسازی مسیر دستورات (Commands) و ثبت رویدادها از مسیر خوانش (Queries) باعث می‌شود جهش‌های لحظه‌ای داده بدون ایجاد گلوگاه روی گزارش‌ها و داشبوردها پردازش شوند.',
-              'استفاده از لاگینگ ساختاریافته و قابل ممیزی در کنار مرزهای شفاف دامنه، امکان ردیابی دقیق رویدادها را بدون افت کارایی لحظه‌ای فراهم می‌کند.'
-            ]
-          },
-          {
-            id: 'zero-downtime-laravel-to-drf',
-            topic: 'migration',
-            date: 'فروردین ۱۴۰۴',
-            readTime: 'مدت مطالعه: ۸ دقیقه',
-            title: 'مهاجرت بدون وقفه از Laravel قدیمی به Django REST Framework',
-            summary: 'الگوهای عملی برای انتقال مرحله‌به‌مرحله، حفظ هم‌ترازی داده‌های چندزبانه، بهینه‌سازی کوئری‌ها و اعمال کنترل‌های امنیتی OWASP.',
-            tags: ['Migration', 'DRF', 'OWASP'],
-            body: [
-              'بازنویسی ناگهانی یک سامانه فعال در یک مرحله، ریسک عملیاتی بالایی به همراه دارد؛ مهاجرت تدریجی امکان سنجش عملکرد و امنیت را در هر گام فراهم می‌کند.',
-              'پیش از اعمال کشینگ چندلایه، پروفایل کردن کوئری‌ها جوین‌های تکراری و نبود ایندکس در اندپوینت‌های چندزبانه را مشخص کرد.',
-              'رعایت اصول OWASP و یکپارچه‌سازی اعتبارسنجی ورودی‌ها باعث شد انتقال ترافیک بدون اختلال در تجربه کاربران انجام شود.'
-            ]
-          },
-          {
-            id: 'rust-unicode-persian-normalization',
-            topic: 'rust',
-            date: 'مرداد ۱۴۰۴',
-            readTime: 'مدت مطالعه: ۶ دقیقه',
-            title: 'طراحی نرمال‌سازی قطعی متن فارسی با Rust و کنترل نیم‌فاصله',
-            summary: 'مدیریت یکسان‌سازی حروف عربی و فارسی، نیم‌فاصله (ZWNJ)، اعراب و ارقام با رویکردی دقیق، قابل تست و پرسرعت.',
-            tags: ['Rust', 'Unicode', 'persian-normalizer'],
-            body: [
-              'ناهمگونی کاراکترها مانند تفاوت «ک/ي» عربی و فارسی، ترکیب ارقام و استفاده ناهماهنگ از نیم‌فاصله، دقت جست‌وجو و یکسان‌سازی داده‌ها را کاهش می‌دهد.',
-              'استفاده از Rust برای پیاده‌سازی قوانین نرمال‌سازی، عملکرد پایدار و کنترل صریح بر گزینه‌های پردازش متن را در اختیار می‌گذارد.',
-              'تعریف قوانین شفاف و قابل ترکیب کمک می‌کند خروجی پردازش متن در سرویس‌های مختلف کاملاً یکنواخت و قابل پیش‌بینی باشد.'
-            ]
-          },
-          {
-            id: 'openapi-first-api-governance',
-            topic: 'migration',
-            date: 'خرداد ۱۴۰۵',
-            readTime: 'مدت مطالعه: ۶ دقیقه',
-            title: 'حاکمیت بر API با رویکرد قراردادمحور و OpenAPI در تیم‌های چندگانه',
-            summary: 'استفاده از مستندات OpenAPI به عنوان مرجع واحد برای هم‌راستاسازی امنیت، ساختار داده و هماهنگی تیم‌ها و شرکای فنی.',
-            tags: ['OpenAPI', 'API Security', 'Architecture'],
-            body: [
-              'وقتی ساختار API تنها در کد یا یادداشت‌های پراکنده وجود داشته باشد، ناهماهنگی بین سرویس‌ها و ریسک‌های امنیتی سریع‌تر بروز می‌کند.',
-              'تعریف دقیق قراردادها با OpenAPI پیش از توسعه نهایی، شفافیت در ورودی‌ها، خروجی‌ها، احراز هویت و خطاها را تضمین می‌کند.',
-              'ترکیب این رویکرد با مدل داده نرمال‌شده، همکاری بین تیم‌های فنی و مذاکرات تخصصی را بسیار ساختاریافته‌تر می‌کند.'
+            subtitle: 'چرا جداسازی مسیر ثبت داده‌های پرحجم سنسورها و بینایی ماشین از مدل خوانش اپراتورها، از قفل شدن دیتابیس در خط تولید جلوگیری می‌کند؟',
+            keyPoints: [
+              'جداسازی مسیر ورود داده‌های لحظه‌ای سنسورها از داشبوردهای گزارش‌گیری اپراتورها.',
+              'پردازش دستورات تله‌متری از طریق صف‌های غیرهمزمان و پردازشگرهای Idempotent.',
+              'نگهداری لاگ‌های ساختاریافته و قابل ممیزی بدون افت سرعت ثبت داده‌ها.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '۱. جداسازی مسیر ثبت داده از مدل خوانش اپراتورها',
+                paragraphs: [
+                  'در سامانه‌های صنعتی، بار کاری ناشی از دوربین‌ها، سنسورها و پردازش‌های تصویر از نظر تاخیر و الگوی دسترسی کاملاً متفاوت از کوئری‌های نمایش وضعیت برای اپراتورهاست.',
+                  'جداسازی مسیر دستورات (Commands) و ثبت رویدادها از مسیر خوانش (Queries) باعث می‌شود جهش‌های لحظه‌ای داده بدون ایجاد گلوگاه روی گزارش‌ها و داشبوردها پردازش شوند.',
+                  'استفاده از لاگینگ ساختاریافته و قابل ممیزی در کنار مرزهای شفاف دامنه، امکان ردیابی دقیق رویدادها را بدون افت کارایی لحظه‌ای فراهم می‌کند.'
+                ]
+              }
             ]
           }
-        ]
-      }
+        },
+        {
+          slug: 'zero-downtime-laravel-to-drf',
+          topic: 'migration',
+          featuredOnHome: true,
+          category: { en: 'MIGRATIONS & APIS', fa: 'مهاجرت و API' },
+          date: { en: 'APR 2025', fa: 'فروردین ۱۴۰۴' },
+          readTime: { en: '8 MIN READ', fa: '۸ دقیقه مطالعه' },
+          tags: ['Migration', 'DRF', 'OWASP'],
+          en: {
+            title: 'Zero-Downtime Migration from Legacy Laravel to Django REST',
+            subtitle: 'Practical patterns for strangler-fig cutovers, multilingual parity, query profiling, and OWASP hardening without interrupting active users.',
+            keyPoints: [
+              'Adopt an incremental strangler-fig migration strategy instead of risky big-bang rewrites.',
+              'Profile SQL queries and eliminate N+1 joins across multilingual endpoints before caching.',
+              'Enforce OWASP input validation and consistent error contracts during traffic cutover.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '1. Incremental Cutover & Query Profiling Strategy',
+                paragraphs: [
+                  'Rewriting a live business platform in a single cutover introduces unnecessary operational risk. An incremental migration strategy lets teams validate behavior, latency, and security controls progressively.',
+                  'Before optimizing queries or adding caching layers, baseline profiling exposed redundant joins and unindexed lookups across multilingual endpoints.',
+                  'Enforcing strict input validation, authentication boundaries, and structured error contracts early prevented regressions during traffic shifts.'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'مهاجرت بدون وقفه از Laravel قدیمی به Django REST Framework',
+            subtitle: 'الگوهای عملی برای انتقال مرحله‌به‌مرحله، حفظ هم‌ترازی داده‌های چندزبانه، بهینه‌سازی کوئری‌ها و اعمال کنترل‌های امنیتی OWASP.',
+            keyPoints: [
+              'اجرای مهاجرت تدریجی (Strangler-Fig) به‌جای بازنویسی ناگهانی و پرریسک کل سامانه.',
+              'پروفایل کردن کوئری‌ها و رفع جوین‌های تکراری در اندپوینت‌های چندزبانه پیش از اعمال کش.',
+              'اعمال اعتبارسنجی سخت‌گیرانه OWASP و قراردادهای خطای یکسان در طول انتقال ترافیک.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '۱. راهبرد انتقال تدریجی و پروفایلینگ کوئری‌ها',
+                paragraphs: [
+                  'بازنویسی ناگهانی یک سامانه فعال در یک مرحله، ریسک عملیاتی بالایی به همراه دارد؛ مهاجرت تدریجی امکان سنجش عملکرد و امنیت را در هر گام فراهم می‌کند.',
+                  'پیش از اعمال کشینگ چندلایه، پروفایل کردن کوئری‌ها جوین‌های تکراری و نبود ایندکس در اندپوینت‌های چندزبانه را مشخص کرد.',
+                  'رعایت اصول OWASP و یکپارچه‌سازی اعتبارسنجی ورودی‌ها باعث شد انتقال ترافیک بدون اختلال در تجربه کاربران انجام شود.'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'rust-unicode-persian-normalization',
+          topic: 'rust',
+          featuredOnHome: false,
+          category: { en: 'RUST & TEXT', fa: 'Rust و پردازش متن' },
+          date: { en: 'AUG 2025', fa: 'مرداد ۱۴۰۴' },
+          readTime: { en: '6 MIN READ', fa: '۶ دقیقه مطالعه' },
+          tags: ['Rust', 'Unicode', 'persian-normalizer'],
+          en: {
+            title: 'Designing Deterministic Persian Text Normalization in Rust',
+            subtitle: 'Handling Arabic vs. Persian character variants, ZWNJ (Half-Space), diacritics, and digit normalization with zero-copy mindset and clear APIs.',
+            keyPoints: [
+              'Unify Arabic and Persian Kaf/Yeh variants, digits, and ZWNJ rules deterministically.',
+              'Leverage Rust fast-path inspection to avoid unnecessary allocations on clean inputs.',
+              'Provide explicit configuration builders for search indexing vs. strict form validation.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '1. Deterministic Unicode Canonicalization in Rust',
+                paragraphs: [
+                  'Inconsistent character encodings—such as Arabic Kaf and Yeh variants, mixed Persian/Arabic digits, and inconsistent half-space (ZWNJ) usage—silently break search indexing, deduplication, and NLP pipelines.',
+                  'Implementing normalization in Rust provides predictable performance, explicit error and configuration handling, and composable transformation stages.',
+                  'Clear, well-tested transformation rules make text preprocessing deterministic across batch jobs and high-throughput services.'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'طراحی نرمال‌سازی قطعی متن فارسی با Rust و کنترل نیم‌فاصله',
+            subtitle: 'مدیریت یکسان‌سازی حروف عربی و فارسی، نیم‌فاصله (ZWNJ)، اعراب و ارقام با رویکردی دقیق، قابل تست و پرسرعت.',
+            keyPoints: [
+              'یکسان‌سازی قطعی حروف «ک/ي» عربی و فارسی، ارقام و قوانین نیم‌فاصله (ZWNJ).',
+              'استفاده از مسیر بررسی سریع در Rust برای جلوگیری از تخصیص حافظه اضافی روی متن‌های تمیز.',
+              'ارائه تنظیمات صریح برای تفکیک نیازهای موتور جستجو از اعتبارسنجی فرم‌ها.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '۱. یکسان‌سازی قطعی یونیکد در Rust',
+                paragraphs: [
+                  'ناهمگونی کاراکترها مانند تفاوت «ک/ي» عربی و فارسی، ترکیب ارقام و استفاده ناهماهنگ از نیم‌فاصله، دقت جست‌وجو و یکسان‌سازی داده‌ها را کاهش می‌دهد.',
+                  'استفاده از Rust برای پیاده‌سازی قوانین نرمال‌سازی، عملکرد پایدار و کنترل صریح بر گزینه‌های پردازش متن را در اختیار می‌گذارد.',
+                  'تعریف قوانین شفاف و قابل ترکیب کمک می‌کند خروجی پردازش متن در سرویس‌های مختلف کاملاً یکنواخت و قابل پیش‌بینی باشد.'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'openapi-first-api-governance',
+          topic: 'migration',
+          featuredOnHome: false,
+          category: { en: 'MIGRATIONS & APIS', fa: 'مهاجرت و API' },
+          date: { en: 'JUN 2026', fa: 'خرداد ۱۴۰۵' },
+          readTime: { en: '6 MIN READ', fa: '۶ دقیقه مطالعه' },
+          tags: ['OpenAPI', 'API Security', 'Architecture'],
+          en: {
+            title: 'Contract-First API Design with OpenAPI for Multi-Team Systems',
+            subtitle: 'Using OpenAPI specifications as a single source of truth to align backend security, schema validation, and frontend/partner integrations.',
+            keyPoints: [
+              'Treat OpenAPI 3.1 specifications as the authoritative contract before writing handlers.',
+              'Standardize error envelopes, authentication scopes, and schema validation rules.',
+              'Eliminate integration drift across frontend teams and external B2B partners.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '1. OpenAPI as a Single Source of Truth',
+                paragraphs: [
+                  'When API contracts live only in informal notes or scattered implementations, integration drift and subtle security gaps quickly appear across teams.',
+                  'Treating OpenAPI (Swagger) specifications as an explicit contract clarifies request/response shapes, authentication schemes, and error semantics before implementation spreads.',
+                  'Combined with normalized data models and consistent access controls, contract-first design reduces ambiguity in both internal builds and external technical negotiations.'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'حاکمیت بر API با رویکرد قراردادمحور و OpenAPI در تیم‌های چندگانه',
+            subtitle: 'استفاده از مستندات OpenAPI به عنوان مرجع واحد برای هم‌راستاسازی امنیت، ساختار داده و هماهنگی تیم‌ها و شرکای فنی.',
+            keyPoints: [
+              'قرار دادن مشخصات OpenAPI به عنوان مرجع رسمی قرارداد پیش از پیاده‌سازی سرویس‌ها.',
+              'استانداردسازی ساختار خطاها، سطوح دسترسی و قوانین اعتبارسنجی اسکیما.',
+              'حذف ناهماهنگی میان تیم‌های فرانت‌اند، بک‌اند و شرکای تجاری خارجی.'
+            ],
+            sections: [
+              {
+                id: 'overview',
+                heading: '۱. OpenAPI به عنوان منبع واحد حقیقت',
+                paragraphs: [
+                  'وقتی ساختار API تنها در کد یا یادداشت‌های پراکنده وجود داشته باشد، ناهماهنگی بین سرویس‌ها و ریسک‌های امنیتی سریع‌تر بروز می‌کند.',
+                  'تعریف دقیق قراردادها با OpenAPI پیش از توسعه نهایی، شفافیت در ورودی‌ها، خروجی‌ها، احراز هویت و خطاها را تضمین می‌کند.',
+                  'ترکیب این رویکرد با مدل داده نرمال‌شده، همکاری بین تیم‌های فنی و مذاکرات تخصصی را بسیار ساختاریافته‌تر می‌کند.'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'domain-driven-django-boundaries',
+          topic: 'architecture',
+          featuredOnHome: false,
+          category: { en: 'ARCHITECTURE & DDD', fa: 'معماری و DDD' },
+          date: { en: 'OCT 2026', fa: 'مهر ۱۴۰۵' },
+          readTime: { en: '9 MIN READ', fa: '۹ دقیقه مطالعه' },
+          tags: ['Django', 'DDD', 'Clean Architecture', 'Python'],
+          en: {
+            title: 'Decoupling Business Rules from Django ORM: Practical Domain Boundaries',
+            subtitle: 'How to structure service layers, domain entities, and transactional boundaries in medium-to-large Django codebases without over-engineering.',
+            keyPoints: [
+              'Keep Django models focused on persistence and schema mapping rather than complex state transitions.',
+              'Introduce explicit domain services and atomic transaction boundaries for multi-step workflows.',
+              'Write pure Python unit tests for core business invariants that run in milliseconds.'
+            ],
+            sections: [
+              {
+                id: 'fat-models-problem',
+                heading: '1. Why "Fat Models" Break Down at Scale',
+                paragraphs: [
+                  'In early-stage Django applications, placing validation and workflow logic inside Model methods feels productive. However, as business workflows span multiple aggregates, payment gateways, and asynchronous events, coupling business rules directly to ORM persistence creates tight dependencies and slow test suites.',
+                  'When every state transition requires saving database rows and firing signals implicitly, tracing side effects becomes difficult for engineers onboarding onto the codebase.'
+                ],
+                callout: 'Rule of thumb: A database schema should reflect how data is stored, whereas your domain layer should express how business decisions are made.'
+              },
+              {
+                id: 'service-layer-pattern',
+                heading: '2. Designing Explicit Application Services',
+                paragraphs: [
+                  'By introducing a dedicated services module per bounded context, all state-mutating operations become explicit, typed functions wrapped in clear transaction boundaries.'
+                ],
+                code: {
+                  filename: 'orders/services.py',
+                  content: `from dataclasses import dataclass
+from django.db import transaction
+from .models import Order, OutboxEvent
+
+@dataclass(frozen=True)
+class ApproveOrderCommand:
+    order_id: int
+    reviewer_id: int
+
+@transaction.atomic
+def approve_order(cmd: ApproveOrderCommand) -> Order:
+    order = Order.objects.select_for_update().get(id=cmd.order_id)
+    order.transition_to_approved(reviewer_id=cmd.reviewer_id)
+    order.save(update_fields=["status", "approved_by", "updated_at"])
+
+    OutboxEvent.objects.create(
+        topic="orders.approved",
+        payload={"order_id": order.id, "reviewer_id": cmd.reviewer_id},
+    )
+    return order`
+                }
+              },
+              {
+                id: 'testing-benefits',
+                heading: '3. Fast, Deterministic Testing Without Database Overhead',
+                paragraphs: [
+                  'Separating invariant checks from ORM persistence allows teams to validate edge cases directly on domain objects while reserving integration tests for repository queries and transaction locking.'
+                ]
+              }
+            ]
+          },
+          fa: {
+            title: 'جداسازی منطق کسب‌وکار از Django ORM: مرزهای عملی دامنه در پروژه‌های واقعی',
+            subtitle: 'چگونه لایه سرویس، موجودیت‌های دامنه و مرزهای تراکنش را در پروژه‌های بزرگ جنگو بدون پیچیدگی اضافی طراحی کنیم.',
+            keyPoints: [
+              'مدل‌های جنگو را بر نگاشت دیتابیس متمرکز نگه دارید و منطق‌های چندمرحله‌ای را به لایه سرویس منتقل کنید.',
+              'برای جلوگیری از ناهماهنگی داده، از تراکنش‌های اتمیک و الگوی Transactional Outbox استفاده نمایید.',
+              'تست‌های واحد سریع و ایزوله برای قواعد اصلی کسب‌وکار بدون وابستگی به دیتابیس بنویسید.'
+            ],
+            sections: [
+              {
+                id: 'fat-models-problem',
+                heading: '۱. چرا الگوی Fat Models در مقیاس بالا دچار مشکل می‌شود؟',
+                paragraphs: [
+                  'در شروع توسعه یک پروژه جنگو، قرار دادن منطق اعتبارسنجی و تغییر وضعیت درون متدهای Model بسیار سریع است. اما با رشد سیستم و درگیر شدن چند موجودیت، درگاه‌های پرداخت و صف‌های پیام، گره خوردن منطق کسب‌وکار با ORM باعث کندی تست‌ها و پیچیدگی شدید وابستگی‌ها می‌شود.',
+                  'وقتی هر تغییر وضعیت با سیگنال‌های ضمنی همراه باشد، ردیابی اثرات جانبی برای اعضای تیم بسیار دشوار خواهد شد.'
+                ],
+                callout: 'قاعده کلیدی: ساختار دیتابیس نشان‌دهنده نحوه ذخیره‌سازی داده است، اما لایه دامنه باید بیانگر قوانین تصمیم‌گیری کسب‌وکار باشد.'
+              },
+              {
+                id: 'service-layer-pattern',
+                heading: '۲. طراحی لایه سرویس شفاف و تایپ‌شده',
+                paragraphs: [
+                  'با تعریف ماژول‌های سرویس مشخص برای هر دامنه، تمامی عملیات تغییر وضعیت در قالب توابع صریح و تحت مدیریت تراکنش اجرا می‌شوند.'
+                ],
+                code: {
+                  filename: 'orders/services.py',
+                  content: `from dataclasses import dataclass
+from django.db import transaction
+from .models import Order, OutboxEvent
+
+@dataclass(frozen=True)
+class ApproveOrderCommand:
+    order_id: int
+    reviewer_id: int
+
+@transaction.atomic
+def approve_order(cmd: ApproveOrderCommand) -> Order:
+    order = Order.objects.select_for_update().get(id=cmd.order_id)
+    order.transition_to_approved(reviewer_id=cmd.reviewer_id)
+    order.save(update_fields=["status", "approved_by", "updated_at"])
+
+    OutboxEvent.objects.create(
+        topic="orders.approved",
+        payload={"order_id": order.id, "reviewer_id": cmd.reviewer_id},
+    )
+    return order`
+                }
+              },
+              {
+                id: 'testing-benefits',
+                heading: '۳. تست‌پذیری سریع و قطعی بدون سربار دیتابیس',
+                paragraphs: [
+                  'جدا کردن قوانین دامنه از لایه ذخیره‌سازی به تیم اجازه می‌دهد حالت‌های مرزی را در چند میلی‌ثانیه تست کند و تست‌های یکپارچه را صرفاً برای کوئری‌ها و قفل‌های تراکنش نگه دارد.'
+                ]
+              }
+            ]
+          }
+        },
+        {
+          slug: 'idempotent-celery-pipelines',
+          topic: 'database',
+          featuredOnHome: false,
+          category: { en: 'DISTRIBUTED SYSTEMS', fa: 'سیستم‌های توزیع‌شده' },
+          date: { en: 'AUG 2026', fa: 'شهریور ۱۴۰۵' },
+          readTime: { en: '7 MIN READ', fa: '۷ دقیقه مطالعه' },
+          tags: ['Celery', 'Redis', 'PostgreSQL', 'Idempotency'],
+          en: {
+            title: 'Designing Idempotent Celery & Redis Workers Under At-Least-Once Delivery',
+            subtitle: 'Preventing duplicate charges, race conditions, and silent message loss when background tasks retry under network turbulence.',
+            keyPoints: [
+              'Always assume workers will execute the same task payload more than once.',
+              'Use database unique constraints and idempotency keys instead of relying solely on cache locks.',
+              'Combine exponential backoff with jitter and dead-letter monitoring.'
+            ],
+            sections: [
+              {
+                id: 'at-least-once',
+                heading: '1. Understanding At-Least-Once Execution Reality',
+                paragraphs: [
+                  'In distributed task queues, worker restarts, visibility timeouts, and broker failovers inevitably cause tasks to be redelivered. If a worker charges a wallet or sends a webhook without checking prior execution state, duplicates will occur in production.'
+                ],
+                callout: 'Idempotency is not an optional optimization—it is a baseline correctness requirement for any asynchronous worker.'
+              },
+              {
+                id: 'idempotency-key-impl',
+                heading: '2. Atomic Idempotency Guard in PostgreSQL',
+                paragraphs: [
+                  'Storing an execution ledger with a unique constraint on the idempotency key guarantees atomic protection even when two workers pick up duplicate messages simultaneously.'
+                ],
+                code: {
+                  filename: 'billing/tasks.py',
+                  content: `from celery import shared_task
+from django.db import IntegrityError, transaction
+from .models import TaskExecutionLedger
+
+@shared_task(bind=True, autoretry_for=(ConnectionError,), retry_backoff=True)
+def settle_invoice_task(self, invoice_id: int, idempotency_key: str):
+    try:
+        with transaction.atomic():
+            TaskExecutionLedger.objects.create(key=idempotency_key)
+            process_settlement(invoice_id)
+    except IntegrityError:
+        # Already processed safely by a previous execution
+        return {"status": "duplicate_skipped", "key": idempotency_key}`
+                }
+              }
+            ]
+          },
+          fa: {
+            title: 'طراحی Workerهای Idempotent در Celery و Redis برای پردازش‌های غیرهمزمان',
+            subtitle: 'جلوگیری از تراکنش‌های تکراری و Race Condition هنگام تلاش مجدد تسک‌ها در شرایط ناپایداری شبکه.',
+            keyPoints: [
+              'همیشه فرض کنید یک تسک در صف پیام ممکن است بیش از یک بار اجرا شود.',
+              'به‌جای تکیه صرف به قفل‌های موقت کش، از محدودیت Unique در دیتابیس برای کلید Idempotency استفاده کنید.',
+              'از الگوریتم Exponential Backoff همراه با Jitter برای جلوگیری از هجوم همزمان درخواست‌ها بهره ببرید.'
+            ],
+            sections: [
+              {
+                id: 'at-least-once',
+                heading: '۱. واقعیت تحویل حداقل یک‌باره (At-Least-Once Delivery)',
+                paragraphs: [
+                  'در صف‌های پیام توزیع‌شده، ری‌استارت شدن Worker یا اتمام زمان Visibility Timeout باعث ارسال مجدد پیام می‌شود. اگر تسک شما بدون بررسی سابقه اجرا اقدام به کسر موجودی یا ارسال وب‌هوک کند، خطای تکراری رخ خواهد داد.'
+                ],
+                callout: 'ویژگی Idempotency یک بهینه‌سازی اختیاری نیست؛ بلکه شرط اصلی صحت عملکرد در سیستم‌های صف است.'
+              },
+              {
+                id: 'idempotency-key-impl',
+                heading: '۲. پیاده‌سازی گارد اتمیک در PostgreSQL',
+                paragraphs: [
+                  'ثبت کلید یکتای اجرا درون یک تراکنش دیتابیس تضمین می‌کند که حتی در صورت اجرای همزمان دو Worker، عملیات اصلی تنها یک بار انجام شود.'
+                ],
+                code: {
+                  filename: 'billing/tasks.py',
+                  content: `from celery import shared_task
+from django.db import IntegrityError, transaction
+from .models import TaskExecutionLedger
+
+@shared_task(bind=True, autoretry_for=(ConnectionError,), retry_backoff=True)
+def settle_invoice_task(self, invoice_id: int, idempotency_key: str):
+    try:
+        with transaction.atomic():
+            TaskExecutionLedger.objects.create(key=idempotency_key)
+            process_settlement(invoice_id)
+    except IntegrityError:
+        # Already processed safely by a previous execution
+        return {"status": "duplicate_skipped", "key": idempotency_key}`
+                }
+              }
+            ]
+          }
+        },
+        {
+          slug: 'postgresql-indexing-query-tuning',
+          topic: 'database',
+          featuredOnHome: false,
+          category: { en: 'DATABASE ENGINEERING', fa: 'مهندسی پایگاه داده' },
+          date: { en: 'JUN 2026', fa: 'خرداد ۱۴۰۵' },
+          readTime: { en: '11 MIN READ', fa: '۱۱ دقیقه مطالعه' },
+          tags: ['PostgreSQL', 'Indexing', 'EXPLAIN ANALYZE', 'Performance'],
+          en: {
+            title: 'PostgreSQL Composite Indexes & Query Plans Under High Write Concurrency',
+            subtitle: 'Reading EXPLAIN (ANALYZE, BUFFERS) output, column ordering in B-Tree indexes, and avoiding index bloat on hot tables.',
+            keyPoints: [
+              'Order composite index columns from equality predicates to range filters and sort keys.',
+              'Inspect shared buffer hits vs. disk reads using EXPLAIN (ANALYZE, BUFFERS).',
+              'Use partial indexes to shrink index footprint on active status subsets.'
+            ],
+            sections: [
+              {
+                id: 'composite-order',
+                heading: '1. Equality First, Range Second: B-Tree Column Ordering',
+                paragraphs: [
+                  'A composite B-Tree index on (tenant_id, status, created_at DESC) serves multi-tenant dashboard queries in a single index scan without an external sort step.'
+                ],
+                code: {
+                  filename: 'migrations/0042_optimize_events_idx.sql',
+                  content: `CREATE INDEX CONCURRENTLY idx_events_tenant_active_created
+ON audit_events (tenant_id, created_at DESC)
+WHERE archived_at IS NULL;`
+                }
+              }
+            ]
+          },
+          fa: {
+            title: 'بهینه‌سازی ایندکس‌های ترکیبی و پلن کوئری در PostgreSQL تحت بار بالا',
+            subtitle: 'تحلیل خروجی EXPLAIN (ANALYZE, BUFFERS)، ترتیب ستون‌ها در ایندکس B-Tree و استفاده از Partial Index.',
+            keyPoints: [
+              'ستون‌های ایندکس ترکیبی را ابتدا بر اساس شرط تساوی (=) و سپس بازه (Range) و مرتب‌سازی بچینید.',
+              'برای کاهش حجم ایندکس روی جداول بزرگ، از Partial Index برای رکوردهای فعال استفاده کنید.',
+              'ایجاد ایندکس در محیط پروداکشن را همیشه با گزینه CONCURRENTLY انجام دهید.'
+            ],
+            sections: [
+              {
+                id: 'composite-order',
+                heading: '۱. ترتیب ستون‌ها در ایندکس ترکیبی B-Tree',
+                paragraphs: [
+                  'تعریف یک ایندکس ترکیبی و جزئی روی داده‌های فعال باعث می‌شود کوئری‌های داشبورد بدون نیاز به Sort اضافی و با کمترین مصرف حافظه اجرا شوند.'
+                ],
+                code: {
+                  filename: 'migrations/0042_optimize_events_idx.sql',
+                  content: `CREATE INDEX CONCURRENTLY idx_events_tenant_active_created
+ON audit_events (tenant_id, created_at DESC)
+WHERE archived_at IS NULL;`
+                }
+              }
+            ]
+          }
+        }
+      ]
     };
+
+    // Expose globally and cache to localStorage so index.html & article.html read directly from this exact source
+    window.PARSA_ARTICLES_REPOSITORY = ARTICLES_DATA.articles;
+    try {
+      localStorage.setItem('parsa_articles_repository_v1', JSON.stringify(ARTICLES_DATA.articles));
+    } catch (e) {}
 
     const state = {
       lang: document.documentElement.getAttribute('lang') || 'en',
       theme: document.documentElement.getAttribute('data-theme') || 'light',
-      activeTopic: 'all',
-      activeArticleId: null
+      activeTopic: 'all'
     };
 
     function escapeHTML(str) {
@@ -856,16 +1290,12 @@
       document.getElementById('lang-label').textContent = lang === 'en' ? 'FA' : 'EN';
       syncSectionTypewritersLanguage();
       renderAll();
-      if (state.activeArticleId) {
-        openArticleModal(state.activeArticleId);
-      }
     }
 
     function renderNavigation() {
       const desktopNav = document.getElementById('desktop-nav');
       const mobileNavLinks = document.getElementById('mobile-nav-links');
       const isEn = state.lang === 'en';
-
 
       const navbarBrandEl = document.getElementById('navbar-brand-name');
       if (navbarBrandEl) {
@@ -899,7 +1329,18 @@
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('page-summary').textContent = localizeDigits(t.pageSummary);
 
-      document.getElementById('articles-metrics').innerHTML = t.metrics.map(m => {
+      // Keep the essay count metric dynamically synchronized with ARTICLES_DATA.articles
+      const dynamicMetrics = t.metrics.map((m, idx) => {
+        if (idx !== 0) return m;
+        return {
+          ...m,
+          value: isEn
+            ? `${ARTICLES_DATA.articles.length} ESSAYS`
+            : `${localizeDigits(ARTICLES_DATA.articles.length, 'fa')} مقاله`
+        };
+      });
+
+      document.getElementById('articles-metrics').innerHTML = dynamicMetrics.map(m => {
         const raw = String(m.value).trim();
         let valueHtml = `<span dir="${isEn ? 'ltr' : 'rtl'}" style="unicode-bidi: isolate;">${formatText(raw)}</span>`;
 
@@ -981,67 +1422,43 @@
 
     function renderArticlesGrid() {
       const t = ARTICLES_DATA.ui[state.lang];
-      const list = ARTICLES_DATA.articles[state.lang];
       const filtered = state.activeTopic === 'all'
-        ? list
-        : list.filter(a => a.topic === state.activeTopic);
+        ? ARTICLES_DATA.articles
+        : ARTICLES_DATA.articles.filter(a => a.topic === state.activeTopic);
 
-      document.getElementById('articles-grid').innerHTML = filtered.map(art => `
-        <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-3" style="color: var(--text-muted);">
-              <span>${formatText(art.date)}</span>
-              <span style="color: var(--accent-secondary);">${formatText(art.readTime)}</span>
+      document.getElementById('articles-grid').innerHTML = filtered.map(art => {
+        const localized = art[state.lang];
+        const dateLabel = art.date[state.lang];
+        const readTimeLabel = art.readTime[state.lang];
+        return `
+          <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-3" style="color: var(--text-muted);">
+                <span>${formatText(dateLabel)}</span>
+                <span style="color: var(--accent-secondary);">${formatText(readTimeLabel)}</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2.5">${formatText(localized.title)}</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">${formatText(localized.subtitle)}</p>
             </div>
-            <h3 class="text-xl font-bold mb-2.5">${formatText(art.title)}</h3>
-            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">${formatText(art.summary)}</p>
-          </div>
 
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              ${art.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${art.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
+              </div>
+              <a
+                href="article.html?slug=${encodeURIComponent(art.slug)}"
+                class="read-article-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2"
+              >
+                <span>${formatText(t.readBtn)}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
             </div>
-            <a
-              href="article.html?slug=${encodeURIComponent(art.id)}"
-              class="read-article-btn btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2"
-            >
-              <span>${formatText(t.readBtn)}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openArticleModal(articleId) {
-      const article = ARTICLES_DATA.articles[state.lang].find(a => a.id === articleId);
-      if (!article) return;
-
-      state.activeArticleId = articleId;
-      const modal = document.getElementById('article-modal');
-      document.getElementById('modal-article-meta').textContent = localizeDigits(`${article.date} · ${article.readTime}`);
-      document.getElementById('modal-article-title').textContent = localizeDigits(article.title);
-      document.getElementById('modal-article-body').innerHTML = article.body
-        .map(p => `<p>${formatText(p)}</p>`)
-        .join('');
-      document.getElementById('modal-article-tags').innerHTML = article.tags
-        .map(tag => `<span class="tech-badge">${formatText(tag)}</span>`)
-        .join('');
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeArticleModal() {
-      state.activeArticleId = null;
-      const modal = document.getElementById('article-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+          </article>
+        `;
+      }).join('');
     }
 
     function renderAll() {
@@ -1182,14 +1599,6 @@
         if (!nav.classList.contains('hidden') && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
           setMobileMenuState(false);
         }
-      });
-
-      document.getElementById('close-article-modal').addEventListener('click', closeArticleModal);
-      document.getElementById('article-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'article-modal') closeArticleModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && state.activeArticleId) closeArticleModal();
       });
 
       initSectionTypewriters();
