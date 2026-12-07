@@ -271,7 +271,6 @@
     html[lang="fa"] blockquote,
     html[lang="fa"] figcaption,
     html[lang="fa"] #project-modal,
-    html[lang="fa"] #reader-modal,
     html[lang="fa"] #scroll-top-btn {
       font-family: var(--font-fa);
     }
@@ -304,10 +303,6 @@
     .brand-mark-stroke { stroke: #0B0D10; }
     [data-theme="dark"] .brand-mark-stroke { stroke: #F7F6F2; }
     .brand-mark-dot { fill: #C29B61; }
-
-    html[lang="en"] #brand-logo,
-    html[lang="en"] #navbar-brand-name { display: none !important; }
-    html[lang="fa"] #brand-wordmark-en { display: none !important; }
 
     /* Modular Secondary Cards: Education, Languages & Personal Pursuits */
     .meta-bento-card {
@@ -581,59 +576,6 @@
       box-shadow: var(--shadow-subtle), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    html[lang="fa"] #contact-form-card .contact-box-header {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(38, 62, 84, 0.08) 0%, rgba(168, 139, 98, 0.14) 100%);
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.75rem;
-      padding: 0.95rem 1.15rem;
-      margin-bottom: 1.65rem;
-    }
-
-    [data-theme="dark"] html[lang="fa"] #contact-form-card .contact-box-header {
-      background: linear-gradient(135deg, rgba(61, 100, 135, 0.16) 0%, rgba(194, 163, 118, 0.12) 100%);
-    }
-
-    html[lang="fa"] #contact-form-card .contact-box-header::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(180deg, var(--accent-secondary), var(--accent-primary));
-    }
-
-    html[lang="fa"] #contact-form-card .contact-box-status-ring {
-      width: 0.625rem;
-      height: 0.625rem;
-      border-radius: 9999px;
-      background-color: var(--accent-secondary);
-      box-shadow: 0 0 0 4px rgba(168, 139, 98, 0.22);
-      flex-shrink: 0;
-    }
-
-    html[lang="fa"] #contact-form-card #contact-fa-card-badge {
-      font-family: var(--font-fa);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      color: var(--text-primary);
-    }
-
-    html[lang="fa"] #contact-form-card #contact-fa-card-sla {
-      font-family: var(--font-fa);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.3rem 0.7rem;
-      border-radius: 9999px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-secondary);
-      white-space: nowrap;
-    }
-
     html[lang="fa"] #contact-form-card #contact-type-label {
       font-family: var(--font-fa);
       letter-spacing: 0;
@@ -678,26 +620,6 @@
       font-family: var(--font-fa);
       font-weight: 600;
       box-shadow: 0 6px 18px -4px rgba(38, 62, 84, 0.35);
-    }
-
-    /* Brand Mark & Wordmark: adaptive stroke for light/dark theme */
-    .brand-mark-stroke {
-      stroke: #0B0D10;
-    }
-    [data-theme="dark"] .brand-mark-stroke {
-      stroke: #F7F6F2;
-    }
-    .brand-mark-dot {
-      fill: #C29B61;
-    }
-
-    /* EN: wordmark only · FA: P mark + Persian name */
-    html[lang="en"] #brand-logo,
-    html[lang="en"] #navbar-brand-name {
-      display: none;
-    }
-    html[lang="fa"] #brand-wordmark-en {
-      display: none;
     }
 
     /* Brand-Specific Hover Styles for Network & Profile Cards */
@@ -772,17 +694,6 @@
       background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF) !important;
       border-color: transparent !important;
       color: #FFFFFF !important;
-    }
-
-    /* Brand Mark: adaptive stroke for light/dark theme */
-    .brand-mark-stroke {
-      stroke: #0F1115;
-    }
-    [data-theme="dark"] .brand-mark-stroke {
-      stroke: #F7F6F2;
-    }
-    .brand-mark-dot {
-      fill: #C29B61;
     }
 
     /* Goodreads Brand Hover (#553B08 / Warm Amber-Brown) */
@@ -861,7 +772,6 @@
       transform: translateY(-1px);
     }
 
-    /* 01 · Web Backend & Frontend Engineering */
     .skill-pill--python:hover {
       border-color: #3776AB !important;
       background-color: rgba(55, 118, 171, 0.12) !important;
@@ -934,7 +844,6 @@
       color: #7AE0B2 !important;
     }
 
-    /* 02 · Systems Programming & Software Architecture */
     .skill-pill--rust:hover {
       border-color: #DEA584 !important;
       background-color: rgba(222, 165, 132, 0.18) !important;
@@ -1007,7 +916,6 @@
       color: #5EEAD4 !important;
     }
 
-    /* 03 · Data Architecture, Queues & Analytics */
     .skill-pill--postgres:hover {
       border-color: #336791 !important;
       background-color: rgba(51, 103, 145, 0.13) !important;
@@ -1080,7 +988,6 @@
       color: #6EE7B7 !important;
     }
 
-    /* 04 · Cybersecurity & Linux Hardening */
     .skill-pill--linux:hover {
       border-color: #FCC624 !important;
       background-color: rgba(252, 198, 36, 0.18) !important;
@@ -1141,7 +1048,6 @@
       color: #67E8F9 !important;
     }
 
-    /* 05 · Cloud Infrastructure & DevOps */
     .skill-pill--docker:hover {
       border-color: #2496ED !important;
       background-color: rgba(36, 150, 237, 0.12) !important;
@@ -1214,7 +1120,6 @@
       color: #FFA191 !important;
     }
 
-    /* 06 · Program & Project Management */
     .skill-pill--pmi:hover {
       border-color: #4F2D7F !important;
       background-color: rgba(79, 45, 127, 0.12) !important;
@@ -1274,48 +1179,6 @@
       direction: rtl;
       unicode-bidi: isolate;
       text-align: left;
-    }
-
-    /* Right-Align Vision & System Design Article Card and Reader Modal in Persian */
-    html[lang="fa"] #articles-list .article-card--vision-sysdesign,
-    html[lang="fa"] #reader-modal-body .reader-article--vision-sysdesign {
-      direction: rtl;
-      text-align: right;
-    }
-
-    .article-card--vision-sysdesign {
-      position: relative;
-      padding-inline-start: 1.25rem;
-      border-radius: 0.5rem;
-      background: linear-gradient(90deg, rgba(168, 139, 98, 0.06) 0%, transparent 65%);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    html[lang="fa"] .article-card--vision-sysdesign {
-      background: linear-gradient(270deg, rgba(168, 139, 98, 0.06) 0%, transparent 65%);
-    }
-
-    .article-card--vision-sysdesign:hover {
-      border-inline-start-color: var(--accent-primary);
-    }
-
-    html[lang="fa"] #articles-list .article-card--vision-sysdesign .article-meta-row,
-    html[lang="fa"] #articles-list .article-card--vision-sysdesign h3,
-    html[lang="fa"] #articles-list .article-card--vision-sysdesign p,
-    html[lang="fa"] #reader-modal-body .reader-article--vision-sysdesign h2,
-    html[lang="fa"] #reader-modal-body .reader-article--vision-sysdesign p {
-      direction: rtl;
-      text-align: right;
-    }
-
-    html[lang="fa"] #articles-list .article-card--vision-sysdesign .open-article-btn {
-      align-self: flex-start;
-    }
-
-    @media (min-width: 768px) {
-      html[lang="fa"] #articles-list .article-card--vision-sysdesign .open-article-btn {
-        align-self: center;
-      }
     }
 
     /* ==========================================================================
@@ -1987,7 +1850,7 @@
       </div>
     </section>
 
-    <!-- 06 · ARTICLES -->
+    <!-- 06 · ARTICLES (3 ARTICLES PER ROW, SOURCED FROM articles.html) -->
     <section id="articles" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -2007,8 +1870,8 @@
           </a>
         </div>
 
-        <div id="articles-list" class="divide-y" style="border-color: var(--border-hairline);">
-          <!-- Populated dynamically via JS -->
+        <div id="articles-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically from articles.html -->
         </div>
       </div>
     </section>
@@ -2106,7 +1969,7 @@
             </div>
           </article>
 
-          <!-- Website & Web Application Card -> web.html (Card) & Web Inquiry (Button) -->
+          <!-- Website & Web Application Card -> about.html#about-web-delivery-section (Card) & Web Inquiry (Button) -->
           <article class="hub-portal-card hub-portal-card--web group cursor-pointer">
             <div>
               <div class="flex items-start justify-between gap-4 mb-6">
@@ -2151,7 +2014,7 @@
             </div>
           </article>
 
-          <!-- Mock Interview Card -> mock-interview.html (Card) & Book Session (Button) -->
+          <!-- Mock Interview Card -> skills.html#mock-interview-section (Card) & Book Session (Button) -->
           <article class="hub-portal-card hub-portal-card--interview group cursor-pointer">
             <div>
               <div class="flex items-start justify-between gap-4 mb-6">
@@ -2195,14 +2058,14 @@
       </div>
     </section>
 
-    <!-- 07 · CONTACT (FORMSPREE INTEGRATION) -->
+    <!-- 09 · CONTACT (FORMSPREE INTEGRATION) -->
     <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Full-Row Section Header -->
         <div class="w-full pb-8 mb-8 hairline-b">
           <span class="section-index mb-2" data-typewriter="09 // CONTACT" data-typewriter-en="09 // CONTACT" data-typewriter-fa="۰۹ // ارتباط">09 // CONTACT</span>
           <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold mb-2"></h2>
-          <span id="contact-desc" class="w-full text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+          <p id="contact-desc" class="w-full text-sm sm:text-base" style="color: var(--text-secondary);"></p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
@@ -2500,33 +2363,12 @@
   </div>
 
   <!-- ========================================================================
-       ARTICLE / BOOK READER MODAL
-       ======================================================================== -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 bg-black/65 backdrop-blur-sm" id="reader-modal-backdrop"></div>
-    <div id="reader-modal-wrapper" class="relative min-h-screen flex items-start justify-center p-3 sm:p-6 lg:p-10">
-      <div id="reader-modal-box" class="relative w-full max-w-3xl elevated-panel overflow-hidden my-6">
-        <div class="sticky top-0 z-20 px-6 py-4 hairline-b flex items-center justify-between" style="background-color: var(--bg-elevated);">
-          <span id="reader-modal-tag" class="section-index"></span>
-          <button type="button" id="close-reader-modal" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <span>ESC</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-        <div id="reader-modal-body" class="p-6 sm:p-10"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       APPLICATION DATA & ENGINE (BILINGUAL CONTENT + RENDERER + ROUTER)
+       APPLICATION DATA & ENGINE (BILINGUAL CONTENT + RENDERER + ARTICLES SYNC)
        ======================================================================== -->
   <script>
     /**
      * CENTRALIZED BILINGUAL PORTFOLIO DATA
+     * Note: Articles are NOT duplicated here; they are dynamically loaded from articles.html.
      */
     const PORTFOLIO_DATA = {
       nav: [
@@ -2556,29 +2398,6 @@
           ],
           aboutPhilosophyLabel: 'PROFESSIONAL PHILOSOPHY // NEVER STOP LEARNING',
           aboutPhilosophyQuote: '“NEVER STOP LEARNING: Embracing a senior mindset from the past, a junior curiosity for the future, and remaining progressive throughout the journey — and enjoy it.”',
-          aboutPrinciplesTitle: 'Core Engineering & Leadership Principles',
-          aboutPrinciples: [
-            'Zero-Loss Concurrency & ACID Integrity',
-            'OWASP-First Security & Zero-Trust Boundaries',
-            'Explicit Domain & Event Boundaries (DDD / CQRS)',
-            'Outcome-Driven Program Execution (MBA / PMP)',
-            'Reliability Engineering & Automated CI/CD',
-            'Pragmatic Simplicity & Living Documentation'
-          ],
-          aboutEduTitle: 'Education',
-          aboutEducation: {
-            degree: 'B.A. in English Translation',
-            university: 'Karaj Islamic Azad University (KIAU)',
-            period: 'Jan 2020 — Jan 2024',
-            languageLabel: 'Languages',
-            languageLevel: 'English · Advanced',
-            languageValue: 'Technical, Negotiation & Cross-Cultural'
-          },
-          aboutInterestsTitle: 'Engineering Focus',
-          aboutInterestsLabel: 'Core Interests',
-          aboutInterests: ['Architecture & System Design', 'Management & Optimization', 'Documentation & Research', 'Deep Troubleshooting'],
-          aboutHobbiesLabel: 'Personal Pursuits',
-          aboutHobbies: ['Playing Guitar', 'Reading Books', 'Listening to Podcasts', 'Writing'],
           aboutTimelineKicker: 'CAREER TRACK // 2022 — 2026',
           aboutTimelineTitle: 'Work Experience & Career Milestones',
           aboutTimelineCount: (n) => `${n} ROLES`,
@@ -2653,9 +2472,6 @@
           hubInterviewTitle: 'Mock Interview',
           hubInterviewDesc: 'Realistic 1-on-1 backend, system design, database, and security mock interviews with structured feedback and actionable improvement notes.',
           hubInterviewCta: 'Book Mock Session',
-          booksHeading: 'Software Engineering Book Reviews',
-          booksDesc: 'Structured takeaways and critical reflections from foundational engineering literature.',
-          readReview: 'Read Review',
           contactHeading: 'Collaboration, Mentoring & Projects',
           contactDesc: 'Select the nature of your inquiry below. Whether you need architectural consulting, backend development, program leadership, or 1-on-1 engineering mentoring, send over the context.',
           contactEmailLabel: 'DIRECT EMAIL',
@@ -2733,29 +2549,6 @@
           ],
           aboutPhilosophyLabel: 'فلسفه حرفه‌ای // هرگز از یادگیری دست نکش',
           aboutPhilosophyQuote: '«هرگز از یادگیری دست نکش: داشتن ذهنیت یک مهندس ارشد از تجربیات گذشته، کنجکاوی یک تازه‌کار برای آینده، و پیشرو ماندن در تمام طول مسیر — و لذت بردن از این سفر.»',
-          aboutPrinciplesTitle: 'اصول کلیدی مهندسی و رهبری فنی',
-          aboutPrinciples: [
-            'هم‌زمانی بدون افت داده و یکپارچگی تراکنشی (ACID)',
-            'امنیت مبتنی بر OWASP و مرزبندی Zero-Trust',
-            'مرزبندی شفاف دامنه و رویدادها (DDD / CQRS)',
-            'اجرای نتیجه‌محور پروژه‌ها با استاندارد MBA و PMP',
-            'مهندسی پایداری (SRE) و خودکارسازی CI/CD',
-            'سادگی عمل‌گرایانه، تحلیل داده و مستندسازی دقیق'
-          ],
-          aboutEduTitle: 'تحصیلات دانشگاهی',
-          aboutEducation: {
-            degree: 'کارشناسی مترجمی زبان انگلیسی',
-            university: 'دانشگاه آزاد اسلامی واحد کرج (KIAU)',
-            period: 'دی ۱۳۹۸ — دی ۱۴۰۲',
-            languageLabel: 'زبان‌های ارتباطی',
-            languageLevel: 'نگارش پیشرفته',
-            languageValue: 'مکاتبات فنی، مذاکره بین‌المللی و ارتباطات بین‌فرهنگی'
-          },
-          aboutInterestsTitle: 'حوزه‌های تمرکز مهندسی',
-          aboutInterestsLabel: 'علایق تخصصی',
-          aboutInterests: ['معماری و طراحی سیستم', 'مدیریت و بهینه‌سازی فرآیندها', 'مستندسازی و پژوهش فنی', 'عیب‌یابی عمیق (Troubleshooting)'],
-          aboutHobbiesLabel: 'علایق شخصی',
-          aboutHobbies: ['نواختن گیتار', 'مطالعه کتاب', 'گوش دادن به پادکست', 'نویسندگی'],
           aboutTimelineKicker: 'مسیر حرفه‌ای // ۱۴۰۱ — ۱۴۰۵',
           aboutTimelineTitle: 'سوابق کاری و دستاوردهای حرفه‌ای',
           aboutTimelineCount: (n) => `${n} جایگاه شغلی`,
@@ -2830,9 +2623,6 @@
           hubInterviewTitle: 'مصاحبه آزمایشی (Mock Interview)',
           hubInterviewDesc: 'شبیه‌سازی واقعی مصاحبه‌های فنی بک‌اند، طراحی سیستم، پایگاه داده و امنیت همراه با ارزیابی دقیق و راهکار بهبود فردی.',
           hubInterviewCta: 'رزرو جلسه مصاحبه',
-          booksHeading: 'مرور و نقد کتاب‌های مهندسی نرم‌افزار',
-          booksDesc: 'خلاصه مفاهیم کلیدی و نقد مهندسی کتاب‌های مرجع حوزه نرم‌افزار و معماری.',
-          readReview: 'مطالعه نقد کتاب',
           contactHeading: 'درخواست پروژه، منتورینگ و همکاری',
           contactDesc: 'نوع درخواست خود را انتخاب کنید. برای مشاوره معماری، توسعه سیستم‌های بک‌اند، مدیریت برنامه یا جلسات منتورینگ مهندسی، جزئیات را ارسال نمایید.',
           contactEmailLabel: 'ایمیل مستقیم',
@@ -3456,60 +3246,48 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
         }
       ],
 
-      articles: [
-        {
-          id: 'vision-driven-industrial-data-acquisition',
-          date: '2026-11-26',
-          faDate: '۵ آذر ۱۴۰۵',
-          readTime: '14 MIN READ',
-          faReadTime: '۱۴ دقیقه مطالعه',
-          tag: 'INDUSTRIAL AI & SYSTEM DESIGN',
-          faTag: 'بینایی ماشین و معماری سیستم',
-          en: {
-            title: 'System Design for Vision-Driven Industrial Data Acquisition: From Architecture to Database Modelling',
-            excerpt: 'Architecture, Edge AI, database modeling, privacy trade-offs, Human-in-the-Loop, MLOps, and real-world limits of automating a paper & cardboard factory with computer vision.',
-            content: [
-              'Summary: This paper covers the design and implementation of an intelligent system for automating workflows in a paper and cardboard manufacturing plant. Its core idea is replacing manual data entry with a combination of artificial intelligence, computer vision, industrial cameras, edge computing, and an integrated software platform. The focus is not merely on building an AI model, but on showing how to connect AI models to a real software system so their outputs drive daily factory operations.',
-              '1. What Is the Core Problem of the Paper? In many factories, records for truck arrivals and departures, drivers, shipment weights, warehouse inventory, and product movement are still entered manually. This creates human error and duplicate or wrong entries, delays in logging and reporting, difficulty tracing shipments, lack of real-time visibility for managers, and weak coordination across warehouse, accounting, production, and security units. The proposed solution is an integrated system that captures data via cameras and industrial equipment, analyzes it with AI, and stores it automatically in a database.',
-              '2. Overall System Architecture: The system consists of three core layers—Frontend (Vue.js for dashboards and user UI), Backend (Django for request processing, APIs, and workflow orchestration), and Database (PostgreSQL for operational and transactional data). AI runs as an independent service on a separate server and communicates with the Backend over APIs and WebSockets so image processing and model inference do not share the process or server handling orders, users, and software transactions. End-to-end flow: Industrial Cameras & Sensors (cameras, weighbridge, industrial gear) -> AI / Computer Vision Service (YOLO, face, license plate, product detection) -> REST API / WebSocket -> Django Backend (validation, business rules, operation coordination) -> PostgreSQL (structured data, events, audit history) -> Vue.js Dashboard (data display, alerts, operation management). This decoupling lets AI, Backend, and Frontend evolve and upgrade largely independently.'
-            ],
-            codeSnippet: `// Vision-to-Backend Boundary: Perception vs. Business Validation
-POST /api/v1/gate/detections
-Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
-{
-  "camera_id": "CAM_GATE_IN_01",
-  "captured_at": "2026-11-26T08:14:22Z",
-  "plate_number": "44A782IR12",
-  "plate_confidence": 0.94,
-  "driver_match_score": 0.91,
-  "requires_human_review": false
-}`
-          },
-          fa: {
-            title: 'طراحی سیستم برای گردآوری داده‌های صنعتی مبتنی بر بینایی ماشین: از معماری تا مدل‌سازی پایگاه داده',
-            excerpt: 'معماری سه‌لایه، پردازش لبه‌ای (Edge AI)، مدل‌سازی داده، ملاحظات حریم خصوصی، Human-in-the-Loop، MLOps و ارزیابی انتقادی دستاوردها و محدودیت‌های واقعی یک سامانه اتوماسیون کارخانه کاغذ و مقوا.',
-            content: [
-              'خلاصه مقاله: این مقاله درباره طراحی و پیاده‌سازی یک سیستم هوشمند برای اتوماسیون فرایندهای یک کارخانه تولید کاغذ و مقوا است. ایده اصلی آن جایگزین‌کردن ثبت دستی اطلاعات با ترکیبی از هوش مصنوعی، بینایی ماشین، دوربین‌های صنعتی، پردازش لبه‌ای (Edge Computing) و یک نرم‌افزار یکپارچه است. تمرکز مقاله صرفاً روی ساخت یک مدل هوش مصنوعی نیست؛ بلکه نشان می‌دهد چگونه می‌توان مدل‌های AI را به یک سیستم نرم‌افزاری واقعی متصل کرد تا خروجی آن‌ها در عملیات روزمره یک کارخانه استفاده شود.',
-              '۱. مسئله اصلی مقاله چیست؟ در بسیاری از کارخانه‌ها، اطلاعات مربوط به ورود و خروج کامیون‌ها، رانندگان، وزن محموله‌ها، موجودی انبار و جابه‌جایی محصولات همچنان به شکل دستی ثبت می‌شوند. این روش مشکلاتی دارد: خطای انسانی و ثبت اطلاعات تکراری یا اشتباه، تأخیر در ثبت و گزارش اطلاعات، دشواری ردیابی محموله‌ها، نبود اطلاعات لحظه‌ای برای مدیران، و عدم ارتباط مناسب میان واحدهای انبار، حسابداری، تولید و حراست. راه‌حل پیشنهادی، ایجاد یک سیستم یکپارچه است که اطلاعات را از طریق دوربین‌ها و تجهیزات صنعتی دریافت کند، با هوش مصنوعی تحلیل کند و به‌صورت خودکار در پایگاه داده ذخیره کند.',
-              '۲. معماری کلی سیستم: سیستم از سه لایه اصلی تشکیل شده است: Frontend با Vue.js برای داشبورد و رابط کاربران، Backend با Django برای پردازش درخواست‌ها، API و مدیریت فرایندها، و Database با PostgreSQL برای ذخیره اطلاعات عملیاتی و تراکنشی. هوش مصنوعی به‌صورت یک سرویس مستقل روی سرور جداگانه اجرا می‌شود و از طریق API و WebSocket با Backend ارتباط دارد.'
-            ],
-            codeSnippet: `// Vision-to-Backend Boundary: Perception vs. Business Validation
-POST /api/v1/gate/detections
-Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
-{
-  "camera_id": "CAM_GATE_IN_01",
-  "captured_at": "2026-11-26T08:14:22Z",
-  "plate_number": "44A782IR12",
-  "plate_confidence": 0.94,
-  "driver_match_score": 0.91,
-  "requires_human_review": false
-}`
+      // Populated dynamically from articles.html so articles live ONLY in articles.html
+      articles: []
+    };
+
+    /* ==========================================================================
+       SHARED ARTICLES LOADER (Single Source of Truth: articles.html)
+       ========================================================================== */
+    async function loadArticlesFromArchive() {
+      try {
+        const res = await fetch('articles.html', { cache: 'no-cache' });
+        if (res.ok) {
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const scripts = Array.from(doc.querySelectorAll('script'));
+          const dataScript = scripts.find(s => s.textContent && s.textContent.includes('const ARTICLES_DATA'));
+          if (dataScript) {
+            const extracted = new Function(dataScript.textContent + '; return ARTICLES_DATA.articles;')();
+            if (Array.isArray(extracted) && extracted.length) {
+              PORTFOLIO_DATA.articles = extracted;
+              try {
+                localStorage.setItem('parsa_articles_repository_v1', JSON.stringify(extracted));
+              } catch (e) {}
+              renderArticles();
+              return;
+            }
           }
         }
-      ],
+      } catch (err) {
+        // Fallback to cached repository from articles.html if opened via file://
+      }
 
-      books: []
-    };
+      try {
+        const cached = localStorage.getItem('parsa_articles_repository_v1');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length) {
+            PORTFOLIO_DATA.articles = parsed;
+            renderArticles();
+          }
+        }
+      } catch (e) {}
+    }
 
     /* ==========================================================================
        APPLICATION STATE & CORE CONTROLLER
@@ -3599,7 +3377,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         </a>
       `).join('');
 
-      // Auto-close mobile drawer on click
       document.querySelectorAll('.mobile-nav-item').forEach(link => {
         link.addEventListener('click', () => {
           setMobileMenuState(false);
@@ -3628,14 +3405,12 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         brandEl.innerHTML = `${escapeHTML(brandLabel)}<span style="color: var(--accent-secondary);">.</span>`;
       }
 
-      // 01 Home
       document.getElementById('hero-title').textContent = localizeDigits(t.heroTitle);
       document.getElementById('hero-subtitle').textContent = localizeDigits(t.heroSubtitle);
       document.getElementById('hero-summary').textContent = localizeDigits(t.heroSummary);
       document.querySelector('#hero-cta-primary span').textContent = localizeDigits(t.heroCtaPrimary);
       document.getElementById('hero-cta-secondary').textContent = localizeDigits(t.heroCtaSecondary);
 
-      // 02 About
       const setTextIfExists = (id, value) => {
         const el = document.getElementById(id);
         if (el) el.textContent = localizeDigits(value ?? '');
@@ -3659,69 +3434,67 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       setTextIfExists('about-timeline-title', t.aboutTimelineTitle);
       setTextIfExists(
         'about-timeline-count',
-        typeof t.aboutTimelineCount === 'function' ? t.aboutTimelineCount(t.aboutTimeline.length) : ''
+        typeof t.aboutTimelineCount === 'function' ? t.aboutTimelineCount(t.aboutTimeline.length) : t.aboutTimelineCount
       );
       const expMoreSpan = document.querySelector('#experience-more-btn span:first-child');
       if (expMoreSpan) expMoreSpan.textContent = localizeDigits(t.experienceMoreCta);
 
-      const timelineEl = document.getElementById('about-timeline');
-      if (timelineEl) {
-        timelineEl.innerHTML = t.aboutTimeline
-          .map(item => `
-            <article class="surface-card p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech mb-2" style="color: var(--accent-secondary);">
-                  <span>${formatText(item.period)}</span>
-                  <span style="color: var(--text-muted);">${formatText(item.org)}</span>
-                </div>
-                <h4 class="text-base sm:text-lg font-bold mb-2">${formatText(item.role)}</h4>
-                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.desc)}</p>
+      const aboutTimelineEl = document.getElementById('about-timeline');
+      if (aboutTimelineEl) {
+        aboutTimelineEl.innerHTML = t.aboutTimeline.map((item, idx) => `
+          <div class="surface-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">
+                  ${formatText(item.period)}
+                </span>
+                <span class="font-mono-tech text-xs" style="color: var(--text-muted);">${formatText(String(idx + 1).padStart(2, '0'))}</span>
               </div>
-            </article>
-          `).join('');
+              <h4 class="text-base sm:text-lg font-bold mb-1">${formatText(item.role)}</h4>
+              <p class="font-mono-tech text-xs mb-3" style="color: var(--accent-primary);">${formatText(item.org)}</p>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(item.desc)}</p>
+          </div>
+        `).join('');
       }
     }
 
-    function getSkillHoverClass(skillName) {
-      const map = {
-        'Python': 'skill-pill--python',
-        'Django & Django REST Framework': 'skill-pill--django',
-        'FastAPI & Flask': 'skill-pill--fastapi',
-        'GraphQL & REST APIs': 'skill-pill--graphql',
-        'OpenAPI (Swagger)': 'skill-pill--openapi',
-        'JavaScript & Vue.js': 'skill-pill--vuejs',
-        'Rust': 'skill-pill--rust',
-        'System Design': 'skill-pill--sysdesign',
-        'Distributed Systems': 'skill-pill--dist',
-        'Microservices & Modular Monoliths': 'skill-pill--arch',
-        'DDD / BDD & CQRS': 'skill-pill--ddd',
-        'SOLID & Design Patterns': 'skill-pill--solid',
-        'PostgreSQL & MySQL': 'skill-pill--postgres',
-        'MongoDB & Redis': 'skill-pill--redis',
-        'Celery & RabbitMQ': 'skill-pill--celery',
-        'ELK Stack': 'skill-pill--elk',
-        'Power BI & Python ETL': 'skill-pill--powerbi',
-        'Query & Index Optimization': 'skill-pill--queryopt',
-        'LPIC-1, LPIC-2 & LPIC-3': 'skill-pill--linux',
-        'CEH & CySA+': 'skill-pill--security',
-        'PWK (Penetration Testing)': 'skill-pill--security',
-        'OWASP Top 10 & API Security': 'skill-pill--owasp',
-        'CompTIA Security+ & Network+': 'skill-pill--comptia',
-        'Firewalls, DNS & VPN': 'skill-pill--network',
-        'Docker & Nginx': 'skill-pill--docker',
-        'AWS (SAA) & Cloud+': 'skill-pill--aws',
-        'Terraform & Ansible': 'skill-pill--terraform',
-        'GitHub Actions & GitLab CI': 'skill-pill--cicd',
-        'Prometheus Monitoring': 'skill-pill--prometheus',
-        'Git / GitHub / GitLab': 'skill-pill--git',
-        'MBA & PMP': 'skill-pill--pmi',
-        'IBM Program Management': 'skill-pill--ibm',
-        'Google & Microsoft PM': 'skill-pill--googlems',
-        'CompTIA Project+': 'skill-pill--comptia',
-        'Technical Mentorship': 'skill-pill--leadership',
-        'Cross-Cultural Negotiation': 'skill-pill--leadership'
-      };
-      return map[skillName] || 'skill-pill--sysdesign';
+    function getSkillBrandClass(label) {
+      const s = label.toLowerCase();
+      if (s.includes('python')) return 'skill-pill--python';
+      if (s.includes('django')) return 'skill-pill--django';
+      if (s.includes('fastapi') || s.includes('flask')) return 'skill-pill--fastapi';
+      if (s.includes('graphql')) return 'skill-pill--graphql';
+      if (s.includes('openapi') || s.includes('swagger')) return 'skill-pill--openapi';
+      if (s.includes('vue')) return 'skill-pill--vuejs';
+      if (s.includes('rust')) return 'skill-pill--rust';
+      if (s.includes('system design')) return 'skill-pill--sysdesign';
+      if (s.includes('distributed')) return 'skill-pill--dist';
+      if (s.includes('microservice') || s.includes('monolith')) return 'skill-pill--arch';
+      if (s.includes('ddd') || s.includes('cqrs')) return 'skill-pill--ddd';
+      if (s.includes('solid')) return 'skill-pill--solid';
+      if (s.includes('postgres') || s.includes('mysql')) return 'skill-pill--postgres';
+      if (s.includes('redis') || s.includes('mongo')) return 'skill-pill--redis';
+      if (s.includes('celery') || s.includes('rabbit')) return 'skill-pill--celery';
+      if (s.includes('elk')) return 'skill-pill--elk';
+      if (s.includes('power bi')) return 'skill-pill--powerbi';
+      if (s.includes('query') || s.includes('index')) return 'skill-pill--queryopt';
+      if (s.includes('lpic') || s.includes('linux')) return 'skill-pill--linux';
+      if (s.includes('ceh') || s.includes('pwk') || s.includes('security')) return 'skill-pill--security';
+      if (s.includes('owasp')) return 'skill-pill--owasp';
+      if (s.includes('comptia')) return 'skill-pill--comptia';
+      if (s.includes('firewall') || s.includes('dns') || s.includes('vpn')) return 'skill-pill--network';
+      if (s.includes('docker') || s.includes('nginx')) return 'skill-pill--docker';
+      if (s.includes('aws') || s.includes('cloud')) return 'skill-pill--aws';
+      if (s.includes('terraform') || s.includes('ansible')) return 'skill-pill--terraform';
+      if (s.includes('github actions') || s.includes('gitlab ci')) return 'skill-pill--cicd';
+      if (s.includes('prometheus')) return 'skill-pill--prometheus';
+      if (s.includes('git')) return 'skill-pill--git';
+      if (s.includes('mba') || s.includes('pmp')) return 'skill-pill--pmi';
+      if (s.includes('ibm')) return 'skill-pill--ibm';
+      if (s.includes('google') || s.includes('microsoft')) return 'skill-pill--googlems';
+      if (s.includes('mentor') || s.includes('negotiation')) return 'skill-pill--leadership';
+      return '';
     }
 
     function renderSkills() {
@@ -3733,15 +3506,15 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       const skillsMoreSpan = document.querySelector('#skills-more-btn span:first-child');
       if (skillsMoreSpan) skillsMoreSpan.textContent = localizeDigits(t.skillsMoreCta);
 
-      document.getElementById('skills-grid').innerHTML = PORTFOLIO_DATA.skills.map(group => `
+      document.getElementById('skills-grid').innerHTML = PORTFOLIO_DATA.skills.map(cat => `
         <div class="surface-card p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <span class="font-mono-tech text-xs block mb-2" style="color: var(--accent-secondary);">${formatText(isEn ? group.code : (group.faCode || group.code))}</span>
-            <h3 class="text-xl font-bold mb-2">${formatText(isEn ? group.enTitle : group.faTitle)}</h3>
-            <p class="text-sm mb-5" style="color: var(--text-secondary);">${formatText(isEn ? group.enDesc : group.faDesc)}</p>
+            <span class="font-mono-tech text-xs block mb-2" style="color: var(--accent-secondary);">${formatText(isEn ? cat.code : cat.faCode)}</span>
+            <h3 class="text-xl font-bold mb-2">${formatText(isEn ? cat.enTitle : cat.faTitle)}</h3>
+            <p class="text-sm mb-5" style="color: var(--text-secondary);">${formatText(isEn ? cat.enDesc : cat.faDesc)}</p>
           </div>
           <div class="flex flex-wrap gap-2 pt-4 hairline-t">
-            ${group.items.map(skill => `<span class="tech-badge skill-pill ${getSkillHoverClass(skill)}">${formatText(skill)}</span>`).join('')}
+            ${cat.items.map(skill => `<span class="tech-badge skill-pill ${getSkillBrandClass(skill)}">${formatText(skill)}</span>`).join('')}
           </div>
         </div>
       `).join('');
@@ -3753,50 +3526,33 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
       document.getElementById('projects-heading').textContent = localizeDigits(t.projectsHeading);
       document.getElementById('projects-desc').textContent = localizeDigits(t.projectsDesc);
-      const countText = typeof t.projectsCountLabel === 'function'
-        ? t.projectsCountLabel(PORTFOLIO_DATA.projects.length)
-        : `${PORTFOLIO_DATA.projects.length}`;
-      document.getElementById('projects-count').textContent = localizeDigits(countText);
+      document.getElementById('projects-count').textContent = localizeDigits(t.projectsCountLabel(PORTFOLIO_DATA.projects.length));
       const projectsMoreSpan = document.querySelector('#projects-more-btn span:first-child');
       if (projectsMoreSpan) projectsMoreSpan.textContent = localizeDigits(t.projectsMoreCta);
 
-      document.getElementById('projects-grid').innerHTML = PORTFOLIO_DATA.projects.map(project => {
-        const content = isEn ? project.en : project.fa;
-        const categoryLabel = isEn ? project.category : (project.faCategory || project.category);
-        const yearLabel = isEn ? project.year : (project.faYear || project.year);
+      document.getElementById('projects-grid').innerHTML = PORTFOLIO_DATA.projects.map(proj => {
+        const content = proj[state.lang];
         return `
-          <article class="surface-card overflow-hidden flex flex-col justify-between group">
+          <article class="surface-card p-6 sm:p-8 flex flex-col justify-between group">
             <div>
-              <!-- Preview Banner Image -->
-              <div class="aspect-[16/9] overflow-hidden hairline-b bg-black/10">
-                <img
-                  src="${project.screenshots[0].url}"
-                  alt="${escapeHTML(content.title)}"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+              <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-4" style="color: var(--text-muted);">
+                <span>${formatText(isEn ? proj.category : proj.faCategory)}</span>
+                <span style="color: var(--accent-secondary);">${formatText(isEn ? proj.year : proj.faYear)}</span>
               </div>
 
-              <div class="p-6 sm:p-7">
-                <div class="flex items-center justify-between gap-2 text-xs font-mono-tech mb-3" style="color: var(--accent-secondary);">
-                  <span>${formatText(categoryLabel)}</span>
-                  <span>${formatText(yearLabel)}</span>
-                </div>
-
-                <h3 class="text-xl sm:text-2xl font-bold mb-2.5">${formatText(content.title)}</h3>
-                <p class="text-sm mb-5" style="color: var(--text-secondary);">${formatText(content.tagline)}</p>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  ${project.stackSummary.map(tech => `<span class="tech-badge">${formatText(tech)}</span>`).join('')}
-                </div>
-              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-3">${formatText(content.title)}</h3>
+              <p class="text-sm sm:text-base mb-6" style="color: var(--text-secondary);">${formatText(content.tagline)}</p>
             </div>
 
-            <div class="px-6 sm:px-7 pb-6">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                ${proj.stackSummary.map(tech => `<span class="tech-badge">${formatText(tech)}</span>`).join('')}
+              </div>
+
               <button
                 type="button"
-                data-project-slug="${project.slug}"
-                class="open-project-btn btn-primary w-full py-3 px-4 text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+                data-project-slug="${proj.slug}"
+                class="open-case-study-btn btn-primary w-full py-3 px-4 text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>${formatText(t.viewCaseStudy)}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
@@ -3809,88 +3565,109 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         `;
       }).join('');
 
-      document.querySelectorAll('.open-project-btn').forEach(btn => {
-        btn.addEventListener('click', () => openProjectCaseStudy(btn.getAttribute('data-project-slug')));
+      document.querySelectorAll('.open-case-study-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openProjectModal(btn.getAttribute('data-project-slug'));
+        });
       });
     }
 
+    /**
+     * Renders Articles on Home Page:
+     * - Data comes strictly from articles.html
+     * - Displays 3 articles per row (lg:grid-cols-3)
+     * - Links directly to article.html?slug=...
+     */
     function renderArticles() {
       const t = PORTFOLIO_DATA.ui[state.lang];
-      const isEn = state.lang === 'en';
+      const listEl = document.getElementById('articles-list');
 
       document.getElementById('articles-heading').textContent = localizeDigits(t.articlesHeading);
       document.getElementById('articles-desc').textContent = localizeDigits(t.articlesDesc);
       const articlesMoreSpan = document.querySelector('#articles-more-btn span:first-child');
       if (articlesMoreSpan) articlesMoreSpan.textContent = localizeDigits(t.articlesMoreCta);
 
-      document.getElementById('articles-list').innerHTML = PORTFOLIO_DATA.articles.map(article => {
-        const content = isEn ? article.en : article.fa;
-        const tagLabel = isEn ? article.tag : (article.faTag || article.tag);
-        const dateLabel = isEn ? article.date : (article.faDate || article.date);
-        const readTimeLabel = isEn ? article.readTime : (article.faReadTime || article.readTime);
-        const extraCardClass = article.id === 'vision-driven-industrial-data-acquisition' ? ' article-card--vision-sysdesign' : '';
-        const actionLabelHTML = isEn
-          ? `${formatText(t.readArticle)} &rarr;`
-          : `&larr; ${formatText(t.readArticle)}`;
+      if (!PORTFOLIO_DATA.articles.length) {
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const featured = PORTFOLIO_DATA.articles.filter(a => a.featuredOnHome);
+      const displayArticles = featured.length ? featured : PORTFOLIO_DATA.articles.slice(0, 3);
+
+      listEl.innerHTML = displayArticles.map(art => {
+        const content = art[state.lang];
+        const categoryLabel = typeof art.category === 'object' ? art.category[state.lang] : art.category;
+        const dateLabel = typeof art.date === 'object' ? art.date[state.lang] : art.date;
+        const readTimeLabel = typeof art.readTime === 'object' ? art.readTime[state.lang] : art.readTime;
+        const summaryText = content.subtitle || content.excerpt || '';
+
         return `
-          <article class="py-6 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4${extraCardClass}">
-            <div class="max-w-2xl">
-              <div class="article-meta-row flex flex-wrap items-center gap-3 text-xs font-mono-tech mb-2" style="color: var(--accent-secondary);">
-                <span>${formatText(tagLabel)}</span>
-                <span>•</span>
-                <span>${formatText(dateLabel)}</span>
-                <span>•</span>
-                <span>${formatText(readTimeLabel)}</span>
+          <article class="surface-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech mb-3" style="color: var(--text-muted);">
+                <span style="color: var(--accent-secondary);">${formatText(categoryLabel)}</span>
+                <span>${formatText(dateLabel)} · ${formatText(readTimeLabel)}</span>
               </div>
-              <h3 class="text-xl font-bold mb-2">${formatText(content.title)}</h3>
-              <p class="text-sm" style="color: var(--text-secondary);">${formatText(content.excerpt)}</p>
+              <h3 class="text-lg sm:text-xl font-bold mb-2.5 leading-snug">
+                <a href="article.html?slug=${encodeURIComponent(art.slug)}" class="hover:underline">
+                  ${formatText(content.title)}
+                </a>
+              </h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+                ${formatText(summaryText)}
+              </p>
             </div>
-            <button
-              type="button"
-              data-article-id="${article.id}"
-              class="open-article-btn btn-secondary px-4 py-2.5 text-xs font-mono-tech shrink-0 self-start md:self-center cursor-pointer"
-            >
-              ${actionLabelHTML}
-            </button>
+
+            <div>
+              ${Array.isArray(art.tags) && art.tags.length ? `
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  ${art.tags.map(tag => `<span class="tech-badge">${formatText(tag)}</span>`).join('')}
+                </div>
+              ` : ''}
+              <a
+                href="article.html?slug=${encodeURIComponent(art.slug)}"
+                class="btn-secondary w-full py-2.5 px-4 text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2"
+              >
+                <span>${formatText(t.readArticle)}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
           </article>
         `;
       }).join('');
-
-      document.querySelectorAll('.open-article-btn').forEach(btn => {
-        btn.addEventListener('click', () => openArticleReader(btn.getAttribute('data-article-id')));
-      });
     }
 
-    function renderReadingAndTutorialsHub() {
+    function renderHub() {
       const t = PORTFOLIO_DATA.ui[state.lang];
-      const headingEl = document.getElementById('hub-heading');
-      const descEl = document.getElementById('hub-desc');
-      const booksTitleEl = document.getElementById('hub-books-title');
-      const booksDescEl = document.getElementById('hub-books-desc');
-      const booksCtaSpan = document.querySelector('#hub-books-cta span');
-      const tutorialsTitleEl = document.getElementById('hub-tutorials-title');
-      const tutorialsDescEl = document.getElementById('hub-tutorials-desc');
-      const tutorialsCtaSpan = document.querySelector('#hub-tutorials-cta span');
-      const webTitleEl = document.getElementById('hub-web-title');
-      const webDescEl = document.getElementById('hub-web-desc');
-      const webCtaSpan = document.querySelector('#hub-web-cta span');
-      const interviewTitleEl = document.getElementById('hub-interview-title');
-      const interviewDescEl = document.getElementById('hub-interview-desc');
-      const interviewCtaSpan = document.querySelector('#hub-interview-cta span');
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = localizeDigits(val ?? '');
+      };
 
-      if (headingEl) headingEl.textContent = localizeDigits(t.hubHeading);
-      if (descEl) descEl.textContent = localizeDigits(t.hubDesc);
-      if (booksTitleEl) booksTitleEl.textContent = localizeDigits(t.hubBooksTitle);
-      if (booksDescEl) booksDescEl.textContent = localizeDigits(t.hubBooksDesc);
+      setText('hub-heading', t.hubHeading);
+      setText('hub-desc', t.hubDesc);
+      setText('hub-books-title', t.hubBooksTitle);
+      setText('hub-books-desc', t.hubBooksDesc);
+      const booksCtaSpan = document.querySelector('#hub-books-cta span');
       if (booksCtaSpan) booksCtaSpan.textContent = localizeDigits(t.hubBooksCta);
-      if (tutorialsTitleEl) tutorialsTitleEl.textContent = localizeDigits(t.hubTutorialsTitle);
-      if (tutorialsDescEl) tutorialsDescEl.textContent = localizeDigits(t.hubTutorialsDesc);
+
+      setText('hub-tutorials-title', t.hubTutorialsTitle);
+      setText('hub-tutorials-desc', t.hubTutorialsDesc);
+      const tutorialsCtaSpan = document.querySelector('#hub-tutorials-cta span');
       if (tutorialsCtaSpan) tutorialsCtaSpan.textContent = localizeDigits(t.hubTutorialsCta);
-      if (webTitleEl) webTitleEl.textContent = localizeDigits(t.hubWebTitle);
-      if (webDescEl) webDescEl.textContent = localizeDigits(t.hubWebDesc);
+
+      setText('hub-web-title', t.hubWebTitle);
+      setText('hub-web-desc', t.hubWebDesc);
+      const webCtaSpan = document.querySelector('#hub-web-cta span');
       if (webCtaSpan) webCtaSpan.textContent = localizeDigits(t.hubWebCta);
-      if (interviewTitleEl) interviewTitleEl.textContent = localizeDigits(t.hubInterviewTitle);
-      if (interviewDescEl) interviewDescEl.textContent = localizeDigits(t.hubInterviewDesc);
+
+      setText('hub-interview-title', t.hubInterviewTitle);
+      setText('hub-interview-desc', t.hubInterviewDesc);
+      const interviewCtaSpan = document.querySelector('#hub-interview-cta span');
       if (interviewCtaSpan) interviewCtaSpan.textContent = localizeDigits(t.hubInterviewCta);
     }
 
@@ -3902,29 +3679,63 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       document.getElementById('contact-heading').textContent = localizeDigits(t.contactHeading);
       document.getElementById('contact-desc').textContent = localizeDigits(t.contactDesc);
       document.getElementById('contact-email-label').textContent = localizeDigits(t.contactEmailLabel);
-      const profilesLabelEl = document.getElementById('contact-profiles-label');
-      if (profilesLabelEl) profilesLabelEl.textContent = localizeDigits(t.contactProfilesLabel);
-      const githubTitleEl = document.getElementById('contact-github-title');
-      if (githubTitleEl) githubTitleEl.textContent = localizeDigits(t.contactGithubTitle);
-      const linkedinTitleEl = document.getElementById('contact-linkedin-title');
-      if (linkedinTitleEl) linkedinTitleEl.textContent = localizeDigits(t.contactLinkedinTitle);
-      const youtubeTitleEl = document.getElementById('contact-youtube-title');
-      if (youtubeTitleEl) youtubeTitleEl.textContent = localizeDigits(t.contactYoutubeTitle);
-      const telegramTitleEl = document.getElementById('contact-telegram-title');
-      if (telegramTitleEl) telegramTitleEl.textContent = localizeDigits(t.contactTelegramTitle);
-      const instagramTitleEl = document.getElementById('contact-instagram-title');
-      if (instagramTitleEl) instagramTitleEl.textContent = localizeDigits(t.contactInstagramTitle);
-      const goodreadsTitleEl = document.getElementById('contact-goodreads-title');
-      if (goodreadsTitleEl) goodreadsTitleEl.textContent = localizeDigits(t.contactGoodreadsTitle);
-      const cratesioTitleEl = document.getElementById('contact-cratesio-title');
-      if (cratesioTitleEl) cratesioTitleEl.textContent = localizeDigits(t.contactCratesioTitle);
+      document.getElementById('contact-profiles-label').textContent = localizeDigits(t.contactProfilesLabel);
       document.getElementById('contact-type-label').textContent = localizeDigits(t.contactTypeLabel);
+
+      const profileTitleMap = {
+        'contact-github-title': t.contactGithubTitle,
+        'contact-linkedin-title': t.contactLinkedinTitle,
+        'contact-youtube-title': t.contactYoutubeTitle,
+        'contact-telegram-title': t.contactTelegramTitle,
+        'contact-instagram-title': t.contactInstagramTitle,
+        'contact-goodreads-title': t.contactGoodreadsTitle,
+        'contact-cratesio-title': t.contactCratesioTitle
+      };
+      Object.entries(profileTitleMap).forEach(([elId, label]) => {
+        const el = document.getElementById(elId);
+        if (el && label) el.textContent = localizeDigits(label);
+      });
+
+      const tabsContainer = document.getElementById('inquiry-tabs');
+      const types = Object.entries(t.inquiryTypes);
+
+      tabsContainer.innerHTML = types.map(([key, config]) => {
+        const isSelected = state.inquiryType === key;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isSelected}"
+            data-inquiry-type="${key}"
+            class="inquiry-tab-btn px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer text-center ${
+              isSelected ? 'btn-primary border-transparent' : 'btn-secondary'
+            }"
+          >
+            ${formatText(config.label)}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inquiry-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.inquiryType = btn.getAttribute('data-inquiry-type');
+          renderContact();
+        });
+      });
+
+      const currentConfig = t.inquiryTypes[state.inquiryType];
+      document.getElementById('inquiry-type-input').value = state.inquiryType;
       document.getElementById('label-name').textContent = localizeDigits(t.labelName);
       document.getElementById('label-email').textContent = localizeDigits(t.labelEmail);
-      const phoneLabelEl = document.getElementById('label-phone');
+      document.getElementById('label-phone').textContent = localizeDigits(t.labelPhone);
       const phoneInputEl = document.getElementById('sender-phone');
-      if (phoneLabelEl) phoneLabelEl.textContent = localizeDigits(t.labelPhone);
-      if (phoneInputEl) phoneInputEl.placeholder = localizeDigits(t.phonePlaceholder);
+      if (phoneInputEl) {
+        phoneInputEl.placeholder = localizeDigits(t.phonePlaceholder || '+1 555 234 5678');
+        phoneInputEl.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+        phoneInputEl.style.textAlign = isEn ? 'left' : 'right';
+      }
+      document.getElementById('label-dynamic').textContent = localizeDigits(currentConfig.dynamicLabel);
+      document.getElementById('dynamic-input').placeholder = localizeDigits(currentConfig.dynamicPlaceholder);
       document.getElementById('label-message').textContent = localizeDigits(t.labelMessage);
       document.getElementById('submit-btn-text').textContent = localizeDigits(t.submitBtn);
       document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
@@ -3943,212 +3754,150 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
           ? `© ${year} PARSA. All rights reserved.`
           : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
       }
+    }
 
-      // Render Segmented Inquiry Tabs
-      const tabsContainer = document.getElementById('inquiry-tabs');
-      tabsContainer.innerHTML = Object.entries(t.inquiryTypes).map(([key, cfg]) => {
-        const active = state.inquiryType === key;
-        return `
-          <button
-            type="button"
-            data-inquiry="${key}"
-            class="inquiry-tab-btn px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${active ? 'btn-primary border-transparent' : 'btn-secondary'}"
-          >
-            ${formatText(cfg.label)}
-          </button>
-        `;
-      }).join('');
-
-      // Update Dynamic Field Label & Placeholder
-      const activeCfg = t.inquiryTypes[state.inquiryType];
-      document.getElementById('inquiry-type-input').value = state.inquiryType;
-      document.getElementById('label-dynamic').textContent = localizeDigits(activeCfg.dynamicLabel);
-      document.getElementById('dynamic-input').placeholder = localizeDigits(activeCfg.dynamicPlaceholder);
-
-      document.querySelectorAll('.inquiry-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.inquiryType = btn.getAttribute('data-inquiry');
-          renderContact();
-        });
-      });
-
-      const selectMockBtn = document.querySelector('[data-select-inquiry="mock_interview"]');
-      if (selectMockBtn) {
-        selectMockBtn.addEventListener('click', () => {
-          state.inquiryType = 'mock_interview';
-          renderContact();
-          const tabsEl = document.getElementById('inquiry-tabs');
-          if (tabsEl) {
-            tabsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        });
-      }
+    function renderAll() {
+      renderNavigation();
+      renderHomeAndAbout();
+      renderSkills();
+      renderProjects();
+      renderArticles();
+      renderHub();
+      renderContact();
     }
 
     /* ==========================================================================
-       ARTICLE READER MODAL
+       MODALS: FULL 11-SECTION CASE STUDY
        ========================================================================== */
-    function openProjectCaseStudy(slug) {
+    function openProjectModal(slug) {
       const project = PORTFOLIO_DATA.projects.find(p => p.slug === slug);
       if (!project) return;
 
+      const t = PORTFOLIO_DATA.ui[state.lang];
+      const labels = t.caseStudyLabels;
+      const content = project[state.lang];
       const isEn = state.lang === 'en';
-      const content = isEn ? project.en : project.fa;
-      const labels = PORTFOLIO_DATA.ui[state.lang].caseStudyLabels;
-      const categoryLabel = isEn ? project.category : (project.faCategory || project.category);
-      const yearLabel = isEn ? project.year : (project.faYear || project.year);
 
       document.getElementById('modal-project-title').textContent = localizeDigits(content.title);
-      document.getElementById('project-modal-body').innerHTML = `
-        <div class="space-y-4 pb-6 hairline-b">
-          <div class="flex flex-wrap items-center gap-3 text-xs font-mono-tech" style="color: var(--accent-secondary);">
-            <span>${formatText(categoryLabel)}</span>
-            <span>•</span>
-            <span>${formatText(yearLabel)}</span>
+
+      const body = document.getElementById('project-modal-body');
+      body.innerHTML = `
+        <div class="pb-6 hairline-b">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono-tech mb-3" style="color: var(--accent-secondary);">
+            <span>${formatText(isEn ? project.category : project.faCategory)}</span>
+            <span>·</span>
+            <span>${formatText(isEn ? project.year : project.faYear)}</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold">${formatText(content.title)}</h2>
-          <p class="text-base" style="color: var(--text-secondary);">${formatText(content.tagline)}</p>
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">${formatText(content.title)}</h2>
+          <p class="text-base sm:text-lg" style="color: var(--text-secondary);">${formatText(content.tagline)}</p>
         </div>
 
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.introduction)}</h4>
-          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.introduction)}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <section>
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.introduction)}</h4>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.introduction)}</p>
+          </section>
+          <section>
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.overview)}</h4>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.overview)}</p>
+          </section>
         </div>
 
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.overview)}</h4>
-          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.overview)}</p>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.features)}</h4>
-          <ul class="space-y-2 text-sm sm:text-base list-disc list-inside" style="color: var(--text-secondary);">
-            ${content.features.map(feat => `<li>${formatText(feat)}</li>`).join('')}
+        <section class="surface-card p-6">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--accent-secondary);">${formatText(labels.features)}</h4>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            ${content.features.map(f => `
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-tech text-xs mt-1" style="color: var(--accent-secondary);">✓</span>
+                <span>${formatText(f)}</span>
+              </li>
+            `).join('')}
           </ul>
-        </div>
+        </section>
 
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.architecture)}</h4>
-          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.architecture)}</p>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.techStack)}</h4>
-          <div class="flex flex-wrap gap-2">
-            ${project.stackSummary.map(tech => `<span class="tech-badge">${formatText(tech)}</span>`).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.databaseDesign)}</h4>
-          <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.databaseDesign)}</code></pre>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.apiDesign)}</h4>
-          <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.apiDesign)}</code></pre>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.security)}</h4>
-          <ul class="space-y-2 text-sm sm:text-base list-disc list-inside" style="color: var(--text-secondary);">
-            ${content.security.map(sec => `<li>${formatText(sec)}</li>`).join('')}
-          </ul>
-        </div>
-
-        ${Array.isArray(project.screenshots) && project.screenshots.length > 0 ? `
-          <div class="space-y-4">
-            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.screenshots)}</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${project.screenshots.map(shot => `
-                <figure class="surface-card overflow-hidden">
-                  <img src="${shot.url}" alt="${escapeHTML(isEn ? shot.enCaption : shot.faCaption)}" loading="lazy" class="w-full h-48 object-cover hairline-b" />
-                  <figcaption class="p-3 text-xs" style="color: var(--text-secondary);">${formatText(isEn ? shot.enCaption : shot.faCaption)}</figcaption>
-                </figure>
-              `).join('')}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <section class="lg:col-span-2 surface-card p-6">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.architecture)}</h4>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.architecture)}</p>
+          </section>
+          <section class="surface-card p-6">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.techStack)}</h4>
+            <div class="flex flex-wrap gap-2">
+              ${project.stackSummary.map(s => `<span class="tech-badge">${formatText(s)}</span>`).join('')}
             </div>
+          </section>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section>
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.databaseDesign)}</h4>
+            <div class="code-window p-4 overflow-x-auto">
+              <pre class="font-mono-tech text-xs leading-relaxed"><code>${escapeHTML(content.databaseDesign)}</code></pre>
+            </div>
+          </section>
+          <section>
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.apiDesign)}</h4>
+            <div class="code-window p-4 overflow-x-auto">
+              <pre class="font-mono-tech text-xs leading-relaxed"><code>${escapeHTML(content.apiDesign)}</code></pre>
+            </div>
+          </section>
+        </div>
+
+        <section class="surface-card p-6 hairline-inline-start">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--accent-secondary);">${formatText(labels.security)}</h4>
+          <ul class="space-y-2.5 text-sm">
+            ${content.security.map(sec => `
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono-tech text-xs mt-1" style="color: var(--accent-secondary);">■</span>
+                <span>${formatText(sec)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+
+        <section>
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--accent-secondary);">${formatText(labels.screenshots)}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${project.screenshots.map(shot => `
+              <figure class="surface-card overflow-hidden">
+                <img src="${shot.url}" alt="${escapeHTML(isEn ? shot.enCaption : shot.faCaption)}" loading="lazy" class="w-full h-52 sm:h-60 object-cover hairline-b" />
+                <figcaption class="p-3.5 text-xs font-mono-tech" style="color: var(--text-secondary);">
+                  ${formatText(isEn ? shot.enCaption : shot.faCaption)}
+                </figcaption>
+              </figure>
+            `).join('')}
           </div>
-        ` : ''}
+        </section>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 hairline-t">
-          <div class="surface-card p-5 space-y-2">
-            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.challenges)}</h4>
+          <section class="surface-card p-6">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.challenges)}</h4>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.challenges)}</p>
-          </div>
-          <div class="surface-card p-5 space-y-2">
-            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.decisions)}</h4>
+          </section>
+          <section class="surface-card p-6">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider mb-3" style="color: var(--accent-secondary);">${formatText(labels.decisions)}</h4>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.decisions)}</p>
-          </div>
+          </section>
         </div>
       `;
 
-      document.getElementById('project-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeProjectCaseStudy() {
       const modal = document.getElementById('project-modal');
-      if (modal && !modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function openArticleReader(id) {
-      const article = PORTFOLIO_DATA.articles.find(a => a.id === id);
-      if (!article) return;
-
-      const isEn = state.lang === 'en';
-      const content = isEn ? article.en : article.fa;
-      const tagLabel = isEn ? article.tag : (article.faTag || article.tag);
-      const dateLabel = isEn ? article.date : (article.faDate || article.date);
-      const articleWrapperClass = article.id === 'vision-driven-industrial-data-acquisition' ? ' reader-article--vision-sysdesign' : '';
-
-      document.getElementById('reader-modal-tag').textContent = localizeDigits(`${tagLabel} · ${dateLabel}`);
-      document.getElementById('reader-modal-body').innerHTML = `
-        <div class="${articleWrapperClass.trim()}">
-          <h2 class="text-2xl sm:text-3xl font-bold mb-6">${formatText(content.title)}</h2>
-          <div class="space-y-4 text-base leading-relaxed mb-6" style="color: var(--text-secondary);">
-            ${content.content.map(p => `<p>${formatText(p)}</p>`).join('')}
-          </div>
-          <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.codeSnippet)}</code></pre>
-        </div>
-      `;
-
-      document.getElementById('reader-modal').classList.remove('hidden');
+      modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeReaderModal() {
-      const modal = document.getElementById('reader-modal');
-      if (!modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     /* ==========================================================================
-       CLIPBOARD FALLBACK & FORMSPREE AJAX HANDLER
+       FORMSPREE ASYNC SUBMISSION & COPY EMAIL
        ========================================================================== */
-    function copyTextFallback(text, triggerBtn) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        const originalText = triggerBtn.textContent;
-        triggerBtn.textContent = 'Copied!';
-        setTimeout(() => { triggerBtn.textContent = originalText; }, 1800);
-      } catch (err) {}
-      document.body.removeChild(textarea);
-    }
-
-    function initFormspreeHandler() {
+    function initContactForm() {
       const form = document.getElementById('contact-form');
       const feedback = document.getElementById('form-feedback');
+      const submitBtn = document.getElementById('submit-btn');
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -4157,51 +3906,186 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         feedback.classList.remove('hidden');
         feedback.style.borderColor = 'var(--border-strong)';
         feedback.style.backgroundColor = 'var(--bg-primary)';
-        feedback.textContent = t.formSending;
+        feedback.textContent = localizeDigits(t.formSending);
+        submitBtn.disabled = true;
 
         try {
-          const formData = new FormData(form);
           const response = await fetch(form.action, {
             method: 'POST',
-            body: formData,
+            body: new FormData(form),
             headers: { 'Accept': 'application/json' }
           });
 
           if (response.ok) {
-            feedback.style.borderColor = 'var(--accent-secondary)';
-            feedback.textContent = t.formSuccess;
+            feedback.style.borderColor = '#2E7D32';
+            feedback.textContent = localizeDigits(t.formSuccess);
             form.reset();
+            document.getElementById('inquiry-type-input').value = state.inquiryType;
           } else {
-            throw new Error('Formspree response not ok');
+            throw new Error('Formspree response not OK');
           }
         } catch (err) {
-          feedback.style.borderColor = '#B91C1C';
-          feedback.textContent = t.formError;
+          feedback.style.borderColor = '#C62828';
+          feedback.textContent = localizeDigits(t.formError);
+        } finally {
+          submitBtn.disabled = false;
         }
       });
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('parsacodingsoftware@gmail.com');
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = state.lang === 'en' ? 'Copied' : 'کپی شد';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      });
+
+      const interviewCta = document.getElementById('hub-interview-cta');
+      if (interviewCta) {
+        interviewCta.addEventListener('click', () => {
+          state.inquiryType = 'mock_interview';
+          renderContact();
+        });
+      }
+
+      const webCta = document.getElementById('hub-web-cta');
+      if (webCta) {
+        webCta.addEventListener('click', () => {
+          state.inquiryType = 'project';
+          renderContact();
+          const dynamicInput = document.getElementById('dynamic-input');
+          if (dynamicInput && !dynamicInput.value) {
+            dynamicInput.value = state.lang === 'en'
+              ? 'Website & Web Application Build'
+              : 'طراحی و توسعه وب‌سایت و وب‌اپلیکیشن';
+          }
+        });
+      }
     }
 
     /* ==========================================================================
-       INITIALIZATION & GLOBAL EVENT LISTENERS
+       INITIALIZATION & EVENT LISTENERS
        ========================================================================== */
-    function renderAll() {
-      renderNavigation();
-      renderHomeAndAbout();
-      renderSkills();
-      renderProjects();
-      renderArticles();
-      renderReadingAndTutorialsHub();
-      renderContact();
+    const typewriterControllers = [];
+
+    function getTypewriterTargetText(el) {
+      const lang = state.lang || 'en';
+      if (lang === 'fa' && el.hasAttribute('data-typewriter-fa')) {
+        return el.getAttribute('data-typewriter-fa');
+      }
+      if (lang === 'en' && el.hasAttribute('data-typewriter-en')) {
+        return el.getAttribute('data-typewriter-en');
+      }
+      return el.getAttribute('data-typewriter') || '';
+    }
+
+    function syncSectionTypewritersLanguage() {
+      typewriterControllers.forEach(ctrl => ctrl.resetForCurrentLanguage());
+    }
+
+    function initSectionTypewriters() {
+      const targets = document.querySelectorAll('[data-typewriter]');
+      targets.forEach((el, index) => {
+        el.innerHTML = `<span class="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>`;
+        const textSpan = el.querySelector('.tw-text');
+        let fullText = getTypewriterTargetText(el);
+        let charIndex = 0;
+        let isDeleting = false;
+        let timerId = null;
+
+        function scheduleNext(fn, delay) {
+          if (timerId !== null) clearTimeout(timerId);
+          timerId = setTimeout(fn, delay);
+        }
+
+        function tick() {
+          if (!isDeleting) {
+            charIndex = Math.min(charIndex + 1, fullText.length);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === fullText.length) {
+              isDeleting = true;
+              scheduleNext(tick, 3500);
+              return;
+            }
+            scheduleNext(tick, 75);
+          } else {
+            charIndex = Math.max(charIndex - 1, 0);
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex === 0) {
+              isDeleting = false;
+              scheduleNext(tick, 600);
+              return;
+            }
+            scheduleNext(tick, 40);
+          }
+        }
+
+        function resetForCurrentLanguage() {
+          fullText = getTypewriterTargetText(el);
+          charIndex = 0;
+          isDeleting = false;
+          textSpan.textContent = '';
+          scheduleNext(tick, 120);
+        }
+
+        typewriterControllers.push({ resetForCurrentLanguage });
+        scheduleNext(tick, index * 220);
+      });
+    }
+
+    function initCustomScrollController() {
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const percentLabel = document.getElementById('scroll-percent-label');
+      if (!scrollTopBtn || !percentLabel) return;
+
+      let ticking = false;
+
+      function updateScrollMetrics() {
+        ticking = false;
+        const docEl = document.documentElement;
+        const scrollTop = window.scrollY || docEl.scrollTop || 0;
+        const scrollableHeight = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollableHeight)) : 0;
+        const percentage = Math.round(progress * 100);
+
+        percentLabel.textContent = `${percentage}%`;
+        scrollTopBtn.classList.toggle('is-visible', scrollTop > 320);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollMetrics);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollMetrics);
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+      });
+
+      updateScrollMetrics();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('current-year').textContent = new Date().getFullYear();
 
-      // Apply initial theme & language
       applyTheme(state.theme);
       applyLanguage(state.lang);
+      loadArticlesFromArchive();
 
-      // Theme & Language Toggle Listeners
       document.getElementById('theme-toggle').addEventListener('click', () => {
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
       });
@@ -4210,17 +4094,13 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         applyLanguage(state.lang === 'en' ? 'fa' : 'en');
       });
 
-      // Mobile Navigation Toggle
-      const mobileNavEl = document.getElementById('mobile-nav');
-      setMobileMenuState(!mobileNavEl.classList.contains('hidden'));
-
       document.getElementById('mobile-menu-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        const isCurrentlyOpen = !document.getElementById('mobile-nav').classList.contains('hidden');
-        setMobileMenuState(!isCurrentlyOpen);
+        const nav = document.getElementById('mobile-nav');
+        const isOpen = !nav.classList.contains('hidden');
+        setMobileMenuState(!isOpen);
       });
 
-      // Close mobile drawer when clicking outside header/drawer
       document.addEventListener('click', (e) => {
         const nav = document.getElementById('mobile-nav');
         const menuBtn = document.getElementById('mobile-menu-btn');
@@ -4229,252 +4109,20 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       });
 
-      // Modal Close Listeners
-      document.getElementById('close-project-modal').addEventListener('click', closeProjectCaseStudy);
-      document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectCaseStudy);
-      document.getElementById('close-reader-modal').addEventListener('click', closeReaderModal);
-      document.getElementById('reader-modal-backdrop').addEventListener('click', closeReaderModal);
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal-backdrop').addEventListener('click', closeProjectModal);
 
-      // Escape Key Handler for Modals & Mobile Drawer
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeProjectCaseStudy();
-          closeReaderModal();
+          closeProjectModal();
           setMobileMenuState(false);
         }
       });
 
-      // Copy Email with Clipboard API + Fallback
-      document.getElementById('copy-email-btn').addEventListener('click', (e) => {
-        const email = 'parsacodingsoftware@gmail.com';
-        const btn = e.currentTarget;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(() => {
-            const orig = btn.textContent;
-            btn.textContent = 'Copied!';
-            setTimeout(() => { btn.textContent = orig; }, 1800);
-          }).catch(() => copyTextFallback(email, btn));
-        } else {
-          copyTextFallback(email, btn);
-        }
-      });
-
-      // Floating Scroll-to-Top & Scroll Depth Telemetry
-      const scrollTopBtn = document.getElementById('scroll-top-btn');
-      const scrollPercentLabel = document.getElementById('scroll-percent-label');
-
-      const updateScrollTelemetry = () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
-
-        if (scrollPercentLabel) {
-          scrollPercentLabel.textContent = localizeDigits(`${pct}%`);
-        }
-        if (scrollTopBtn) {
-          scrollTopBtn.classList.toggle('is-visible', scrollTop > 320);
-        }
-      };
-
-      window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
-      window.addEventListener('resize', updateScrollTelemetry, { passive: true });
-      updateScrollTelemetry();
-
-      if (scrollTopBtn) {
-        scrollTopBtn.addEventListener('click', () => {
-          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-        });
-      }
-
-      // Initialize Formspree
-      initFormspreeHandler();
-
-      // Preset inquiry type & context from hub cards (e.g. Website & Web Application)
-      document.querySelectorAll('[data-preset-inquiry]').forEach(el => {
-        el.addEventListener('click', () => {
-          const targetType = el.getAttribute('data-preset-inquiry');
-          const contextValue = el.getAttribute('data-preset-context') || '';
-          if (targetType && PORTFOLIO_DATA.ui[state.lang].inquiryTypes[targetType]) {
-            state.inquiryType = targetType;
-            renderContact();
-          }
-          const dynamicInput = document.getElementById('dynamic-input');
-          if (dynamicInput && contextValue && !dynamicInput.value.trim()) {
-            dynamicInput.value = localizeDigits(contextValue);
-          }
-        });
-      });
-
-      // Make entire hub-portal-card clickable unless clicking an interactive link/button inside it
-      document.querySelectorAll('.hub-portal-card').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('a, button')) return;
-          const primaryLink = card.querySelector('.hub-portal-overlay-link, a[href]');
-          if (!primaryLink) return;
-          const href = primaryLink.getAttribute('href');
-          if (!href) return;
-          if (href.startsWith('#')) {
-            const target = document.querySelector(href);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth' });
-            }
-          } else {
-            window.location.href = href;
-          }
-        });
-      });
-
-      // Initialize Typewriter effect for section indexes
+      initContactForm();
       initSectionTypewriters();
+      initCustomScrollController();
     });
-
-    /* ==========================================================================
-       SECTION INDEX TYPEWRITER EFFECT
-       ========================================================================== */
-    const typewriterControllers = new Map();
-
-    function getTargetTypewriterString(el) {
-      const lang = document.documentElement.getAttribute('lang') || state.lang || 'en';
-      const attrName = lang === 'fa' ? 'data-typewriter-fa' : 'data-typewriter-en';
-      const raw = el.getAttribute(attrName)
-        || el.getAttribute('data-typewriter')
-        || el.textContent
-        || '';
-      return localizeDigits(raw.trim(), lang);
-    }
-
-    function ensureTypewriterStructure(el) {
-      let textSpan = el.querySelector('.tw-text');
-      let cursorSpan = el.querySelector('.typewriter-cursor');
-
-      if (!textSpan || !cursorSpan) {
-        const initialText = (el.textContent || '').trim();
-        el.textContent = '';
-
-        textSpan = document.createElement('span');
-        textSpan.className = 'tw-text';
-        textSpan.textContent = initialText;
-
-        cursorSpan = document.createElement('span');
-        cursorSpan.className = 'typewriter-cursor';
-        cursorSpan.setAttribute('aria-hidden', 'true');
-
-        el.appendChild(textSpan);
-        el.appendChild(cursorSpan);
-      }
-
-      return { textSpan, cursorSpan };
-    }
-
-    function syncSectionTypewritersLanguage() {
-      document.querySelectorAll('.section-index').forEach(el => {
-        const { textSpan } = ensureTypewriterStructure(el);
-        const ctrl = typewriterControllers.get(el);
-        const nextText = getTargetTypewriterString(el);
-
-        if (ctrl && ctrl.timer) {
-          clearTimeout(ctrl.timer);
-          ctrl.timer = null;
-        }
-
-        if (ctrl && ctrl.hasTyped) {
-          textSpan.textContent = nextText;
-          ctrl.currentIndex = nextText.length;
-        } else {
-          textSpan.textContent = nextText;
-          if (ctrl) ctrl.currentIndex = nextText.length;
-        }
-      });
-    }
-
-    function runTypewriterOnce(el, { typeSpeed = 55, startDelay = 120 } = {}) {
-      const { textSpan } = ensureTypewriterStructure(el);
-      const fullText = getTargetTypewriterString(el);
-
-      let ctrl = typewriterControllers.get(el);
-      if (!ctrl) {
-        ctrl = { timer: null, hasTyped: false, currentIndex: 0 };
-        typewriterControllers.set(el, ctrl);
-      }
-
-      if (ctrl.timer) {
-        clearTimeout(ctrl.timer);
-        ctrl.timer = null;
-      }
-
-      const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (prefersReducedMotion || !fullText) {
-        textSpan.textContent = fullText;
-        ctrl.hasTyped = true;
-        ctrl.currentIndex = fullText.length;
-        return;
-      }
-
-      textSpan.textContent = '';
-      ctrl.currentIndex = 0;
-
-      const step = () => {
-        if (ctrl.currentIndex < fullText.length) {
-          ctrl.currentIndex += 1;
-          textSpan.textContent = fullText.slice(0, ctrl.currentIndex);
-          ctrl.timer = setTimeout(step, typeSpeed);
-        } else {
-          ctrl.timer = null;
-          ctrl.hasTyped = true;
-        }
-      };
-
-      ctrl.timer = setTimeout(step, startDelay);
-    }
-
-    function initSectionTypewriters() {
-      const elements = Array.from(document.querySelectorAll('.section-index'));
-      if (!elements.length) return;
-
-      elements.forEach(el => {
-        ensureTypewriterStructure(el);
-        typewriterControllers.set(el, { timer: null, hasTyped: false, currentIndex: 0 });
-      });
-
-      const isInViewport = (el) => {
-        const rect = el.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        return rect.top < vh * 0.92 && rect.bottom > 0;
-      };
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                const target = entry.target;
-                const ctrl = typewriterControllers.get(target);
-                if (!ctrl || !ctrl.hasTyped) {
-                  runTypewriterOnce(target, { typeSpeed: 50, startDelay: 100 });
-                }
-                observer.unobserve(target);
-              }
-            });
-          },
-          { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-        );
-
-        elements.forEach(el => {
-          if (isInViewport(el)) {
-            runTypewriterOnce(el, { typeSpeed: 50, startDelay: 120 });
-          } else {
-            observer.observe(el);
-          }
-        });
-      } else {
-        elements.forEach((el, idx) => {
-          runTypewriterOnce(el, { typeSpeed: 50, startDelay: 120 + idx * 120 });
-        });
-      }
-    }
   </script>
 </body>
 </html>
