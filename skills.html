@@ -191,14 +191,13 @@
       text-align: left;
     }
 
-    /* راست‌چین شدن کل Hero بخش مهارت‌ها در فارسی */
+    /* Right-align Hero section and Mock Interview / CTA blocks in Persian */
     html[lang="fa"] section.hairline-b,
     [dir="rtl"] section.hairline-b {
       direction: rtl;
       text-align: right;
     }
-    
-    /* راست‌چین شدن متون و کارت‌های آماری داخل Hero */
+
     html[lang="fa"] #breadcrumb-bar,
     html[lang="fa"] #page-heading,
     html[lang="fa"] #hero-subtitle,
@@ -216,8 +215,7 @@
       direction: rtl;
       text-align: right;
     }
-    
-    /* جلوگیری از به هم ریختن جهت اعداد، نشانه‌ها و نام ابزارها در کارت‌ها */
+
     html[lang="fa"] #skills-metrics .font-mono-tech,
     [dir="rtl"] #skills-metrics .font-mono-tech {
       direction: rtl;
@@ -225,10 +223,22 @@
       text-align: right;
     }
 
-    /* RTL alignment for Bottom CTA ("کاربرد در پروژه‌های واقعی") in FA */
+    /* RTL alignment for Mock Interview and Bottom CTA sections in FA */
+    html[lang="fa"] #mock-kicker,
+    html[lang="fa"] #mock-title,
+    html[lang="fa"] #mock-desc,
+    html[lang="fa"] #mock-highlights,
+    html[lang="fa"] #mock-highlights li,
+    html[lang="fa"] #mock-meta-label,
     html[lang="fa"] #cta-kicker,
     html[lang="fa"] #cta-title,
     html[lang="fa"] #cta-desc,
+    [dir="rtl"] #mock-kicker,
+    [dir="rtl"] #mock-title,
+    [dir="rtl"] #mock-desc,
+    [dir="rtl"] #mock-highlights,
+    [dir="rtl"] #mock-highlights li,
+    [dir="rtl"] #mock-meta-label,
     [dir="rtl"] #cta-kicker,
     [dir="rtl"] #cta-title,
     [dir="rtl"] #cta-desc {
@@ -237,6 +247,37 @@
       text-align: right !important;
       font-family: var(--font-fa) !important;
       letter-spacing: 0;
+    }
+
+    html[lang="fa"] #mock-badge,
+    [dir="rtl"] #mock-badge {
+      direction: rtl !important;
+      unicode-bidi: isolate;
+      font-family: var(--font-fa) !important;
+    }
+
+    [data-theme="dark"] .mock-interview-panel {
+      background:
+        radial-gradient(circle at top right, rgba(194, 163, 118, 0.16), transparent 48%),
+        radial-gradient(circle at bottom left, rgba(61, 100, 135, 0.16), transparent 52%),
+        var(--bg-elevated);
+    }
+
+    .mock-interview-panel:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .mock-highlight-chip {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.625rem;
+      padding: 0.625rem 0.75rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mock-highlight-chip:hover {
+      border-color: rgba(168, 139, 98, 0.45);
     }
 
     /* ==========================================================================
@@ -260,8 +301,8 @@
       box-shadow: var(--shadow-subtle);
     }
 
-    /* .hairline-b { border-bottom: 1px solid var(--border-hairline); }
-    .hairline-t { border-top: 1px solid var(--border-hairline); } */
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
 
     .btn-primary {
       background-color: var(--accent-primary);
@@ -918,32 +959,32 @@
        ======================================================================== -->
   <main id="skills-main">
     <!-- Hero Header -->
-<section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
-  <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
+    <section class="relative overflow-hidden py-14 sm:py-20 hairline-b">
+      <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
-      <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        <span></span>
-      </a>
-      <span id="breadcrumb-sep">/</span>
-      <span id="breadcrumb-current"></span>
-    </div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="breadcrumb-bar" class="mb-6 flex items-center gap-2 text-xs rtl:flex-row rtl:text-right" style="color: var(--text-muted);">
+          <a href="index.html" id="breadcrumb-home" class="hover:underline inline-flex items-center gap-1.5" style="color: var(--accent-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span></span>
+          </a>
+          <span id="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current"></span>
+        </div>
 
-    <div class="max-w-3xl text-start rtl:text-right">
-      <span class="section-index mb-3 inline-block" data-typewriter="02 // SKILLS" data-typewriter-en="02 // SKILLS" data-typewriter-fa="۰۲ // مهارت‌های فنی">02 // SKILLS</span>
-      <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
-      <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
-      <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
+        <div class="max-w-3xl text-start rtl:text-right">
+          <span class="section-index mb-3 inline-block" data-typewriter="02 // SKILLS" data-typewriter-en="02 // SKILLS" data-typewriter-fa="۰۲ // مهارت‌های فنی">02 // SKILLS</span>
+          <h1 id="page-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4"></h1>
+          <p id="hero-subtitle" class="font-mono-tech text-xs sm:text-sm tracking-wide uppercase py-3 my-4 hairline-t hairline-b" style="color: var(--text-secondary);"></p>
+          <p id="page-summary" class="text-base sm:text-lg mb-8 max-w-2xl" style="color: var(--text-secondary);"></p>
 
-      <div id="skills-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
-    </div>
-  </div>
-</section>
+          <div id="skills-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-start rtl:text-right"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Skills Matrix Section -->
     <section id="matrix-section" class="py-16 sm:py-24 hairline-b">
@@ -962,8 +1003,54 @@
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="py-16 sm:py-20">
+    <!-- ======================================================================
+         NEW SECTION: MOCK INTERVIEW (Positioned right above APPLIED IN PRODUCTION)
+         ====================================================================== -->
+    <section id="mock-interview-section" class="pt-16 sm:pt-20 pb-4">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="elevated-panel mock-interview-panel p-7 sm:p-10 relative overflow-hidden">
+          <!-- Decorative subtle top bronze rule -->
+          <div class="absolute inset-x-0 top-0 h-[2px] opacity-80 pointer-events-none" style="background: linear-gradient(90deg, transparent, var(--accent-secondary), var(--accent-primary), transparent);" aria-hidden="true"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl text-start rtl:text-right">
+              <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span id="mock-kicker" class="font-mono-tech text-xs uppercase tracking-wider font-semibold" style="color: var(--accent-secondary);"></span>
+                <span id="mock-badge" class="tech-badge text-[11px]" style="color: var(--text-primary); border-color: rgba(168, 139, 98, 0.35);"></span>
+              </div>
+
+              <h2 id="mock-title" class="text-2xl sm:text-3xl font-bold mb-3"></h2>
+              <p id="mock-desc" class="text-sm sm:text-base mb-6" style="color: var(--text-secondary);"></p>
+
+              <!-- Session Highlights -->
+              <ul id="mock-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm" style="color: var(--text-primary);"></ul>
+            </div>
+
+            <div class="surface-card p-5 sm:p-6 flex flex-col items-stretch sm:items-center lg:items-stretch justify-between gap-4 lg:w-72 shrink-0" style="background-color: var(--bg-primary);">
+              <div class="text-start rtl:text-right">
+                <span id="mock-meta-label" class="font-mono-tech text-[11px] uppercase tracking-wider block mb-1" style="color: var(--text-muted);"></span>
+                <p id="mock-meta-note" class="text-xs leading-relaxed" style="color: var(--text-secondary);"></p>
+              </div>
+
+              <a
+                href="index.html#contact"
+                id="mock-register-btn"
+                class="btn-primary px-6 py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              >
+                <span></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA (APPLIED IN PRODUCTION) -->
+    <section id="applied-in-production-section" class="py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="surface-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="max-w-2xl text-start rtl:text-right">
@@ -1050,6 +1137,19 @@
             security: 'Security & Linux',
             management: 'Management & Strategy'
           },
+          mockKicker: 'MOCK INTERVIEW // 1-ON-1 SIMULATION',
+          mockBadge: '60–90 MIN · LIVE',
+          mockTitle: 'Practice System Design, Backend & Security Interviews',
+          mockDesc: 'Simulate real engineering interviews covering architecture trade-offs, Python/Rust/SQL deep dives, API security, and actionable feedback on how you communicate decisions.',
+          mockHighlights: [
+            'System Design & Scalability Walkthroughs',
+            'Backend, Database & Security Deep Dives',
+            'Structured Actionable Feedback & Roadmap',
+            'Tailored to Mid-Level to Senior Roles'
+          ],
+          mockMetaLabel: 'BOOK YOUR SLOT',
+          mockMetaNote: 'Share your target role and focus area on the contact page to schedule a session.',
+          mockRegisterBtn: 'Register for Mock Interview',
           ctaKicker: 'APPLIED IN PRODUCTION',
           ctaTitle: 'See How These Technologies Come Together in Real Systems',
           ctaDesc: 'Inspect full database schemas, OpenAPI specifications, security controls, and architectural trade-offs across selected case studies.',
@@ -1077,6 +1177,19 @@
             security: 'امنیت و لینوکس',
             management: 'مدیریت و استراتژی'
           },
+          mockKicker: 'مصاحبه آزمایشی // شبیه‌سازی واقعی',
+          mockBadge: '۶۰ تا ۹۰ دقیقه · تعاملی',
+          mockTitle: 'شبیه‌سازی مصاحبه فنی، طراحی سیستم و امنیت',
+          mockDesc: 'تجربه مصاحبه‌های واقعی مهندسی نرم‌افزار با تمرکز بر معماری سیستم، چالش‌های بک‌اند و دیتابیس، امنیت API و دریافت بازخورد دقیق و کاربردی.',
+          mockHighlights: [
+            'طراحی سیستم و بررسی Trade-offها در مقیاس بالا',
+            'پرسش‌های عمیق بک‌اند، پایگاه داده و امنیت سایبری',
+            'ارائه بازخورد ساختاریافته و نقشه راه بهبود',
+            'متناسب با سطوح Mid-Level تا Senior'
+          ],
+          mockMetaLabel: 'رزرو جلسه مصاحبه',
+          mockMetaNote: 'در فرم ارتباط، نقش هدف و حوزه مورد نظرتان را بنویسید تا زمان جلسه هماهنگ شود.',
+          mockRegisterBtn: 'ثبت‌نام',
           ctaKicker: 'کاربرد در پروژه‌های واقعی',
           ctaTitle: 'مشاهده پیاده‌سازی این فناوری‌ها در سیستم‌های عملیاتی',
           ctaDesc: 'اسکیمای پایگاه داده، قراردادهای OpenAPI، کنترل‌های امنیتی و تصمیمات معماری را در مطالعات موردی پروژه‌ها بررسی کنید.',
@@ -1249,7 +1362,6 @@
       const mobileNavLinks = document.getElementById('mobile-nav-links');
       const isEn = state.lang === 'en';
 
-
       const navbarBrandEl = document.getElementById('navbar-brand-name');
       if (navbarBrandEl) {
         const brandText = isEn ? 'PARSA' : 'پارسا';
@@ -1318,6 +1430,34 @@
           renderSkillsGrid();
         });
       });
+
+      // Render Mock Interview section copy (above APPLIED IN PRODUCTION)
+      document.getElementById('mock-kicker').textContent = localizeDigits(t.mockKicker);
+      const mockBadgeEl = document.getElementById('mock-badge');
+      if (mockBadgeEl) {
+        const badgeParts = String(t.mockBadge).split('·').map(part => part.trim());
+        if (!isEn && badgeParts.length === 2) {
+          mockBadgeEl.innerHTML = `<span dir="rtl" style="unicode-bidi: isolate;">${formatText(badgeParts[0])}</span> <span style="color: var(--accent-secondary);">·</span> <span dir="rtl" style="unicode-bidi: isolate;">${formatText(badgeParts[1])}</span>`;
+        } else {
+          mockBadgeEl.textContent = formatText(t.mockBadge);
+        }
+      }
+      document.getElementById('mock-title').textContent = localizeDigits(t.mockTitle);
+      document.getElementById('mock-desc').textContent = localizeDigits(t.mockDesc);
+      const mockMetaLabelEl = document.getElementById('mock-meta-label');
+      if (mockMetaLabelEl) mockMetaLabelEl.textContent = localizeDigits(t.mockMetaLabel);
+      const mockMetaNoteEl = document.getElementById('mock-meta-note');
+      if (mockMetaNoteEl) mockMetaNoteEl.textContent = localizeDigits(t.mockMetaNote);
+      document.querySelector('#mock-register-btn span').textContent = localizeDigits(t.mockRegisterBtn);
+      const highlightsEl = document.getElementById('mock-highlights');
+      if (highlightsEl && Array.isArray(t.mockHighlights)) {
+        highlightsEl.innerHTML = t.mockHighlights.map(item => `
+          <li class="mock-highlight-chip flex items-center gap-2.5">
+            <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color: var(--accent-secondary);" aria-hidden="true"></span>
+            <span>${formatText(item)}</span>
+          </li>
+        `).join('');
+      }
 
       document.getElementById('cta-kicker').textContent = localizeDigits(t.ctaKicker);
       document.getElementById('cta-title').textContent = localizeDigits(t.ctaTitle);
