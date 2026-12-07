@@ -879,7 +879,7 @@
         { id: 'articles', num: '06', en: 'Articles', fa: 'مقالات', href: 'articles.html' },
         { id: 'books', num: '07', en: 'Book Reviews', fa: 'مرور کتاب‌ها', href: 'books.html' },
         { id: 'tutorial', num: '08', en: 'Tutorial', fa: 'آموزش‌ها', href: 'course.html', active: true },
-        { id: 'contact', num: '08', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
+        { id: 'contact', num: '09', en: 'Contact', fa: 'ارتباط', href: 'index.html#contact' }
       ],
       
       ui: {
@@ -1985,19 +1985,18 @@ LIMIT 25;`
             </div>
 
             <div class="px-6 sm:px-7 pb-6 flex flex-col sm:flex-row gap-2.5">
-              <button
-                type="button"
-                data-course-slug="${course.slug}"
-                class="open-syllabus-btn btn-primary flex-1 py-3 px-4 text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              <a
+                href="course-detail.html?slug=${encodeURIComponent(course.slug)}"
+                class="open-syllabus-btn btn-primary flex-1 py-3 px-4 text-sm font-medium inline-flex items-center justify-center gap-2"
               >
                 <span>${formatText(t.viewSyllabus)}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="rtl:rotate-180">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </button>
+              </a>
               <a
-                index.html#contact-form-card"
+                href="index.html#contact-form-card"
                 class="btn-secondary py-3 px-4 text-xs font-mono-tech inline-flex items-center justify-center"
               >
                 ${isEn ? 'Enroll' : 'ثبت‌نام'}
@@ -2007,9 +2006,6 @@ LIMIT 25;`
         `;
       }).join('');
 
-      document.querySelectorAll('.open-syllabus-btn').forEach(btn => {
-        btn.addEventListener('click', () => openCourseModal(btn.getAttribute('data-course-slug')));
-      });
     }
 
     function renderLabs() {
