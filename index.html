@@ -9,10 +9,9 @@
 
   <!-- Icons & Social Link Preview (Open Graph / WhatsApp / Telegram / LinkedIn) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15.5 -14 114 114'%3E%3Cstyle%3E.m%7Bstroke:%23171A1F%7D@media (prefers-color-scheme:dark)%7B.m%7Bstroke:%23F7F6F2%7D%7D%3C/style%3E%3Cg class='m' fill='none' stroke-width='4'%3E%3Cpath d='M7 0L22 0L22 96L4 96' stroke-linecap='square'/%3E%3Cpath d='M30 0C67 0,67 54,30 54' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='73' cy='-2' r='8' fill='%23C29B61'/%3E%3C/svg%3E" />
-  <!-- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171A1F'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23F8F8F6' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M21 46V18h13.5c5.523 0 10 4.477 10 10s-4.477 10-10 10H21' fill='none' stroke='%23F8F8F6' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2' fill='%23A88B62'/%3E%3C/svg%3E" /> -->
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23171A1F'/%3E%3Cpath d='M58 128V52h38c15.464 0 28 12.536 28 28s-12.536 28-28 28H58' fill='none' stroke='%23F8F8F6' stroke-width='12' stroke-linecap='square'/%3E%3Crect x='114' y='114' width='24' height='24' rx='5' fill='%23A88B62'/%3E%3C/svg%3E" />
 
-    <!-- Open Graph: Telegram, WhatsApp, LinkedIn, Facebook -->
+  <!-- Open Graph: Telegram, WhatsApp, LinkedIn, Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PARSA." />
   <meta property="og:url" content="https://parsaparvizi.ir/" />
@@ -290,12 +289,12 @@
     html[lang="en"] #navbar-brand-name {
       display: none !important;
     }
-    
+
     /* FA: P mark only */
     html[lang="fa"] #brand-wordmark-en {
       display: none !important;
     }
-    
+
     /* Old logos (if still in HTML) */
     #brand-logo-en,
     #brand-logo-fa {
@@ -305,7 +304,7 @@
     .brand-mark-stroke { stroke: #0B0D10; }
     [data-theme="dark"] .brand-mark-stroke { stroke: #F7F6F2; }
     .brand-mark-dot { fill: #C29B61; }
-    
+
     html[lang="en"] #brand-logo,
     html[lang="en"] #navbar-brand-name { display: none !important; }
     html[lang="fa"] #brand-wordmark-en { display: none !important; }
@@ -394,6 +393,138 @@
       border-radius: 9999px;
       background-color: var(--accent-secondary);
       flex-shrink: 0;
+    }
+
+    /* Hub Cards for Book Reviews (Goodreads) & Tutorials (YouTube) above Contact */
+    .hub-portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem;
+      border-radius: 0.875rem;
+      background: linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .hub-portal-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .hub-portal-overlay-link {
+      position: static;
+    }
+
+    .hub-portal-overlay-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 0.875rem;
+    }
+
+    .hub-portal-external-cta {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hub-portal-icon {
+      width: 3.35rem;
+      height: 3.35rem;
+      border-radius: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .hub-portal-card:hover .hub-portal-icon {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .hub-portal-card--goodreads:hover {
+      border-color: #7A5828;
+      box-shadow: 0 12px 28px -8px rgba(122, 88, 40, 0.26);
+    }
+
+    [data-theme="dark"] .hub-portal-card--goodreads:hover {
+      border-color: #C49A5A;
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hub-portal-card--goodreads:hover .hub-portal-icon {
+      background-color: #553B08;
+      border-color: #553B08;
+      color: #F8F5EE;
+      box-shadow: 0 8px 18px -4px rgba(85, 59, 8, 0.45);
+    }
+
+    .hub-portal-card--youtube:hover {
+      border-color: #E11D48;
+      box-shadow: 0 12px 28px -8px rgba(225, 29, 72, 0.24);
+    }
+
+    [data-theme="dark"] .hub-portal-card--youtube:hover {
+      border-color: #FF4E45;
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hub-portal-card--youtube:hover .hub-portal-icon {
+      background: linear-gradient(135deg, #FF0000 0%, #B91C1C 100%);
+      border-color: #FF0000;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -4px rgba(255, 0, 0, 0.45);
+    }
+
+    .hub-portal-card--web:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 12px 28px -8px rgba(38, 62, 84, 0.26);
+    }
+
+    [data-theme="dark"] .hub-portal-card--web:hover {
+      border-color: #60A5FA;
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hub-portal-card--web:hover .hub-portal-icon {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, #1C2F40 100%);
+      border-color: var(--accent-primary);
+      color: #F8F8F6;
+      box-shadow: 0 8px 18px -4px rgba(38, 62, 84, 0.42);
+    }
+
+    .hub-portal-card--interview:hover {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 12px 28px -8px rgba(168, 139, 98, 0.28);
+    }
+
+    [data-theme="dark"] .hub-portal-card--interview:hover {
+      border-color: #C2A376;
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hub-portal-card--interview:hover .hub-portal-icon {
+      background: linear-gradient(135deg, var(--accent-secondary) 0%, #7A5828 100%);
+      border-color: var(--accent-secondary);
+      color: #F8F8F6;
+      box-shadow: 0 8px 18px -4px rgba(168, 139, 98, 0.42);
+    }
+
+    #hub-tutorials-cta {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      border-color: #DC2626;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    #hub-tutorials-cta:hover {
+      background-color: #B91C1C;
+      border-color: #B91C1C;
     }
 
     /* Persian Contact Box Redesign */
@@ -516,7 +647,7 @@
     .brand-mark-dot {
       fill: #C29B61;
     }
-    
+
     /* EN: wordmark only · FA: P mark + Persian name */
     html[lang="en"] #brand-logo,
     html[lang="en"] #navbar-brand-name {
@@ -1165,14 +1296,6 @@
       box-shadow: var(--shadow-subtle);
     }
 
-    /* .hairline-b {
-      border-bottom: 1px solid var(--border-hairline);
-    } */
-
-    /* .hairline-t {
-      border-top: 1px solid var(--border-hairline);
-    } */
-
     .btn-primary {
       background-color: var(--accent-primary);
       color: #F8F8F6;
@@ -1505,7 +1628,7 @@
        ======================================================================== -->
   <header class="sticky top-0 z-40 hairline-b transition-colors duration-200" style="background-color: var(--header-backdrop); backdrop-filter: blur(12px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      
+
       <!-- Custom Brand Logo: PARSA. -->
       <a href="#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="PARSA Home">
 
@@ -1519,7 +1642,7 @@
         </g>
         <circle class="brand-mark-dot" cx="73" cy="-2" r="8" />
       </svg>
-    
+
       <!-- English Wordmark: PARSA (EN only) -->
       <svg id="brand-wordmark-en" viewBox="130 18 441 112" width="110" height="28"
            xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
@@ -1552,14 +1675,14 @@
         </g>
         <circle class="brand-mark-dot" cx="203" cy="28" r="8" />
       </svg>
-    
+
       <!-- Persian Name (FA only) -->
       <span id="navbar-brand-name" class="font-bold text-xl tracking-tight">
         PARSA<span style="color: var(--accent-secondary);">.</span>
       </span>
     </a>
 
-      <!-- Desktop Navigation (01 - 08) -->
+      <!-- Desktop Navigation -->
       <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
         <!-- Populated dynamically via JS -->
       </nav>
@@ -1613,10 +1736,10 @@
   </header>
 
   <!-- ========================================================================
-       MAIN CONTENT (ALL 8 SECTIONS)
+       MAIN CONTENT
        ======================================================================== -->
   <main id="app-main">
-    
+
     <!-- 01 · HOME -->
     <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-32 hairline-b">
       <div class="absolute inset-0 engineering-grid-bg pointer-events-none"></div>
@@ -1694,7 +1817,8 @@
 
           <!-- Quick Actions -->
           <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-              <a href="projects.html" id="hero-cta-primary" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">              <span></span>
+            <a href="projects.html" id="hero-cta-primary" class="btn-primary px-6 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+              <span></span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -1724,27 +1848,13 @@
               <span id="about-philosophy-label" class="font-mono-tech text-xs uppercase tracking-wider block mb-2.5" style="color: var(--accent-secondary);"></span>
               <blockquote id="about-philosophy-quote" class="text-base sm:text-xl font-semibold leading-relaxed" style="color: var(--text-primary);"></blockquote>
             </div>
+          </div>
 
-            <!-- High-Priority Engineering & Leadership Row -->
-            <!-- <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div class="lg:col-span-7 surface-card p-6 sm:p-8">
-                <h3 id="about-principles-title" class="font-mono-tech text-xs uppercase tracking-wider mb-4" style="color: var(--text-muted);"></h3>
-                <ul id="about-principles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm"></ul>
-              </div>
-
-              <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <h3 id="about-interests-title" class="font-mono-tech text-xs sm:text-sm uppercase tracking-wider mb-4" style="color: var(--text-muted);"></h3>
-                  <div id="about-interests-content" class="text-sm sm:text-base"></div>
-                </div>
-              </div>
-            </div>
-          </div> -->
-
-          <!-- Standalone Work Experience & Career Milestones Section -->
+          <!-- Standalone Work Experience & Career Milestones Section (03 · EXPERIENCE) -->
           <div id="experience-block" class="pt-10 mt-6 hairline-t">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
               <div class="text-start">
+                <span class="section-index mb-2" data-typewriter="03 // EXPERIENCE" data-typewriter-en="03 // EXPERIENCE" data-typewriter-fa="۰۳ // سوابق کاری">03 // EXPERIENCE</span>
                 <span id="about-timeline-kicker" class="font-mono-tech text-xs font-semibold uppercase tracking-wider block mb-2" style="color: var(--accent-secondary);">CAREER TRACK // 2022 — 2026</span>
                 <h3 id="about-timeline-title" class="text-2xl sm:text-3xl font-bold"></h3>
               </div>
@@ -1757,11 +1867,11 @@
       </div>
     </section>
 
-    <!-- 03 · SKILLS -->
+    <!-- 04 · SKILLS -->
     <section id="skills" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-          <span class="section-index mb-2" data-typewriter="03 // SKILLS" data-typewriter-en="03 // SKILLS" data-typewriter-fa="۰۳ // مهارت‌ها">03 // SKILLS</span>
+          <span class="section-index mb-2" data-typewriter="04 // SKILLS" data-typewriter-en="04 // SKILLS" data-typewriter-fa="۰۴ // مهارت‌ها">04 // SKILLS</span>
           <h2 id="skills-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
           <p id="skills-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
         </div>
@@ -1772,12 +1882,12 @@
       </div>
     </section>
 
-    <!-- 04 · PROJECTS (CASE STUDIES) -->
+    <!-- 05 · PROJECTS (CASE STUDIES) -->
     <section id="projects" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div class="max-w-2xl">
-            <span class="section-index mb-2" data-typewriter="04 // PROJECTS" data-typewriter-en="04 // PROJECTS" data-typewriter-fa="۰۴ // پروژه‌ها">04 // PROJECTS</span>
+            <span class="section-index mb-2" data-typewriter="05 // PROJECTS" data-typewriter-en="05 // PROJECTS" data-typewriter-fa="۰۵ // پروژه‌ها">05 // PROJECTS</span>
             <h2 id="projects-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
             <p id="projects-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
           </div>
@@ -1790,11 +1900,11 @@
       </div>
     </section>
 
-    <!-- 05 · ARTICLES -->
+    <!-- 06 · ARTICLES -->
     <section id="articles" class="py-16 sm:py-24 hairline-b">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
-          <span class="section-index mb-2" data-typewriter="05 // ARTICLES" data-typewriter-en="05 // ARTICLES" data-typewriter-fa="۰۵ // مقالات">05 // ARTICLES</span>
+          <span class="section-index mb-2" data-typewriter="06 // ARTICLES" data-typewriter-en="06 // ARTICLES" data-typewriter-fa="۰۶ // مقالات">06 // ARTICLES</span>
           <h2 id="articles-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
           <p id="articles-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
         </div>
@@ -1805,22 +1915,204 @@
       </div>
     </section>
 
+    <!-- BOOK REVIEWS & TUTORIALS HUB (ABOVE CONTACT) -->
+    <section id="reading-and-tutorials" class="py-16 sm:py-24 hairline-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <h2 id="hub-heading" class="text-3xl sm:text-4xl font-bold mb-3"></h2>
+          <p id="hub-desc" class="text-sm sm:text-base" style="color: var(--text-secondary);"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- 07 · Book Reviews Card -> books.html (Card) & Goodreads (Button) -->
+          <article class="hub-portal-card hub-portal-card--goodreads group cursor-pointer">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <!-- Awesome Goodreads & Book Icon -->
+                <span class="hub-portal-icon" style="color: var(--accent-secondary);" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    <path d="M12 6.5a2.5 2.5 0 1 0 2.4 3.15" />
+                    <path d="M14.5 9v2.2a2.5 2.5 0 0 1-4.3 1.7" />
+                  </svg>
+                </span>
+                <span class="font-mono-tech text-xs px-3 py-1 rounded-full border" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                  GOODREADS
+                </span>
+              </div>
+
+              <span class="section-index mb-2" data-typewriter="07 // BOOK REVIEWS" data-typewriter-en="07 // BOOK REVIEWS" data-typewriter-fa="۰۷ // مرور کتاب‌ها">07 // BOOK REVIEWS</span>
+              <h3 class="text-2xl font-bold mb-2.5">
+                <a href="books.html" id="hub-books-title" class="hub-portal-overlay-link focus:outline-none"></a>
+              </h3>
+              <p id="hub-books-desc" class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="pt-5 hairline-t flex items-center justify-between gap-4">
+              <span id="hub-books-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">goodreads.com/parsa-parvizi</span>
+              <a
+                href="https://www.goodreads.com/user/show/178508447-parsa-parvizi"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hub-books-cta"
+                class="hub-portal-external-cta btn-primary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 shrink-0"
+              >
+                <span></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rtl:-scale-x-100" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 08 · Tutorials Card -> course.html (Card) & YouTube (Button) -->
+          <article class="hub-portal-card hub-portal-card--youtube group cursor-pointer">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <!-- Awesome YouTube & Studio Broadcast Icon -->
+                <span class="hub-portal-icon" style="color: var(--accent-primary);" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4.5" width="20" height="15" rx="4.5" />
+                    <polygon points="10.2 8.7 15.6 12 10.2 15.3 10.2 8.7" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="font-mono-tech text-xs px-3 py-1 rounded-full border" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                  YOUTUBE
+                </span>
+              </div>
+
+              <span class="section-index mb-2" data-typewriter="08 // TUTORIALS" data-typewriter-en="08 // TUTORIALS" data-typewriter-fa="۰۸ // آموزش‌ها">08 // TUTORIALS</span>
+              <h3 class="text-2xl font-bold mb-2.5">
+                <a href="course.html" id="hub-tutorials-title" class="hub-portal-overlay-link focus:outline-none"></a>
+              </h3>
+              <p id="hub-tutorials-desc" class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="pt-5 hairline-t flex items-center justify-between gap-4">
+              <span id="hub-tutorials-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">youtube.com/@Parsasoftware</span>
+              <a
+                href="https://www.youtube.com/@Parsasoftware"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hub-tutorials-cta"
+                class="hub-portal-external-cta btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 shrink-0"
+              >
+                <span></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rtl:-scale-x-100" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Website & Web Application Card -> web.html (Card) & Web Inquiry (Button) -->
+          <article class="hub-portal-card hub-portal-card--web group cursor-pointer">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <!-- Custom Browser & Full-Stack Web App Icon -->
+                <span class="hub-portal-icon" style="color: var(--accent-primary);" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+                    <line x1="2.5" y1="9" x2="21.5" y2="9" />
+                    <circle cx="6" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    <circle cx="9" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    <polyline points="9.5 13 7 15.2 9.5 17.4" />
+                    <polyline points="14.5 13 17 15.2 14.5 17.4" />
+                    <line x1="12.8" y1="12.4" x2="11.2" y2="18" />
+                  </svg>
+                </span>
+                <span class="font-mono-tech text-xs px-3 py-1 rounded-full border" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                  WEB &amp; APPS
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold mb-2.5">
+                <a href="course.html#about-web-delivery-section" id="hub-web-title" class="hub-portal-overlay-link focus:outline-none"></a>
+              </h3>
+              <p id="hub-web-desc" class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="pt-5 hairline-t flex items-center justify-between gap-4">
+              <span id="hub-web-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">web.html · APIs &amp; Web Apps</span>
+              <a
+                href="#contact"
+                data-preset-inquiry="project"
+                data-preset-context="Website & Web Application Engineering"
+                id="hub-web-cta"
+                class="hub-portal-external-cta btn-primary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 shrink-0"
+              >
+                <span></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Mock Interview Card -> mock-interview.html (Card) & Book Session (Button) -->
+          <article class="hub-portal-card hub-portal-card--interview group cursor-pointer">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <!-- Custom Technical Mock Interview & Architecture Evaluation Icon -->
+                <span class="hub-portal-icon" style="color: var(--accent-secondary);" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4z" />
+                    <path d="M5 11v1a7 7 0 0 0 14 0v-1" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                    <line x1="8.5" y1="22" x2="15.5" y2="22" />
+                    <circle cx="19" cy="6" r="2.2" />
+                  </svg>
+                </span>
+                <span class="font-mono-tech text-xs px-3 py-1 rounded-full border" style="background-color: var(--bg-primary); border-color: var(--border-hairline); color: var(--accent-secondary);">
+                  MOCK INTERVIEW
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold mb-2.5">
+                <a href="mock-interview.html" id="hub-interview-title" class="hub-portal-overlay-link focus:outline-none"></a>
+              </h3>
+              <p id="hub-interview-desc" class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="pt-5 hairline-t flex items-center justify-between gap-4">
+              <span id="hub-interview-handle" class="font-mono-tech text-xs truncate" style="color: var(--text-muted);">mock-interview.html · 1-on-1 Prep</span>
+              <a
+                href="skills.html"
+                id="hub-interview-cta"
+                class="hub-portal-external-cta btn-secondary px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 shrink-0"
+              >
+                <span></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="rtl:rotate-180" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 07 · CONTACT (FORMSPREE INTEGRATION) -->
     <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Full-Row Section Header -->
         <div class="w-full pb-8 mb-8 hairline-b">
-          <span class="section-index mb-2" data-typewriter="06 // CONTACT" data-typewriter-en="06 // CONTACT" data-typewriter-fa="۰۶ // ارتباط">06 // CONTACT</span>
+          <span class="section-index mb-2" data-typewriter="07 // CONTACT" data-typewriter-en="07 // CONTACT" data-typewriter-fa="۰۷ // ارتباط">07 // CONTACT</span>
           <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold mb-2"></h2>
           <p id="contact-desc" class="w-full text-sm sm:text-base" style="color: var(--text-secondary);"></p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-start">
-          
+
           <!-- Left Info Column -->
           <div class="lg:col-span-5 flex flex-col justify-between space-y-6 h-full">
             <div class="surface-card p-6 space-y-4">
-              <!-- Direct Email (Styled consistently with GitHub / Profile Cards) -->
+              <!-- Direct Email -->
               <div class="group flex items-center justify-between gap-3 p-3 rounded-lg border transition-colors hover:border-[#A88B62]" style="background-color: var(--bg-primary); border-color: var(--border-hairline);">
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-9 h-9 rounded-md flex items-center justify-center shrink-0 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
@@ -1837,7 +2129,7 @@
                 <button type="button" id="copy-email-btn" class="text-xs font-mono-tech px-2.5 py-1 rounded border cursor-pointer shrink-0 transition-colors hover:border-[#A88B62]" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--accent-secondary);">Copy</button>
               </div>
 
-              <!-- Social & Engineering Profiles (GitHub, LinkedIn, Goodreads) -->
+              <!-- Social & Engineering Profiles -->
               <div class="pt-4 hairline-t space-y-3">
                 <span id="contact-profiles-label" class="block text-xs font-mono-tech uppercase" style="color: var(--text-muted);">PROFILES</span>
                 <div class="grid grid-cols-1 gap-2.5">
@@ -1990,24 +2282,11 @@
           <!-- Right Interactive Formspree Form -->
           <div class="lg:col-span-7 flex flex-col self-start lg:h-[90%]">
             <div id="contact-form-card" class="surface-card p-6 sm:p-8 flex-1 flex flex-col justify-between">
-              <!-- Persian Redesigned Header Strip (Hidden in EN) -->
-              <!-- <div id="contact-fa-card-header" class="contact-box-header hidden items-center justify-between flex-wrap gap-3">
-                <div class="flex items-center gap-3 ps-1">
-                  <span class="contact-box-status-ring" aria-hidden="true"></span>
-                  <div class="flex flex-col">
-                    <span id="contact-fa-card-badge" class="font-bold"></span>
-                    <span id="contact-fa-card-sub" class="text-[11px]" style="color: var(--text-muted);">مسیر مستقیم بررسی معماری، پروژه‌ها و جلسات منتورینگ</span>
-                  </div>
-                </div>
-                <span id="contact-fa-card-sla"></span>
-              </div> -->
-
               <!-- Request Type Segmented Tabs -->
               <label id="contact-type-label" class="block text-xs font-mono-tech uppercase tracking-wider mb-3" style="color: var(--text-secondary);"></label>
-              <div id="inquiry-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6" role="tablist">
+              <div id="inquiry-tabs" class="grid grid-cols-2 gap-2" role="tablist">
                 <!-- Populated dynamically via JS -->
               </div>
-
               <form id="contact-form" action="https://formspree.io/f/xjyrbdkw" method="POST" class="space-y-4 flex-1 flex flex-col justify-between">
                 <div class="space-y-4">
                   <input type="hidden" name="inquiry_type" id="inquiry-type-input" value="project" />
@@ -2021,6 +2300,11 @@
                       <label for="sender-email" id="label-email" class="block text-xs font-medium mb-1.5"></label>
                       <input type="email" id="sender-email" name="email" required class="form-input w-full px-3.5 py-2.5 text-sm font-mono-tech" placeholder="you@domain.com" />
                     </div>
+                  </div>
+
+                  <div>
+                    <label for="sender-phone" id="label-phone" class="block text-xs font-medium mb-1.5"></label>
+                    <input type="tel" id="sender-phone" name="phone" class="form-input w-full px-3.5 py-2.5 text-sm font-mono-tech" />
                   </div>
 
                   <!-- Dynamic Conditional Field based on Request Type -->
@@ -2086,14 +2370,14 @@
   </button>
 
   <!-- ========================================================================
-       PROJECT CASE STUDY MODAL (ALL 11 REQUIRED SECTIONS)
+       PROJECT CASE STUDY MODAL
        ======================================================================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div class="fixed inset-0 bg-black/65 backdrop-blur-sm transition-opacity" id="project-modal-backdrop"></div>
-    
+
     <div class="relative min-h-screen flex items-start justify-center p-2 sm:p-6 lg:p-10">
       <div class="relative w-full max-w-5xl elevated-panel overflow-hidden my-4">
-        
+
         <!-- Sticky Modal Top Bar -->
         <div class="sticky top-0 z-20 px-5 sm:px-8 py-4 hairline-b flex items-center justify-between gap-4" style="background-color: var(--bg-elevated);">
           <div class="flex items-center gap-3 min-w-0">
@@ -2109,7 +2393,7 @@
           </button>
         </div>
 
-        <!-- Case Study Body (11 Structured Sections) -->
+        <!-- Case Study Body -->
         <div id="project-modal-body" class="p-5 sm:p-8 lg:p-10 space-y-10">
           <!-- Populated dynamically via JS -->
         </div>
@@ -2145,7 +2429,6 @@
   <script>
     /**
      * CENTRALIZED BILINGUAL PORTFOLIO DATA
-     * Edit this object whenever you want to update projects, articles, books, or gallery items.
      */
     const PORTFOLIO_DATA = {
       nav: [
@@ -2247,12 +2530,26 @@
           skillsHeading: 'Technical Stack, Security & Management Domains',
           skillsDesc: 'A multidisciplinary matrix spanning backend engineering, systems programming, cybersecurity, cloud DevOps, and certified program management.',
           projectsHeading: 'Selected Engineering Case Studies',
-          projectsDesc: 'Production architectures, open-source Rust libraries, and enterprise platform rebuilds covering system design, database schemas, API contracts, and security controls.',
+          projectsDesc: 'Production architectures, system designs, database schemas, and engineering trade-offs across backend, distributed systems, and open-source tools.',
           projectsCountLabel: (n) => `${n} CASE STUDIES`,
-          viewCaseStudy: 'Inspect Architecture & Details',
-          articlesHeading: 'Technical Articles & Notes',
-          articlesDesc: 'Deep dives into backend patterns, security hardening, and architectural trade-offs.',
-          readArticle: 'Read Note',
+          viewCaseStudy: 'View Case Study',
+          articlesHeading: 'Technical Articles & Architecture Notes',
+          articlesDesc: 'Deep dives into distributed systems, industrial computer vision pipelines, database modeling, and production reliability.',
+          readArticle: 'Read Article',
+          hubHeading: 'Book Reviews, Tutorials, Web Apps & Mock Interviews',
+          hubDesc: 'Explore my book reviews, video tutorials, custom website & web application services, and 1-on-1 technical mock interview sessions.',
+          hubBooksTitle: 'Book Reviews',
+          hubBooksDesc: 'Structured takeaways, ratings, and architectural notes on foundational books covering distributed systems, complexity, and software craft.',
+          hubBooksCta: 'Open Goodreads',
+          hubTutorialsTitle: 'Tutorials',
+          hubTutorialsDesc: 'Practical walkthroughs, backend engineering lessons, and step-by-step technical guides published on YouTube.',
+          hubTutorialsCta: 'Open YouTube',
+          hubWebTitle: 'Website & Web Application',
+          hubWebDesc: 'End-to-end websites, high-throughput web applications, REST/GraphQL APIs, and resilient production architectures tailored to your product.',
+          hubWebCta: 'Request Web Build',
+          hubInterviewTitle: 'Mock Interview',
+          hubInterviewDesc: 'Realistic 1-on-1 backend, system design, database, and security mock interviews with structured feedback and actionable improvement notes.',
+          hubInterviewCta: 'Book Mock Session',
           booksHeading: 'Software Engineering Book Reviews',
           booksDesc: 'Structured takeaways and critical reflections from foundational engineering literature.',
           readReview: 'Read Review',
@@ -2279,6 +2576,11 @@
               dynamicLabel: 'Current Stack & Focus Area',
               dynamicPlaceholder: 'e.g. Python/Django Architecture, Backend Security, Code Review'
             },
+            mock_interview: {
+              label: 'Mock Interview',
+              dynamicLabel: 'Target Role & Interview Focus',
+              dynamicPlaceholder: 'e.g. Backend / System Design / Rust / Database Mock Session'
+            },
             collaboration: {
               label: 'Collaboration / Hiring',
               dynamicLabel: 'Organization / Role Type',
@@ -2287,6 +2589,8 @@
           },
           labelName: 'Your Name',
           labelEmail: 'Email Address',
+          labelPhone: 'Phone Number (Optional)',
+          phonePlaceholder: '+1 555 234 5678',
           labelMessage: 'Technical Context & Message',
           submitBtn: 'Transmit Message',
           formSending: 'Sending message...',
@@ -2393,12 +2697,26 @@
           skillsHeading: 'پشته فناوری، امنیت سایبری و مدیریت برنامه',
           skillsDesc: 'ترکیبی جامع از مهندسی بک‌اند، برنامه‌نویسی سیستمی با Rust، امنیت تهاجمی و دفاعی، دواپس ابری و مدیریت پروژه استاندارد.',
           projectsHeading: 'مطالعات موردی و پروژه‌های منتخب',
-          projectsDesc: 'معماری‌های عملیاتی، کتابخانه متن‌باز Rust و بازطراحی پلتفرم‌های سازمانی شامل طراحی سیستم، اسکیمای دیتابیس، قراردادهای API و کنترل‌های امنیتی.',
+          projectsDesc: 'معماری‌های عملیاتی، طراحی سیستم، ساختار پایگاه داده و تصمیمات مهندسی در حوزه‌های بک‌اند، سیستم‌های توزیع‌شده و ابزارهای متن‌باز.',
           projectsCountLabel: (n) => `${n} مطالعه موردی`,
-          viewCaseStudy: 'مشاهده معماری و جزئیات کامل',
-          articlesHeading: 'مقالات و یادداشت‌های فنی',
-          articlesDesc: 'تحلیل الگوهای بک‌اند، مقاوم‌سازی امنیتی و تصمیمات معماری نرم‌افزار.',
-          readArticle: 'مطالعه یادداشت',
+          viewCaseStudy: 'مشاهده مطالعه موردی',
+          articlesHeading: 'مقالات فنی و یادداشت‌های معماری',
+          articlesDesc: 'بررسی عمیق سیستم‌های توزیع‌شده، پایپ‌لاین‌های بینایی ماشین صنعتی، مدل‌سازی داده و پایداری در محیط عملیاتی.',
+          readArticle: 'مطالعه مقاله',
+          hubHeading: 'مرور کتاب، آموزش‌ها، وب‌سایت/وب‌اپلیکیشن و مصاحبه آزمایشی',
+          hubDesc: 'دسترسی به مرور کتاب‌ها، آموزش‌های ویدیویی، بخش ویژه طراحی وب‌سایت و وب‌اپلیکیشن و جلسات مصاحبه فنی آزمایشی (Mock Interview).',
+          hubBooksTitle: 'مرور کتاب',
+          hubBooksDesc: 'یادداشت‌ها، امتیازها و برداشت‌های معماری از کتاب‌های مرجع مهندسی نرم‌افزار، طراحی داده و مدیریت پیچیدگی.',
+          hubBooksCta: 'ورود به Goodreads',
+          hubTutorialsTitle: 'آموزش‌ها',
+          hubTutorialsDesc: 'ویدیوها، آموزش‌های گام‌به‌گام برنامه‌نویسی بک‌اند، معماری و تجربیات عملی منتشرشده در کانال یوتیوب.',
+          hubTutorialsCta: 'ورود به YouTube',
+          hubWebTitle: 'وب‌سایت و وب‌اپلیکیشن',
+          hubWebDesc: 'طراحی و پیاده‌سازی وب‌سایت‌های تخصصی، وب‌اپلیکیشن‌های پرترافیک، APIهای استاندارد و معماری‌های مقیاس‌پذیر برای کسب‌وکارها.',
+          hubWebCta: 'ثبت درخواست پروژه وب',
+          hubInterviewTitle: 'مصاحبه آزمایشی (Mock Interview)',
+          hubInterviewDesc: 'شبیه‌سازی واقعی مصاحبه‌های فنی بک‌اند، طراحی سیستم، پایگاه داده و امنیت همراه با ارزیابی دقیق و راهکار بهبود فردی.',
+          hubInterviewCta: 'رزرو جلسه مصاحبه',
           booksHeading: 'مرور و نقد کتاب‌های مهندسی نرم‌افزار',
           booksDesc: 'خلاصه مفاهیم کلیدی و نقد مهندسی کتاب‌های مرجع حوزه نرم‌افزار و معماری.',
           readReview: 'مطالعه نقد کتاب',
@@ -2414,8 +2732,6 @@
           contactGoodreadsTitle: 'گودریدز (Goodreads)',
           contactCratesioTitle: 'کریتس‌دات‌آی‌و (Crates.io)',
           contactTypeLabel: 'نوع درخواست را انتخاب کنید',
-          // contactFaBadge: 'فرم مستقیم ارتباط فنی و مشاوره',
-          // contactFaSla: 'پاسخ‌گویی سریع · بررسی دقیق جزئیات',
           inquiryTypes: {
             project: {
               label: 'درخواست پروژه',
@@ -2427,6 +2743,11 @@
               dynamicLabel: 'سطح فعلی و موضوع مورد نظر',
               dynamicPlaceholder: 'مثلاً: معماری Python/Django، امنیت بک‌اند، بازبینی کد'
             },
+            mock_interview: {
+              label: 'مصاحبه آزمایشی',
+              dynamicLabel: 'سمت هدف و محور مصاحبه آزمایشی',
+              dynamicPlaceholder: 'مثلاً: مهندسی بک‌اند، طراحی سیستم، پایگاه داده یا امنیت'
+            },
             collaboration: {
               label: 'درخواست همکاری',
               dynamicLabel: 'نام شرکت / نوع همکاری',
@@ -2435,6 +2756,8 @@
           },
           labelName: 'نام و نام خانوادگی',
           labelEmail: 'آدرس ایمیل',
+          labelPhone: 'شماره تلفن (اختیاری)',
+          phonePlaceholder: '۰۹۱۲۳۴۵۶۷۸۹',
           labelMessage: 'شرح فنی و پیام شما',
           submitBtn: 'ارسال پیام',
           formSending: 'در حال ارسال پیام...',
@@ -3030,17 +3353,7 @@ assert_eq!(clean, "یک متن فارسی با ۱۲۳ رقم");`,
             content: [
               'Summary: This paper covers the design and implementation of an intelligent system for automating workflows in a paper and cardboard manufacturing plant. Its core idea is replacing manual data entry with a combination of artificial intelligence, computer vision, industrial cameras, edge computing, and an integrated software platform. The focus is not merely on building an AI model, but on showing how to connect AI models to a real software system so their outputs drive daily factory operations.',
               '1. What Is the Core Problem of the Paper? In many factories, records for truck arrivals and departures, drivers, shipment weights, warehouse inventory, and product movement are still entered manually. This creates human error and duplicate or wrong entries, delays in logging and reporting, difficulty tracing shipments, lack of real-time visibility for managers, and weak coordination across warehouse, accounting, production, and security units. The proposed solution is an integrated system that captures data via cameras and industrial equipment, analyzes it with AI, and stores it automatically in a database.',
-              '2. Overall System Architecture: The system consists of three core layers—Frontend (Vue.js for dashboards and user UI), Backend (Django for request processing, APIs, and workflow orchestration), and Database (PostgreSQL for operational and transactional data). AI runs as an independent service on a separate server and communicates with the Backend over APIs and WebSockets so image processing and model inference do not share the process or server handling orders, users, and software transactions. End-to-end flow: Industrial Cameras & Sensors (cameras, weighbridge, industrial gear) -> AI / Computer Vision Service (YOLO, face, license plate, product detection) -> REST API / WebSocket -> Django Backend (validation, business rules, operation coordination) -> PostgreSQL (structured data, events, audit history) -> Vue.js Dashboard (data display, alerts, operation management). This decoupling lets AI, Backend, and Frontend evolve and upgrade largely independently.',
-              '3. Most Important Section—AI & Computer Vision: This is the intelligent core, turning factory camera feeds into structured, actionable software data. 3.1 Tasks assigned to AI: (1) Automatic Number Plate Recognition (ANPR) for trucks and vehicles entering or exiting the plant; (2) Face detection and recognition for drivers and staff to log entry/exit and control access; (3) Product detection, classification, and counting along warehouse entry/exit paths—enabling unified tracking of goods, vehicles, and people.',
-              '3.2 Models and Tools Used: YOLO for object detection and item recognition; OpenCV for capturing and pre-processing image frames; GPU for accelerating model inference; Lightweight YOLO for running slimmer models on resource-constrained hardware; and Python for implementing communication and AI services. YOLO models start pre-trained and are fine-tuned on factory-specific data because generic models alone are not always fit for industrial settings where lighting, camera angle, product type, distance, visual obstructions, and plant conditions affect accuracy.',
-              '3.3 Edge AI—Why Not Run Everything on a Central Server? A key architectural choice is Edge Computing: instead of shipping all camera streams to a central server, most image processing runs on hardware close to the cameras. Benefits include lower processing latency, lower network bandwidth usage, reduced reliance on constant central connectivity, execution under limited network conditions, and less need to transmit and store raw video. Cameras connect to GPU-equipped edge hardware, while Raspberry Pi is used in parts interfacing with industrial equipment. Notably, edge processing runs serially—tasks like product counting, license plate recognition, and face recognition execute sequentially per stream rather than necessarily in parallel—to manage constrained hardware resources.',
-              '3.4 Connecting AI to the Backend: The AI model does not directly own business data. For a detected truck: (1) camera captures the image; (2) YOLO detects the vehicle; (3) license plate recognition extracts the plate number; (4) detection data is sent to the Backend; (5) Django matches the plate against database records; (6) access is decided by system rules; (7) the result goes to gate control and the dashboard. Flow summary: 1. Camera Capture -> 2. AI Inference -> 3. Structured JSON -> 4. Backend Validation -> 5. Business Decision -> 6. Gate Control & Dashboard. AI handles perception while business logic and operational decisions stay in the Backend—never wiring raw model output straight to a sensitive action like opening a gate without business rules and validation.',
-              '4. Managing Data Produced by AI: Instead of permanently storing all camera video, the system primarily keeps metadata and detection results in PostgreSQL—such as recognized plate numbers, entry/exit timestamps, camera ID and location, face recognition data, detected product counts, shipment weight data, and model-generated alerts—linked to entities like Truck, Driver, Shipment, and WeighingLogs, plus an Alert model for failed detections, inconsistent data, and anomalies. AI output must be stored as structured, queryable, and analyzable data by time, user, location, event type, and business entities rather than plain text.',
-              '5. Security and Privacy in AI Systems: Because face and license plate recognition are used, privacy is addressed by restricting access to sensitive data, using HTTPS, logging AI detection events, preventing unauthorized use of face and plate data, reducing raw video storage, and keeping metadata for auditing and traceability. However, data retention policies are inconsistent across sections: one part mentions avoiding continuous video recording and keeping occasional images, while the security section discusses long-term retention of images and detection results and notes indefinite storage with no automatic deletion mechanism yet—an area requiring stricter Data Governance and Privacy scrutiny.',
-              '6. Human-in-the-Loop—Why Humans Remain in the System: Automation should not mean removing humans from the workflow. Even when AI detects a plate or face, it can err when a plate is unreadable, a face is obstructed, lighting is poor, or detected data mismatches system records. Authorized users can correct results, with edits logged and escalated when needed, shifting staff from repetitive tasks toward supervision, exception handling, and decision-making—though human corrections do not yet feed automatically into model retraining despite future infrastructure support.',
-              '7. MLOps—Managing AI Model Lifecycles: Shipping a vision model is not enough; production models need lifecycle management. Fine-tuned models, edge GPU execution, and AI/Backend separation are implemented; model versioning and A/B testing are future plans; model monitoring needs further development; continuous model improvement is a future plan; and a full MLOps pipeline is a medium-term goal. Upgrading to a newer YOLO version requires comparing accuracy, speed, error rate, and behavior against the prior model rather than blindly swapping it.',
-              '8. Project Results and Achievements: The paper reports covering over 80% of factory processes, up to 10 concurrent users, roughly 20 minutes saved per truck unloading cycle, over 3 hours of previously reported critical downtime reduced to zero in the early months, less manual entry, and better coordination across warehouse, accounting, and security. Still, these are author-reported figures without full details on measurement methodology, exact evaluation windows, or independent validation—and 80% reflects process coverage, not 80% model accuracy.',
-              '9. What AI Capabilities Are Still Unimplemented? The paper separates current features from roadmap items: Predictive Analytics for sales trends (medium-term), camera-based driver behavior detection (long-term), edge-based anomaly detection (future), advanced object tracking (future), multi-camera handoff (future), MLOps and model version management (medium-term), and historical data for predictive analysis (future). Counting items today is different from forecasting demand or predictive maintenance, which require reliable historical data, suitable models, and higher compute—delayed by scarce labeled data and hardware limits.'
+              '2. Overall System Architecture: The system consists of three core layers—Frontend (Vue.js for dashboards and user UI), Backend (Django for request processing, APIs, and workflow orchestration), and Database (PostgreSQL for operational and transactional data). AI runs as an independent service on a separate server and communicates with the Backend over APIs and WebSockets so image processing and model inference do not share the process or server handling orders, users, and software transactions. End-to-end flow: Industrial Cameras & Sensors (cameras, weighbridge, industrial gear) -> AI / Computer Vision Service (YOLO, face, license plate, product detection) -> REST API / WebSocket -> Django Backend (validation, business rules, operation coordination) -> PostgreSQL (structured data, events, audit history) -> Vue.js Dashboard (data display, alerts, operation management). This decoupling lets AI, Backend, and Frontend evolve and upgrade largely independently.'
             ],
             codeSnippet: `// Vision-to-Backend Boundary: Perception vs. Business Validation
 POST /api/v1/gate/detections
@@ -3060,18 +3373,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
             content: [
               'خلاصه مقاله: این مقاله درباره طراحی و پیاده‌سازی یک سیستم هوشمند برای اتوماسیون فرایندهای یک کارخانه تولید کاغذ و مقوا است. ایده اصلی آن جایگزین‌کردن ثبت دستی اطلاعات با ترکیبی از هوش مصنوعی، بینایی ماشین، دوربین‌های صنعتی، پردازش لبه‌ای (Edge Computing) و یک نرم‌افزار یکپارچه است. تمرکز مقاله صرفاً روی ساخت یک مدل هوش مصنوعی نیست؛ بلکه نشان می‌دهد چگونه می‌توان مدل‌های AI را به یک سیستم نرم‌افزاری واقعی متصل کرد تا خروجی آن‌ها در عملیات روزمره یک کارخانه استفاده شود.',
               '۱. مسئله اصلی مقاله چیست؟ در بسیاری از کارخانه‌ها، اطلاعات مربوط به ورود و خروج کامیون‌ها، رانندگان، وزن محموله‌ها، موجودی انبار و جابه‌جایی محصولات همچنان به شکل دستی ثبت می‌شوند. این روش مشکلاتی دارد: خطای انسانی و ثبت اطلاعات تکراری یا اشتباه، تأخیر در ثبت و گزارش اطلاعات، دشواری ردیابی محموله‌ها، نبود اطلاعات لحظه‌ای برای مدیران، و عدم ارتباط مناسب میان واحدهای انبار، حسابداری، تولید و حراست. راه‌حل پیشنهادی، ایجاد یک سیستم یکپارچه است که اطلاعات را از طریق دوربین‌ها و تجهیزات صنعتی دریافت کند، با هوش مصنوعی تحلیل کند و به‌صورت خودکار در پایگاه داده ذخیره کند.',
-              '۲. معماری کلی سیستم: سیستم از سه لایه اصلی تشکیل شده است: Frontend با Vue.js برای داشبورد و رابط کاربران، Backend با Django برای پردازش درخواست‌ها، API و مدیریت فرایندها، و Database با PostgreSQL برای ذخیره اطلاعات عملیاتی و تراکنشی. هوش مصنوعی به‌صورت یک سرویس مستقل روی سرور جداگانه اجرا می‌شود و از طریق API و WebSocket با Backend ارتباط دارد؛ این جداسازی اهمیت زیادی دارد زیرا پردازش تصویر و اجرای مدل‌های AI لزوماً نباید در همان فرایند یا سروری انجام شود که مسئول مدیریت سفارش‌ها، کاربران و تراکنش‌های نرم‌افزار است. در واقع، معماری پیشنهادی را می‌توان این‌طور خلاصه کرد: Industrial Cameras & Sensors (دوربین‌ها، باسکول و تجهیزات صنعتی) -> AI / Computer Vision Service (YOLO، تشخیص چهره، پلاک و محصولات) -> REST API / WebSocket -> Django Backend (اعتبارسنجی، قوانین کسب‌وکار و هماهنگی عملیات) -> PostgreSQL (اطلاعات ساختاریافته، رویدادها و سوابق) -> Vue.js Dashboard (نمایش اطلاعات، هشدارها و مدیریت عملیات). این معماری به سیستم اجازه می‌دهد که اجزای هوش مصنوعی، Backend و Frontend تا حد زیادی مستقل از یکدیگر توسعه و ارتقا پیدا کنند.',
-              '۳. مهم‌ترین بخش مقاله — هوش مصنوعی و Computer Vision: این بخش هسته هوشمند پروژه است و نویسندگان از Computer Vision برای تبدیل تصاویر دوربین‌های کارخانه به اطلاعات ساختاریافته و قابل استفاده در سیستم نرم‌افزاری استفاده کرده‌اند.',
-              '۳.۱. چه وظایفی به هوش مصنوعی سپرده شده است؟ سه کاربرد اصلی برای مدل‌های بینایی ماشین معرفی شده است: (۱) تشخیص پلاک خودرو (ANPR) برای شناسایی پلاک کامیون‌ها و وسایل نقلیه هنگام ورود و خروج از کارخانه؛ (۲) تشخیص و شناسایی چهره برای شناسایی رانندگان و کارکنان برای ثبت تردد و کنترل دسترسی؛ (۳) تشخیص و شمارش محصولات برای شناسایی، دسته‌بندی و شمارش محصولات در مسیرهای ورود و خروج انبار. این سه کاربرد در کنار هم امکان ردیابی هوشمند جریان کالا، خودرو و افراد را فراهم می‌کنند.',
-              '۳.۲. از چه مدل‌ها و ابزارهایی استفاده شده است؟ مقاله به چند فناوری مشخص اشاره می‌کند: YOLO برای Object Detection و شناسایی اشیا، OpenCV برای دریافت و پردازش اولیه فریم‌های تصویر، GPU برای شتاب‌دهی به پردازش و اجرای مدل‌ها، Lightweight YOLO برای اجرای مدل‌های سبک‌تر روی سخت‌افزار محدود، و Python برای پیاده‌سازی ارتباطات و سرویس هوش مصنوعی. مدل‌های YOLO ابتدا Pre-trained هستند و سپس با استفاده از داده‌های اختصاصی کارخانه Fine-tune می‌شوند؛ زیرا مدل عمومی به‌تنهایی لزوماً برای محیط صنعتی مناسب نیست و شرایط نورپردازی، زاویه دوربین، نوع محصول، فاصله، موانع تصویری و ویژگی‌های محیط کارخانه می‌توانند بر دقت تشخیص تأثیر بگذارند، بنابراین مدل باید با داده‌های واقعی همان محیط تطبیق داده شود.',
-              '۳.۳. Edge AI؛ چرا پردازش روی سرور مرکزی انجام نمی‌شود؟ یکی از تصمیم‌های مهم معماری مقاله استفاده از Edge Computing است؛ به‌جای ارسال تمام تصاویر دوربین‌ها به یک سرور مرکزی، بخش عمده پردازش تصویر روی تجهیزات نزدیک به دوربین انجام می‌شود. مزایای این رویکرد شامل کاهش تأخیر در پردازش تصاویر، کاهش مصرف پهنای باند شبکه، کاهش وابستگی به ارتباط دائمی با سرور مرکزی، امکان اجرای پردازش حتی در شرایط محدودیت ارتباطی، و کاهش نیاز به انتقال و نگهداری ویدئوهای خام است. در مقاله اشاره شده که دوربین‌ها به سخت‌افزار دارای GPU متصل هستند و پردازش مدل‌های بینایی ماشین به‌صورت محلی انجام می‌شود و همچنین Raspberry Pi در بعضی بخش‌های ارتباط با تجهیزات صنعتی استفاده شده است. نکته جالب این است که پردازش روی Edge به‌صورت Serial انجام می‌شود؛ یعنی برای هر جریان تصویر، وظایفی مانند شمارش محصول، تشخیص پلاک و تشخیص چهره به‌ترتیب اجرا می‌شوند، نه الزاماً به‌صورت موازی، تا منابع سخت‌افزاری محدود مدیریت شوند.',
-              '۳.۴. ارتباط AI با Backend: مدل هوش مصنوعی مستقیماً مسئول مدیریت اطلاعات کسب‌وکار نیست. برای مثال اگر دوربین کامیونی را تشخیص دهد: (۱) دوربین تصویر کامیون را دریافت می‌کند؛ (۲) مدل YOLO خودرو را تشخیص می‌دهد؛ (۳) سیستم تشخیص پلاک شماره خودرو را استخراج می‌کند؛ (۴) اطلاعات تشخیص به Backend ارسال می‌شود؛ (۵) Django پلاک را با اطلاعات موجود در پایگاه داده تطبیق می‌دهد؛ (۶) تصمیم دسترسی براساس قوانین سیستم گرفته می‌شود؛ (۷) نتیجه به سیستم کنترل دروازه و داشبورد ارسال می‌شود. نمونه جریان پردازش: 1. Camera Capture (دریافت تصویر خودرو) -> 2. AI Inference (تشخیص خودرو و استخراج پلاک) -> 3. Structured JSON (ارسال خروجی مدل به‌صورت داده ساختاریافته) -> 4. Backend Validation (اعتبارسنجی و بررسی هویت) -> 5. Business Decision (تصمیم‌گیری براساس قوانین دسترسی) -> 6. Gate Control & Dashboard (اجرای فرمان و نمایش نتیجه). این جداسازی یک اصل معماری بسیار ارزشمند است: AI مسئول Perception است، اما Business Logic و تصمیم‌های عملیاتی تحت کنترل Backend باقی می‌مانند و در سیستم‌های صنعتی نباید بدون قوانین کسب‌وکار و کنترل‌های اعتبارسنجی، خروجی مدل را مستقیماً به عملیاتی حساس مانند بازکردن دروازه متصل کرد.',
-              '۴. مدیریت داده‌های تولیدشده توسط هوش مصنوعی: سیستم به‌جای ذخیره دائمی تمام ویدئوهای دوربین‌ها، عمدتاً Metadata و نتایج تشخیص را در PostgreSQL نگهداری می‌کند؛ مانند شماره پلاک شناسایی‌شده، زمان ورود یا خروج، شناسه دوربین و محل تشخیص، اطلاعات شناسایی چهره، تعداد محصولات تشخیص داده‌شده، اطلاعات وزن محموله و هشدارهای تولیدشده توسط مدل که با موجودیت‌هایی مانند Truck، Driver، Shipment و WeighingLogs ارتباط دارند و همچنین یک مدل Alert برای ذخیره هشدارهای تشخیص ناموفق، داده‌های ناسازگار و رویدادهای غیرعادی وجود دارد. نکته معماری مهم این است که خروجی AI نباید صرفاً به‌عنوان یک متن ساده ذخیره شود؛ باید بتوان آن را بر اساس زمان، کاربر، مکان، نوع رویداد و سایر موجودیت‌های کسب‌وکار جست‌وجو و تحلیل کرد.',
-              '۵. امنیت و حریم خصوصی در سیستم‌های هوش مصنوعی: به دلیل استفاده از تشخیص چهره و پلاک خودرو، مسئله Privacy از طریق محدودکردن دسترسی به اطلاعات حساس، ارتباط HTTPS، ثبت رویدادهای تشخیص AI، جلوگیری از استفاده غیرمجاز از داده‌های چهره و پلاک، کاهش ذخیره‌سازی ویدئوهای خام و نگهداری Metadata برای ممیزی بررسی شده است. بااین‌حال، مقاله در بخش‌های مختلف درباره سیاست نگهداری داده‌ها توضیحات کاملاً یکسانی نمی‌دهد؛ در بخشی از پرهیز از ضبط دائمی ویدئو و نگهداری گاه‌به‌گاه تصاویر صحبت می‌شود، اما در بخش امنیت، نگهداری طولانی‌مدت تصاویر و نتایج تشخیص مطرح است و حتی به نگهداری نامحدود و نبود مکانیزم حذف خودکار اشاره شده که از منظر Data Governance و Privacy باید جدی‌تر بررسی شود.',
-              '۶. Human-in-the-Loop؛ چرا انسان هنوز در سیستم حضور دارد؟ اتوماسیون نباید به معنای حذف کامل انسان از فرایند باشد؛ زیرا حتی اگر مدل پلاک یا چهره را تشخیص دهد، ممکن است در مواردی مانند ناخوانا بودن پلاک، قرار گرفتن چهره پشت مانع، نورپردازی نامناسب یا عدم تطابق با داده‌های ثبت‌شده اشتباه کند. در این شرایط کاربر مجاز نتیجه را اصلاح می‌کند، اصلاحات ثبت و در صورت نیاز ارجاع می‌شوند و کارکنان به‌جای کارهای تکراری به سمت نظارت، بررسی استثناها و تصمیم‌گیری حرکت می‌کنند؛ هرچند اصلاحات انسانی هنوز به‌صورت خودکار وارد چرخه بازآموزی مدل‌ها نمی‌شوند، اما زیرساخت آن برای آینده در نظر گرفته شده است.',
-              '۷. MLOps؛ مدیریت چرخه عمر مدل‌های هوش مصنوعی: در محیط Production مدیریت چرخه عمر مدل ضروری است. در مقاله، استفاده از مدل‌های Fine-tuned، اجرای مدل روی GPU در Edge و تفکیک AI Service از Backend اجرا شده‌اند؛ Model Versioning و A/B Testing جزو برنامه‌های آینده هستند؛ Model Monitoring نیازمند توسعه است؛ Continuous Model Improvement برنامه آینده محسوب می‌شود و MLOps Pipeline یک برنامه میان‌مدت است. هنگام انتشار نسخه جدید YOLO، صرفاً جایگزینی مدل قبلی کافی نیست و باید دقت، سرعت، نرخ خطا و رفتار آن نسبت به نسخه قبل سنجیده شود.',
-              '۸. نتایج و دستاوردهای پروژه: سیستم توانسته بیش از ۸۰ درصد فرایندهای کارخانه را پوشش دهد؛ حداکثر ۱۰ کاربر هم‌زمان، کاهش حدود ۲۰ دقیقه‌ای زمان هر چرخه تخلیه کامیون، صرفه‌جویی روزانه و کاهش بیش از ۳ ساعت توقف بحرانی گزارش‌شده به صفر در ماه‌های اولیه، کاهش ثبت دستی و بهبود هماهنگی انبار، حسابداری و حراست از جمله نتایج گزارش‌شده هستند. بااین‌حال، این‌ها نتایج گزارش‌شده توسط نویسندگان‌اند و جزئیات کافی درباره روش اندازه‌گیری، بازه دقیق ارزیابی و اعتبارسنجی مستقل ارائه نشده است؛ همچنین عدد ۸۰ درصد نشان‌دهنده پوشش فرایندهای کارخانه است، نه دقت ۸۰ درصدی مدل هوش مصنوعی.',
-              '۹. چه قابلیت‌های هوش مصنوعی هنوز پیاده‌سازی نشده‌اند؟ مقاله بین قابلیت‌های موجود و برنامه‌های آینده تمایز می‌گذارد: Predictive Analytics برای پیش‌بینی روند فروش (برنامه میان‌مدت)، تشخیص رفتار رانندگان با دوربین (بلندمدت)، Edge-based Anomaly Detection (آینده)، Object Tracking پیشرفته (آینده)، هماهنگی بین چند دوربین / Multi-camera Handoff (آینده)، MLOps و مدیریت نسخه‌های مدل (میان‌مدت) و استفاده از داده‌های تاریخی برای تحلیل پیش‌بینانه (آینده). شمارش محصولات امروز با پیش‌بینی تقاضا یا نگهداری پیش‌بینانه متفاوت است و نیازمند داده‌های تاریخی معتبر، مدل‌های مناسب و توان پردازشی بیشتر است که کمبود داده‌های برچسب‌گذاری‌شده و محدودیت سخت‌افزار باعث تعویق آن‌ها شده است.'
+              '۲. معماری کلی سیستم: سیستم از سه لایه اصلی تشکیل شده است: Frontend با Vue.js برای داشبورد و رابط کاربران، Backend با Django برای پردازش درخواست‌ها، API و مدیریت فرایندها، و Database با PostgreSQL برای ذخیره اطلاعات عملیاتی و تراکنشی. هوش مصنوعی به‌صورت یک سرویس مستقل روی سرور جداگانه اجرا می‌شود و از طریق API و WebSocket با Backend ارتباط دارد.'
             ],
             codeSnippet: `// Vision-to-Backend Boundary: Perception vs. Business Validation
 POST /api/v1/gate/detections
@@ -3088,124 +3390,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       ],
 
-      books: [
-        {
-          id: 'se-at-google',
-          author: 'Titus Winters, Tom Manshreck, Hyrum Wright',
-          year: '2020',
-          faYear: '۱۳۹۹',
-          rating: '4.8 / 5.0',
-          faRating: '۴.۸ از ۵.۰',
-          coverUrl: 'assets/books/software.jpg',
-          en: {
-            title: 'Software Engineering at Google',
-            subtitle: 'Lessons Learned from Programming Over Time',
-            verdict: 'Highly recommended for experienced software engineers, technical leads, and engineering managers who want to move beyond feature implementation and understand software quality at the team and organizational levels.',
-            notes: [
-              'Software Engineering Beyond Writing Code: Distinguishes writing code that works today from building systems that remain maintainable, adaptable, and sustainable over years of change.',
-              'Systemic & Organizational View: Treats code quality not as an individual trait alone, but as an outcome of culture, code review, testing, dependency management, documentation, and engineering productivity.',
-              'Time, Scale & Cost Trade-offs: Evaluates decisions against organizational scale and long-term maintenance cost rather than blindly chasing conventions or Google-specific setups that may not fit smaller teams.'
-            ]
-          },
-          fa: {
-            title: 'مهندسی نرم‌افزار در گوگل (Software Engineering at Google)',
-            subtitle: 'درس‌هایی آموخته‌شده از برنامه‌نویسی در گذر زمان',
-            verdict: 'این کتاب را به مهندسان نرم‌افزار باتجربه، Tech Leadها و مدیران فنی پیشنهاد می‌کنم؛ به‌خصوص افرادی که می‌خواهند از تمرکز صرف بر پیاده‌سازی قابلیت‌ها فاصله بگیرند و کیفیت مهندسی را در سطح یک تیم و سازمان درک کنند.',
-            notes: [
-              'فراتر از نوشتن کد: روشن کردن تفاوت میان Programming و Software Engineering؛ یعنی ساخت سیستمی که در طول زمان قابل نگهداری، توسعه و تکامل بماند.',
-              'نگاه سیستمی و سازمانی: بررسی تعامل فرهنگ مهندسی، Code Review، Testing، مدیریت وابستگی‌ها، مستندسازی و بهره‌وری تیم در سلامت بلندمدت کدبیس.',
-              'تحلیل زمان، مقیاس و هزینه: سنجش تصمیم‌ها بر اساس مقیاس سازمانی و هزینه نگهداری آینده به‌جای دنبال‌کردن کورکورانه الگوها یا انتقال بی‌چون‌وچرای راهکارهای مخصوص گوگل به تیم‌های کوچک.'
-            ]
-          }
-        },
-        {
-          id: 'philosophy-of-software-design',
-          author: 'John Ousterhout',
-          year: '2018',
-          faYear: '۱۳۹۷',
-          rating: '4.9 / 5.0',
-          faRating: '۴.۹ از ۵.۰',
-          coverUrl: 'assets/books/philo.jpg',
-          en: {
-            title: 'A Philosophy of Software Design',
-            subtitle: 'The Art of Managing Complexity',
-            verdict: 'A compact but intellectually valuable book for developers who want to move beyond writing clean code and develop a deeper understanding of modularity, abstraction, interfaces, and complexity management.',
-            notes: [
-              'Managing Complexity at the Core: Targets complexity that makes understanding and modifying code costly—encouraging engineers to reduce unnecessary complexity rather than add abstractions.',
-              'Deep vs. Shallow Modules: Contrasts deep modules (rich capability behind a simple interface) with shallow modules that add indirection without proportional architectural value.',
-              'Critical Challenge to Conventions: Questions simplistic rules like arbitrarily short methods or tiny classes when they increase system complexity, while staying focused on module/code-level design.'
-            ]
-          },
-          fa: {
-            title: 'فلسفه طراحی نرم‌افزار (A Philosophy of Software Design)',
-            subtitle: 'هنر مدیریت پیچیدگی',
-            verdict: 'کتابی کوتاه اما عمیق برای برنامه‌نویسانی که می‌خواهند از سطح نوشتن کد تمیز عبور کنند و به درک جدی‌تری از طراحی ماژول‌ها، Abstraction و مدیریت پیچیدگی برسند.',
-            notes: [
-              'مدیریت پیچیدگی به‌عنوان دشمن اصلی: تمرکز بر کاهش پیچیدگی‌ای که فهم و تغییر سیستم را دشوار و پرهزینه می‌کند.',
-              'ماژول‌های عمیق (Deep) در برابر سطحی (Shallow): ارزش واقعی ماژول‌ها در ارائه قابلیت‌های معنادار پشت یک رابط ساده و پنهان‌سازی جزئیات داخلی است.',
-              'نقد اصول متداول و محدوده کتاب: به چالش کشیدن قواعد سطحی (مثل کوتاه بودن صرف متدها) با یادآوری اینکه کتاب بر طراحی ماژول‌ها در سطح کد متمرکز است و نه سیستم‌های توزیع‌شده یا ساختار تیم.'
-            ]
-          }
-        },
-        {
-          id: 'ddia-kleppmann-riccomini',
-          author: 'Martin Kleppmann, Chris Riccomini',
-          year: '2026 (2nd Ed.)',
-          faYear: 'ویرایش دوم (۱۴۰۵)',
-          rating: '5.0 / 5.0',
-          faRating: '۵.۰ از ۵.۰',
-          coverUrl: 'assets/books/data.jpg',
-          en: {
-            title: 'Designing Data-Intensive Applications (Second Edition)',
-            subtitle: 'Understanding Systems Before Choosing Technologies',
-            verdict: 'An essential resource for backend engineers, database engineers, and software architects seeking a deeper understanding of data storage, distributed processing, consistency, reliability, and architectural trade-offs.',
-            notes: [
-              'Systems Thinking Over Tool Memorization: Analyzes storage engines, indexing, replication, partitioning, transactions, and consistency so you understand how latency, partial failures, and concurrency shape behavior.',
-              '2026 Second Edition Scope: Co-authored with Chris Riccomini, expanding coverage to modern cloud data architectures, vector embeddings, local-first software, and social/ethical implications of data.',
-              'Better Architectural Questions: Shifts focus from "which database is best?" to evaluating access patterns, durability guarantees, and operational constraints—while requiring solid prior fundamentals.'
-            ]
-          },
-          fa: {
-            title: 'طراحی برنامه‌های داده‌محور — ویرایش دوم (DDIA)',
-            subtitle: 'درک سیستم‌ها، پیش از انتخاب فناوری‌ها',
-            verdict: 'یکی از مهم‌ترین منابع برای Backend Engineerها، Database Engineerها و Software Architectهایی که می‌خواهند درک عمیق‌تری از ذخیره‌سازی داده، پردازش توزیع‌شده، سازگاری، قابلیت اطمینان و تصمیم‌های معماری داشته باشند.',
-            notes: [
-              'فهم منطق سیستم‌ها پیش از انتخاب ابزار: بررسی عمیق موتورهای ذخیره‌سازی، ایندکس‌ها، Replication، پارتیشن‌بندی، تراکنش‌ها و سازگاری همراه با اثر تاخیر شبکه و خطاهای جزئی.',
-              'گسترش ویرایش دوم (۲۰۲۶): با مشارکت Chris Riccomini و پوشش مباحث معاصر از جمله معماری ابری مدرن، Vector Embeddings، Local-First Software و ملاحظات اجتماعی و اخلاقی داده.',
-              'تغییر جنس پرسش‌های معماری: گذار از «کدام دیتابیس بهتر است؟» به تحلیل الگوی دسترسی، تضمین پایداری و Trade-offهای واقعی (با فرض داشتن آشنایی پایه با دیتابیس، شبکه و سیستم‌های توزیع‌شده).'
-            ]
-          }
-        },
-        {
-          id: 'architecture-patterns-with-python',
-          author: 'Harry Percival, Bob Gregory',
-          year: '2020',
-          faYear: '۱۳۹۹',
-          rating: '4.7 / 5.0',
-          faRating: '۴.۷ از ۵.۰',
-          coverUrl: 'assets/books/arch.jpg',
-          en: {
-            title: 'Architecture Patterns with Python',
-            subtitle: 'Software Architecture Through Real Problems',
-            verdict: 'Highly recommended for Python developers, especially those working on business-oriented applications and systems with complex domain logic. It is also an excellent resource for engineers who want to move beyond the theory of TDD and DDD and understand how these practices influence real software architecture.',
-            notes: [
-              'Incremental, Problem-Driven Evolution: Introduces Domain Model, Repository, Service Layer, Unit of Work, Aggregates, Domain Events, Message Bus, Commands, CQRS, and DI step by step in response to concrete problems.',
-              'TDD & DDD Working Together: Uses Test-Driven Development to shape clean boundaries and isolate core domain logic from databases, message brokers, and infrastructure details.',
-              'Pragmatic Scope & Trade-offs: Warns against over-engineering simple apps with heavy patterns and clarifies that its core strength is domain modeling and event boundaries rather than full production microservices operations.'
-            ]
-          },
-          fa: {
-            title: 'الگوهای معماری با پایتون (Architecture Patterns with Python)',
-            subtitle: 'معماری نرم‌افزار از دل مسئله‌های واقعی',
-            verdict: 'این کتاب را به توسعه‌دهندگان Python، به‌ویژه کسانی که با پروژه‌های Business-Oriented و سیستم‌های دارای منطق تجاری پیچیده سروکار دارند، پیشنهاد می‌کنم. همچنین برای افرادی که قصد دارند TDD و DDD را از سطح مفاهیم نظری به سطح طراحی و پیاده‌سازی واقعی منتقل کنند، منبع بسیار مناسبی است.',
-            notes: [
-              'روند تدریجی و مسئله‌محور: معرفی Domain Model، Repository، Service Layer، Unit of Work، Aggregates، Domain Events، Message Bus، Commands، CQRS و DI به ترتیب نیازهای واقعی یک مسئله.',
-              'هم‌افزایی TDD و DDD: استفاده از تست برای ترسیم مرزهای شفاف، ساده‌سازی آزمون‌پذیری و جداسازی منطق کسب‌وکار از جزئیات زیرساختی مثل دیتابیس و Message Broker.',
-              'پرهیز از پیچیدگی بی‌دلیل و مرزهای کتاب: یادآوری اینکه این الگوها برای پروژه‌های ساده سربار ایجاد می‌کنند و تمرکز اصلی کتاب بر مدل‌سازی دامنه و ارتباط رویدادمحور است تا عملیات کامل Microservices.'
-            ]
-          }
-        }
-      ]
+      books: []
     };
 
     /* ==========================================================================
@@ -3268,18 +3453,13 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
     }
 
     /* ==========================================================================
-       RENDER FUNCTIONS FOR ALL 8 SECTIONS
+       RENDER FUNCTIONS
        ========================================================================== */
     function renderNavigation() {
       const desktopNav = document.getElementById('desktop-nav');
       const mobileNavLinks = document.getElementById('mobile-nav-links');
       const isEn = state.lang === 'en';
-      // const logoEn = document.getElementById('brand-logo-en');
-      // const logoFa = document.getElementById('brand-logo-fa');
-      // if (logoEn && logoFa) {
-      //   logoEn.classList.toggle('hidden', !isEn);
-      //   logoFa.classList.toggle('hidden', isEn);
-      // }
+
       const navbarBrandEl = document.getElementById('navbar-brand-name');
       if (navbarBrandEl) {
         const brandText = isEn ? 'PARSA' : 'پارسا';
@@ -3353,72 +3533,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
       setTextIfExists('about-philosophy-label', t.aboutPhilosophyLabel);
       setTextIfExists('about-philosophy-quote', t.aboutPhilosophyQuote);
-
-      setTextIfExists('about-principles-title', t.aboutPrinciplesTitle);
-      const aboutPrinciplesListEl = document.getElementById('about-principles-list');
-      if (aboutPrinciplesListEl) {
-        aboutPrinciplesListEl.innerHTML = t.aboutPrinciples
-          .map(item => `
-            <li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
-              <span class="font-mono-tech mt-0.5 text-base" style="color: var(--accent-secondary);">+</span>
-              <span>${formatText(item)}</span>
-            </li>
-          `).join('');
-      }
-
-      setTextIfExists('about-edu-title', t.aboutEduTitle);
-      const aboutEduContentEl = document.getElementById('about-edu-content');
-      if (aboutEduContentEl) {
-        aboutEduContentEl.innerHTML = `
-          <div class="space-y-1.5">
-            <p class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.degree)}</p>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.university)}</p>
-            <div class="pt-2 mt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--border-hairline);">
-              <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded" style="background-color: var(--bg-primary); color: var(--accent-secondary); border: 1px solid var(--border-hairline);">${formatText(t.aboutEducation.period)}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      const aboutLangTitleEl = document.getElementById('about-languages-title');
-      const aboutLangContentEl = document.getElementById('about-languages-content');
-      if (aboutLangTitleEl) {
-        aboutLangTitleEl.textContent = localizeDigits(t.aboutEducation.languageLabel || (isEn ? 'Languages' : 'زبان‌های ارتباطی'));
-      }
-      if (aboutLangContentEl) {
-        aboutLangContentEl.innerHTML = `
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm sm:text-base leading-snug">${formatText(t.aboutEducation.languageLevel)}</span>
-              <span class="pursuit-dot" aria-hidden="true"></span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(t.aboutEducation.languageValue)}</p>
-            <div class="pt-2 mt-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border-hairline);">
-              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Technical Writing' : formatText('نگارش و مکاتبه فنی')}</span>
-              <span class="tech-badge text-[11px] px-2 py-0.5">${isEn ? 'Tech & Negotiation' : formatText('فنی و مذاکره')}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      setTextIfExists('about-interests-title', t.aboutInterestsTitle);
-      const aboutInterestsContentEl = document.getElementById('about-interests-content');
-      if (aboutInterestsContentEl) {
-        aboutInterestsContentEl.innerHTML = `
-          <div class="flex flex-wrap gap-2.5">
-            ${t.aboutInterests.map(item => `<span class="tech-badge text-sm sm:text-base px-3.5 py-2 font-medium" style="border-color: var(--border-strong); color: var(--text-primary);">${formatText(item)}</span>`).join('')}
-          </div>
-        `;
-      }
-
-      const hobbiesTitleEl = document.getElementById('about-hobbies-title');
-      const hobbiesContentEl = document.getElementById('about-hobbies-content');
-      if (hobbiesTitleEl && hobbiesContentEl) {
-        hobbiesTitleEl.textContent = localizeDigits(t.aboutHobbiesLabel);
-        hobbiesContentEl.innerHTML = t.aboutHobbies
-          .map(hobby => `<span class="pursuit-chip"><span class="pursuit-dot" aria-hidden="true"></span>${formatText(hobby)}</span>`)
-          .join('');
-      }
 
       setTextIfExists('about-timeline-kicker', t.aboutTimelineKicker);
       setTextIfExists('about-timeline-title', t.aboutTimelineTitle);
@@ -3514,7 +3628,10 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
       document.getElementById('projects-heading').textContent = localizeDigits(t.projectsHeading);
       document.getElementById('projects-desc').textContent = localizeDigits(t.projectsDesc);
-      document.getElementById('projects-count').textContent = localizeDigits(t.projectsCountLabel(PORTFOLIO_DATA.projects.length));
+      const countText = typeof t.projectsCountLabel === 'function'
+        ? t.projectsCountLabel(PORTFOLIO_DATA.projects.length)
+        : `${PORTFOLIO_DATA.projects.length}`;
+      document.getElementById('projects-count').textContent = localizeDigits(countText);
 
       document.getElementById('projects-grid').innerHTML = PORTFOLIO_DATA.projects.map(project => {
         const content = isEn ? project.en : project.fa;
@@ -3614,7 +3731,40 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         btn.addEventListener('click', () => openArticleReader(btn.getAttribute('data-article-id')));
       });
     }
-    
+
+    function renderReadingAndTutorialsHub() {
+      const t = PORTFOLIO_DATA.ui[state.lang];
+      const headingEl = document.getElementById('hub-heading');
+      const descEl = document.getElementById('hub-desc');
+      const booksTitleEl = document.getElementById('hub-books-title');
+      const booksDescEl = document.getElementById('hub-books-desc');
+      const booksCtaSpan = document.querySelector('#hub-books-cta span');
+      const tutorialsTitleEl = document.getElementById('hub-tutorials-title');
+      const tutorialsDescEl = document.getElementById('hub-tutorials-desc');
+      const tutorialsCtaSpan = document.querySelector('#hub-tutorials-cta span');
+      const webTitleEl = document.getElementById('hub-web-title');
+      const webDescEl = document.getElementById('hub-web-desc');
+      const webCtaSpan = document.querySelector('#hub-web-cta span');
+      const interviewTitleEl = document.getElementById('hub-interview-title');
+      const interviewDescEl = document.getElementById('hub-interview-desc');
+      const interviewCtaSpan = document.querySelector('#hub-interview-cta span');
+
+      if (headingEl) headingEl.textContent = localizeDigits(t.hubHeading);
+      if (descEl) descEl.textContent = localizeDigits(t.hubDesc);
+      if (booksTitleEl) booksTitleEl.textContent = localizeDigits(t.hubBooksTitle);
+      if (booksDescEl) booksDescEl.textContent = localizeDigits(t.hubBooksDesc);
+      if (booksCtaSpan) booksCtaSpan.textContent = localizeDigits(t.hubBooksCta);
+      if (tutorialsTitleEl) tutorialsTitleEl.textContent = localizeDigits(t.hubTutorialsTitle);
+      if (tutorialsDescEl) tutorialsDescEl.textContent = localizeDigits(t.hubTutorialsDesc);
+      if (tutorialsCtaSpan) tutorialsCtaSpan.textContent = localizeDigits(t.hubTutorialsCta);
+      if (webTitleEl) webTitleEl.textContent = localizeDigits(t.hubWebTitle);
+      if (webDescEl) webDescEl.textContent = localizeDigits(t.hubWebDesc);
+      if (webCtaSpan) webCtaSpan.textContent = localizeDigits(t.hubWebCta);
+      if (interviewTitleEl) interviewTitleEl.textContent = localizeDigits(t.hubInterviewTitle);
+      if (interviewDescEl) interviewDescEl.textContent = localizeDigits(t.hubInterviewDesc);
+      if (interviewCtaSpan) interviewCtaSpan.textContent = localizeDigits(t.hubInterviewCta);
+    }
+
     function renderContact() {
       const t = PORTFOLIO_DATA.ui[state.lang];
       const isEn = state.lang === 'en';
@@ -3642,6 +3792,10 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       document.getElementById('contact-type-label').textContent = localizeDigits(t.contactTypeLabel);
       document.getElementById('label-name').textContent = localizeDigits(t.labelName);
       document.getElementById('label-email').textContent = localizeDigits(t.labelEmail);
+      const phoneLabelEl = document.getElementById('label-phone');
+      const phoneInputEl = document.getElementById('sender-phone');
+      if (phoneLabelEl) phoneLabelEl.textContent = localizeDigits(t.labelPhone);
+      if (phoneInputEl) phoneInputEl.placeholder = localizeDigits(t.phonePlaceholder);
       document.getElementById('label-message').textContent = localizeDigits(t.labelMessage);
       document.getElementById('submit-btn-text').textContent = localizeDigits(t.submitBtn);
       document.getElementById('footer-tagline').textContent = localizeDigits(t.footerTagline);
@@ -3659,16 +3813,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         footerCopyEl.textContent = isEn
           ? `© ${year} PARSA. All rights reserved.`
           : (typeof t.footerCopyright === 'function' ? localizeDigits(t.footerCopyright(faYear), 'fa') : `© ${faYear} پارسا. تمامی حقوق محفوظ است.`);
-      }
-
-      const faHeader = document.getElementById('contact-fa-card-header');
-      if (faHeader) {
-        faHeader.classList.toggle('hidden', isEn);
-        faHeader.classList.toggle('flex', !isEn);
-        const badgeEl = document.getElementById('contact-fa-card-badge');
-        const slaEl = document.getElementById('contact-fa-card-sla');
-        // if (badgeEl) badgeEl.textContent = localizeDigits(t.contactFaBadge || '');
-        // if (slaEl) slaEl.textContent = localizeDigits(t.contactFaSla || '');
       }
 
       // Render Segmented Inquiry Tabs
@@ -3698,157 +3842,129 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
           renderContact();
         });
       });
+
+      const selectMockBtn = document.querySelector('[data-select-inquiry="mock_interview"]');
+      if (selectMockBtn) {
+        selectMockBtn.addEventListener('click', () => {
+          state.inquiryType = 'mock_interview';
+          renderContact();
+          const tabsEl = document.getElementById('inquiry-tabs');
+          if (tabsEl) {
+            tabsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
     }
 
     /* ==========================================================================
-       CASE STUDY MODAL (11 STRUCTURED ENGINEERING SECTIONS)
+       ARTICLE READER MODAL
        ========================================================================== */
     function openProjectCaseStudy(slug) {
       const project = PORTFOLIO_DATA.projects.find(p => p.slug === slug);
       if (!project) return;
 
-      const t = PORTFOLIO_DATA.ui[state.lang];
       const isEn = state.lang === 'en';
       const content = isEn ? project.en : project.fa;
-      const labels = t.caseStudyLabels;
+      const labels = PORTFOLIO_DATA.ui[state.lang].caseStudyLabels;
       const categoryLabel = isEn ? project.category : (project.faCategory || project.category);
       const yearLabel = isEn ? project.year : (project.faYear || project.year);
 
       document.getElementById('modal-project-title').textContent = localizeDigits(content.title);
-
-      const bodyHTML = `
-        <!-- Meta Header -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 hairline-b">
-          <div>
-            <span class="font-mono-tech text-xs block mb-1" style="color: var(--accent-secondary);">${formatText(categoryLabel)} · ${formatText(yearLabel)}</span>
-            <h2 class="text-2xl sm:text-3xl font-bold">${formatText(content.title)}</h2>
+      document.getElementById('project-modal-body').innerHTML = `
+        <div class="space-y-4 pb-6 hairline-b">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono-tech" style="color: var(--accent-secondary);">
+            <span>${formatText(categoryLabel)}</span>
+            <span>•</span>
+            <span>${formatText(yearLabel)}</span>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${project.stackSummary.map(s => `<span class="tech-badge">${formatText(s)}</span>`).join('')}
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold">${formatText(content.title)}</h2>
+          <p class="text-base" style="color: var(--text-secondary);">${formatText(content.tagline)}</p>
         </div>
 
-        <!-- 01. Introduction & 02. Overview -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="surface-card p-5 sm:p-6">
-            <h4 class="font-mono-tech text-xs uppercase mb-2.5" style="color: var(--accent-secondary);">${formatText(labels.introduction)}</h4>
-            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.introduction)}</p>
-          </div>
-          <div class="surface-card p-5 sm:p-6">
-            <h4 class="font-mono-tech text-xs uppercase mb-2.5" style="color: var(--accent-secondary);">${formatText(labels.overview)}</h4>
-            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.overview)}</p>
-          </div>
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.introduction)}</h4>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.introduction)}</p>
         </div>
 
-        <!-- 03. Features -->
-        <div>
-          <h4 class="font-mono-tech text-xs uppercase mb-3" style="color: var(--accent-secondary);">${formatText(labels.features)}</h4>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${content.features.map(f => `
-              <li class="surface-card p-4 text-sm flex items-start gap-2.5">
-                <span class="font-mono-tech font-bold" style="color: var(--accent-secondary);">&check;</span>
-                <span>${formatText(f)}</span>
-              </li>
-            `).join('')}
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.overview)}</h4>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.overview)}</p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.features)}</h4>
+          <ul class="space-y-2 text-sm sm:text-base list-disc list-inside" style="color: var(--text-secondary);">
+            ${content.features.map(feat => `<li>${formatText(feat)}</li>`).join('')}
           </ul>
         </div>
 
-        <!-- 04. Architecture & 05. Tech Stack -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 surface-card p-5 sm:p-6">
-            <h4 class="font-mono-tech text-xs uppercase mb-2.5" style="color: var(--accent-secondary);">${formatText(labels.architecture)}</h4>
-            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.architecture)}</p>
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.architecture)}</h4>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${formatText(content.architecture)}</p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.techStack)}</h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.stackSummary.map(tech => `<span class="tech-badge">${formatText(tech)}</span>`).join('')}
           </div>
-          <div class="lg:col-span-4 surface-card p-5 sm:p-6">
-            <h4 class="font-mono-tech text-xs uppercase mb-3" style="color: var(--accent-secondary);">${formatText(labels.techStack)}</h4>
-            <div class="flex flex-wrap gap-2">
-              ${project.stackSummary.map(s => `<span class="tech-badge">${formatText(s)}</span>`).join('')}
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.databaseDesign)}</h4>
+          <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.databaseDesign)}</code></pre>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.apiDesign)}</h4>
+          <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.apiDesign)}</code></pre>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.security)}</h4>
+          <ul class="space-y-2 text-sm sm:text-base list-disc list-inside" style="color: var(--text-secondary);">
+            ${content.security.map(sec => `<li>${formatText(sec)}</li>`).join('')}
+          </ul>
+        </div>
+
+        ${Array.isArray(project.screenshots) && project.screenshots.length > 0 ? `
+          <div class="space-y-4">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.screenshots)}</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${project.screenshots.map(shot => `
+                <figure class="surface-card overflow-hidden">
+                  <img src="${shot.url}" alt="${escapeHTML(isEn ? shot.enCaption : shot.faCaption)}" loading="lazy" class="w-full h-48 object-cover hairline-b" />
+                  <figcaption class="p-3 text-xs" style="color: var(--text-secondary);">${formatText(isEn ? shot.enCaption : shot.faCaption)}</figcaption>
+                </figure>
+              `).join('')}
             </div>
           </div>
-        </div>
+        ` : ''}
 
-        <!-- 06. Database Design -->
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <h4 class="font-mono-tech text-xs uppercase" style="color: var(--accent-secondary);">${formatText(labels.databaseDesign)}</h4>
-            <button type="button" class="copy-code-btn text-xs font-mono-tech px-2.5 py-1 rounded border cursor-pointer" style="border-color: var(--border-strong);">Copy SQL</button>
-          </div>
-          <pre class="code-window p-4 text-xs sm:text-[13px] font-mono-tech overflow-x-auto leading-relaxed"><code>${escapeHTML(content.databaseDesign)}</code></pre>
-        </div>
-
-        <!-- 07. API Design -->
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <h4 class="font-mono-tech text-xs uppercase" style="color: var(--accent-secondary);">${formatText(labels.apiDesign)}</h4>
-            <button type="button" class="copy-code-btn text-xs font-mono-tech px-2.5 py-1 rounded border cursor-pointer" style="border-color: var(--border-strong);">Copy API Spec</button>
-          </div>
-          <pre class="code-window p-4 text-xs sm:text-[13px] font-mono-tech overflow-x-auto leading-relaxed"><code>${escapeHTML(content.apiDesign)}</code></pre>
-        </div>
-
-        <!-- 08. Security -->
-        <div class="surface-card p-5 sm:p-6">
-          <h4 class="font-mono-tech text-xs uppercase mb-3" style="color: var(--accent-secondary);">${formatText(labels.security)}</h4>
-          <ul class="space-y-2 text-sm">
-            ${content.security.map(sec => `
-              <li class="flex items-start gap-2.5">
-                <span class="font-mono-tech" style="color: var(--accent-secondary);">[SEC]</span>
-                <span>${formatText(sec)}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-
-        <!-- 09. Screenshots -->
-        <div>
-          <h4 class="font-mono-tech text-xs uppercase mb-3" style="color: var(--accent-secondary);">${formatText(labels.screenshots)}</h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${project.screenshots.map(shot => `
-              <figure class="surface-card overflow-hidden">
-                <img src="${shot.url}" alt="${escapeHTML(isEn ? shot.enCaption : shot.faCaption)}" loading="lazy" class="w-full aspect-video object-cover" />
-                <figcaption class="p-3 text-xs" style="color: var(--text-secondary);">${formatText(isEn ? shot.enCaption : shot.faCaption)}</figcaption>
-              </figure>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- 10. Challenges & 11. Decisions -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="surface-card p-5 sm:p-6 hairline-inline-start">
-            <h4 class="font-mono-tech text-xs uppercase mb-2.5" style="color: var(--accent-secondary);">${formatText(labels.challenges)}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 hairline-t">
+          <div class="surface-card p-5 space-y-2">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.challenges)}</h4>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.challenges)}</p>
           </div>
-          <div class="surface-card p-5 sm:p-6 hairline-inline-start">
-            <h4 class="font-mono-tech text-xs uppercase mb-2.5" style="color: var(--accent-secondary);">${formatText(labels.decisions)}</h4>
+          <div class="surface-card p-5 space-y-2">
+            <h4 class="font-mono-tech text-xs uppercase tracking-wider" style="color: var(--accent-secondary);">${formatText(labels.decisions)}</h4>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${formatText(content.decisions)}</p>
           </div>
         </div>
       `;
 
-      document.getElementById('project-modal-body').innerHTML = bodyHTML;
       document.getElementById('project-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-
-      document.querySelectorAll('.copy-code-btn').forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-          const codeBlocks = document.getElementById('project-modal-body').querySelectorAll('pre code');
-          if (codeBlocks[idx]) {
-            copyTextFallback(codeBlocks[idx].textContent, btn);
-          }
-        });
-      });
     }
 
     function closeProjectCaseStudy() {
       const modal = document.getElementById('project-modal');
-      if (!modal.classList.contains('hidden')) {
+      if (modal && !modal.classList.contains('hidden')) {
         modal.classList.add('hidden');
         document.body.style.overflow = '';
       }
     }
 
-/* ==========================================================================
-       ARTICLE & BOOK READER MODAL
-       ========================================================================== */
     function openArticleReader(id) {
       const article = PORTFOLIO_DATA.articles.find(a => a.id === id);
       if (!article) return;
@@ -3868,48 +3984,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
           </div>
           <pre class="code-window p-4 text-xs sm:text-sm font-mono-tech overflow-x-auto"><code>${escapeHTML(content.codeSnippet)}</code></pre>
         </div>
-      `;
-
-      document.getElementById('reader-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function openBookReader(id) {
-      const book = PORTFOLIO_DATA.books.find(b => b.id === id);
-      if (!book) return;
-
-      const isEn = state.lang === 'en';
-      const content = isEn ? book.en : book.fa;
-      const yearLabel = isEn ? book.year : (book.faYear || book.year);
-      const ratingLabel = isEn ? book.rating : (book.faRating || book.rating);
-      const fallbackCover = `https://placehold.co/640x380/171A1F/A88B62?text=${encodeURIComponent(content.title)}`;
-      const coverSrc = book.coverUrl || fallbackCover;
-
-      document.getElementById('reader-modal-tag').textContent = isEn
-        ? `BOOK REVIEW · ★ ${book.rating}`
-        : localizeDigits(`نقد کتاب · ★ ${ratingLabel}`);
-      document.getElementById('reader-modal-body').innerHTML = `
-        <div class="mb-6 rounded-lg overflow-hidden border" style="border-color: var(--border-hairline);">
-          <img
-            src="${escapeHTML(coverSrc)}"
-            alt="${escapeHTML(content.title)}"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='${escapeHTML(fallbackCover)}';"
-            class="w-full max-h-72 object-cover"
-          />
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold mb-1">${formatText(content.title)}</h2>
-        ${content.subtitle ? `<p class="text-sm font-semibold mb-2" style="color: var(--accent-primary);">${formatText(content.subtitle)}</p>` : ''}
-        <p class="book-meta-row font-mono-tech text-xs mb-6" style="color: var(--text-muted);">${formatText(content.author || book.author)} (${formatText(yearLabel)}) · ★ ${formatText(ratingLabel)}</p>
-        <p class="text-base font-medium mb-6 p-4 rounded-lg surface-card">${formatText(content.verdict)}</p>
-        <ul class="space-y-3 text-sm sm:text-base" style="color: var(--text-secondary);">
-          ${content.notes.map(n => `
-            <li class="flex items-start gap-2.5">
-              <span class="font-mono-tech" style="color: var(--accent-secondary);">—</span>
-              <span>${formatText(n)}</span>
-            </li>
-          `).join('')}
-        </ul>
       `;
 
       document.getElementById('reader-modal').classList.remove('hidden');
@@ -3987,6 +4061,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
       renderSkills();
       renderProjects();
       renderArticles();
+      renderReadingAndTutorialsHub();
       renderContact();
     }
 
@@ -4025,9 +4100,33 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       });
 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectCaseStudy();
+          closeReaderModal();
+          setMobileMenuState(false);
+        }
+      });
+
       // Copy Email Button
       document.getElementById('copy-email-btn').addEventListener('click', function () {
-        copyTextFallback('parsa.dev.python@gmail.com', this);
+        copyTextFallback('parsacodingsoftware@gmail.com', this);
+      });
+
+      // Preset Inquiry Type & Context from Hub Buttons
+      document.querySelectorAll('[data-preset-inquiry]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inquiryKey = btn.getAttribute('data-preset-inquiry');
+          const presetContext = btn.getAttribute('data-preset-context') || '';
+          if (inquiryKey && PORTFOLIO_DATA.ui[state.lang]?.inquiryTypes[inquiryKey]) {
+            state.inquiryType = inquiryKey;
+            renderContact();
+          }
+          const dynamicInput = document.getElementById('dynamic-input');
+          if (dynamicInput && presetContext) {
+            dynamicInput.value = presetContext;
+          }
+        });
       });
 
       // Modal Close Listeners
@@ -4044,7 +4143,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
         }
       });
 
-      // Direct Hash Link Support for Projects (e.g. #project/sentinel-iam-gateway)
+      // Direct Hash Link Support for Projects
       if (window.location.hash.startsWith('#project/')) {
         const slug = window.location.hash.replace('#project/', '');
         openProjectCaseStudy(slug);
@@ -4106,7 +4205,7 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
     }
 
     /* ==========================================================================
-       CONTINUOUS TYPEWRITER EFFECT FOR SECTION HEADERS (02 .. 08)
+       CONTINUOUS TYPEWRITER EFFECT FOR SECTION HEADERS
        ========================================================================== */
     const typewriterControllers = [];
 
@@ -4149,7 +4248,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
             textSpan.textContent = fullText.slice(0, charIndex);
 
             if (charIndex === fullText.length) {
-              // Pause for 3.5 seconds so user can clearly read the full title
               isDeleting = true;
               scheduleNext(tick, 3500);
               return;
@@ -4160,7 +4258,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
             textSpan.textContent = fullText.slice(0, charIndex);
 
             if (charIndex === 0) {
-              // Brief pause before typing again
               isDeleting = false;
               scheduleNext(tick, 600);
               return;
@@ -4179,7 +4276,6 @@ Headers: { "X-Edge-Node": "edge-gpu-gate-01", "Idempotency-Key": "det-98412" }
 
         typewriterControllers.push({ resetForCurrentLanguage });
 
-        // Slight staggered start so sections feel organic
         const initialDelay = index * 220;
         scheduleNext(tick, initialDelay);
       });
